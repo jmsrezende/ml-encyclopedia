@@ -4,8 +4,8 @@ Projeto pessoal, feito por curiosidade: simples e pronto vale mais que completo 
 
 ## Estado
 
-Índice **0.4, não aprovado**; IDs não congelados; nenhuma ficha. Sem pendências bloqueando.
-Próximo passo: o responsável aprovar com `APROVO O ÍNDICE v1.0.0`. Com isso o projeto está pronto.
+**Projeto pronto.** Índice **1.0.0 aprovado** em 2026-12-01; **IDs congelados**: nunca renumerar nem reutilizar. Nenhuma ficha.
+Não há pendências nem próximo passo obrigatório. Fichas e mudanças no índice, só quando o responsável pedir.
 
 ## Arquivos
 

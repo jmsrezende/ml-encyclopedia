@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 |---|---|
-| Versão do índice | **0.4**, não aprovada; IDs ainda não congelados |
+| Versão do índice | **1.0.0**, aprovada pelo responsável; **IDs congelados** (`especificacao.md`, 2.3) |
 | Versão da especificação | 3.0.0 |
 | Data | 2026-12-01 |
 | Total de nós | 3688 |

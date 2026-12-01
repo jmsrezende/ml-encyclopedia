@@ -19,7 +19,7 @@ Um mapa hierárquico dos conhecimentos de Machine Learning Engineering, dos fund
 - **<ID>** <Nome> · tipo=<tipo> · dom=<nível> · imp=<importância> · nat=<tags>
 ```
 
-- Nós `ORG` só têm `tipo`; podem ter uma descrição curta após `—`.
+- Nós `ORG` só têm `tipo`. Qualquer nó pode ter uma descrição curta após `—`.
 - Nós `TCN` acrescentam `mat=<maturidade>`.
 - `dom`, `imp`, `nat` e `mat` são **indicativos**: foram atribuídos sem revisão nó a nó.
 
