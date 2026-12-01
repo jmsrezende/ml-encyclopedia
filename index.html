@@ -4,43 +4,84 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ML Engineering Encyclopedia</title>
+<script>
+// Aplica o tema escolhido antes de a página aparecer. Sem escolha, vale o do sistema.
+try {
+  const t = localStorage.getItem('ml-encyclopedia:tema');
+  if (t === 'claro' || t === 'escuro') document.documentElement.dataset.tema = t;
+} catch (e) {}
+</script>
 <style>
-  :root { color-scheme: light dark; --fundo: #fff; --texto: #1f2328; --suave: #636c76; --linha: #d8dee4; --destaque: #0969da; --marcado: #dafbe1; --alvo: #fff1b8; }
-  @media (prefers-color-scheme: dark) {
-    :root { --fundo: #0d1117; --texto: #e6edf3; --suave: #8d96a0; --linha: #30363d; --destaque: #4493f8; --marcado: #12361f; --alvo: #5c4a00; }
+  :root {
+    color-scheme: light dark;
+    --fundo: light-dark(#f3f6fb, #0a101d);
+    --painel: light-dark(#ffffff, #101929);
+    --texto: light-dark(#152238, #dfe7f5);
+    --suave: light-dark(#53627c, #8f9db8);
+    --linha: light-dark(#d9e2ef, #1f2c45);
+    --destaque: light-dark(#1c58c4, #72a9ff);
+    --realce: light-dark(#eaf1fc, #17233a);
+    --marcado: light-dark(#d6e6ff, #17325f);
+    --alvo: light-dark(#fff0bf, #554408);
+    --topo: light-dark(#13284b, #0e182b);
   }
-  body { margin: 0; background: var(--fundo); color: var(--texto); font: 15px/1.5 system-ui, sans-serif; }
-  header { position: sticky; top: 0; background: var(--fundo); border-bottom: 1px solid var(--linha); padding: 10px 20px; z-index: 1; }
-  h1 { font-size: 18px; margin: 0 0 8px; }
+  :root[data-tema="claro"] { color-scheme: light; }
+  :root[data-tema="escuro"] { color-scheme: dark; }
+  body { margin: 0; background: var(--fundo); color: var(--texto); font: 15px/1.55 system-ui, sans-serif; }
+  .coluna { max-width: 980px; margin: 0 auto; padding-left: 20px; padding-right: 20px; }
+  header { position: sticky; top: 0; z-index: 1; background: var(--topo); color: #eef3fc; color-scheme: dark; border-bottom: 1px solid var(--linha); }
+  header .coluna { padding-top: 12px; padding-bottom: 10px; }
+  .titulo { display: flex; gap: 12px; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  h1 { font-size: 19px; font-weight: 600; letter-spacing: .01em; margin: 0; }
   .barra { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
   input, select, button { font: inherit; }
+  header :is(input[type="search"], select, button) { font-size: 14px; color: #eef3fc; background: #ffffff12; border: 1px solid #ffffff2e; border-radius: 6px; padding: 5px 11px; }
+  header :is(select, button) { cursor: pointer; }
+  header :is(select, button):hover { background: #ffffff24; }
+  header option { color: #eef3fc; background: #13213b; }
+  header input::placeholder { color: #a9b8d6; }
+  #tema { flex: none; }
   #busca { flex: 1 1 220px; max-width: 420px; }
-  #resumo, #aviso, footer, .id, .conta, .desc, .motivo { color: var(--suave); }
-  #resumo { margin: 6px 0 0; }
+  :focus-visible { outline: 2px solid var(--destaque); outline-offset: 1px; }
+  header :focus-visible { outline-color: #8fbcff; }
+  #resumo, #aviso { font-size: 13px; }
+  #resumo { margin: 8px 0 0; color: #a9b8d6; }
   #aviso:empty { display: none; }
-  #aviso { margin: 4px 0 0; font-weight: 600; }
-  main, footer { padding: 12px 20px; max-width: 1100px; }
-  footer { border-top: 1px solid var(--linha); font-size: 13px; }
+  #aviso { margin: 4px 0 0; font-weight: 600; color: #ffd479; }
+  footer, .id, .conta, .desc, .motivo { color: var(--suave); }
+  main { margin-top: 20px; }
+  #arvore { background: var(--painel); border: 1px solid var(--linha); border-radius: 10px; padding: 8px 12px; }
+  #arvore:empty { display: none; }
+  footer { padding-top: 16px; padding-bottom: 28px; font-size: 13px; }
   ul { list-style: none; margin: 0; padding: 0; }
-  ul ul { margin-left: 10px; padding-left: 14px; border-left: 1px solid var(--linha); }
-  .no { display: flex; gap: 6px; align-items: baseline; padding: 2px 4px; border-radius: 4px; scroll-margin-top: 140px; }
+  ul ul { margin-left: 13px; padding-left: 12px; border-left: 1px solid var(--linha); }
+  #arvore > li + li { border-top: 1px solid var(--linha); }
+  .no { display: flex; gap: 8px; align-items: baseline; padding: 3px 6px; border-radius: 6px; scroll-margin-top: 160px; }
+  #arvore > li > .no { padding-top: 7px; padding-bottom: 7px; }
+  #arvore > li > .no label { font-weight: 600; }
+  .no:hover { background: var(--realce); }
   .no.marcado { background: var(--marcado); }
   .no.alvo { background: var(--alvo); }
-  .abre { flex: none; width: 20px; border: 0; background: none; color: var(--suave); cursor: pointer; padding: 0; }
+  .abre { flex: none; width: 20px; border: 0; background: none; color: var(--destaque); cursor: pointer; padding: 0; }
   .abre:disabled { visibility: hidden; }
-  .no input { flex: none; }
+  .no input { flex: none; accent-color: var(--destaque); cursor: pointer; }
   .id { flex: none; border: 0; background: none; padding: 0; font-size: 13px; cursor: pointer; font-variant-numeric: tabular-nums; }
   .id:hover { color: var(--destaque); text-decoration: underline; }
   .conta { font-size: 12px; white-space: nowrap; }
   .desc { display: block; font-size: 13px; }
-  .ref { margin: 0 0 0 50px; font-size: 13px; }
+  .ref { margin: 1px 0 3px 56px; font-size: 13px; }
   .ref button { border: 0; background: none; padding: 0; color: var(--destaque); cursor: pointer; text-align: left; }
+  .ref button:hover { text-decoration: underline; }
   a { color: var(--destaque); }
 </style>
 </head>
 <body>
 <header>
-  <h1>ML Engineering Encyclopedia</h1>
+ <div class="coluna">
+  <div class="titulo">
+    <h1>ML Engineering Encyclopedia</h1>
+    <button id="tema" type="button">Alternar tema</button>
+  </div>
   <div class="barra">
     <input id="busca" type="search" placeholder="Buscar por nome ou ID" aria-label="Buscar por nome ou ID">
     <select id="filtro" aria-label="Filtrar por marcação">
@@ -55,12 +96,13 @@
   </div>
   <p id="resumo" aria-live="polite"></p>
   <p id="aviso" role="alert"></p>
+ </div>
 </header>
-<main>
+<main class="coluna">
   <ul id="arvore"></ul>
   <noscript>Esta página precisa de JavaScript. O índice também pode ser lido em indice.md.</noscript>
 </main>
-<footer>
+<footer class="coluna">
   Marque os tópicos com que você já está familiarizado. Cada marcação vale só para o próprio tópico.
   As marcações ficam salvas apenas neste navegador, e a página não as envia a lugar nenhum.
   Limpar os dados do site pode apagá-las: exporte um backup de vez em quando.
@@ -73,6 +115,23 @@
 const CHAVE = 'ml-encyclopedia:marcados';
 const FORMATO = 'ml-encyclopedia-marcacoes';
 const $ = id => document.getElementById(id);
+
+// ---------------------------------------------------------------- tema
+const sistemaEscuro = matchMedia('(prefers-color-scheme: dark)');
+function temaEscuro() {
+  const escolhido = document.documentElement.dataset.tema;
+  return escolhido ? escolhido === 'escuro' : sistemaEscuro.matches;
+}
+function rotulaTema() { $('tema').textContent = temaEscuro() ? 'Modo claro' : 'Modo escuro'; }
+$('tema').onclick = () => {
+  const novo = temaEscuro() ? 'claro' : 'escuro';
+  document.documentElement.dataset.tema = novo;
+  // Se o navegador não deixar salvar, a troca vale só até fechar a página.
+  try { localStorage.setItem('ml-encyclopedia:tema', novo); } catch (e) {}
+  rotulaTema();
+};
+sistemaEscuro.addEventListener('change', rotulaTema);
+rotulaTema();
 
 if (typeof DADOS === 'undefined') {
   $('aviso').textContent = 'Não foi possível carregar dados.js. Ele precisa estar na mesma pasta desta página.';
