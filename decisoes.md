@@ -1,6 +1,6 @@
 # Registro de Decisões
 
-Versão 0.4 · 2026-12-01 · alterações desta versão: DEC-0026 registrada como aprovada; DEC-0027 registrada como proposta (detalhes no fim). Nenhuma outra decisão mudou de estado.
+Versão 0.5 · 2026-12-01 · alterações desta versão: DEC-0028 e DEC-0029 aprovadas; DEC-0027 substituída (detalhes no fim). Nenhuma outra decisão mudou de estado. Nomes de arquivo citados em entradas anteriores são os da época.
 
 ## Decisões da Parte 1 (especificação v1.0.0, aprovada)
 
@@ -54,10 +54,28 @@ Versão 0.4 · 2026-12-01 · alterações desta versão: DEC-0026 registrada com
 | ID | Data | Decisão | Motivo | Estado |
 |---|---|---|---|---|
 | DEC-0026 | 2026-12-01 | Há um único arquivo de checkpoint, que descreve o mais recente; as versões anteriores, a partir do CP-0004, ficam no git. A numeração `CP-xxxx` continua | Versionamento pelo git, sem um arquivo por checkpoint | **aprovada** pelo responsável do projeto (`APROVO DEC-0026`) |
-| DEC-0027 | 2026-12-01 | Corrigir o campo "Arquivo" do cabeçalho da especificação para `ML_Engineering_Encyclopedia_Especificacao_Mestra.md`, como PATCH 1.1.1, com entrada em 18.4 | O campo ainda cita o nome com sufixo `_v1.1.0`, que não existe. Alterar a especificação exige DEC e aprovação formal (18.2) | proposta |
+| DEC-0027 | 2026-12-01 | Corrigir o campo "Arquivo" do cabeçalho da especificação para `ML_Engineering_Encyclopedia_Especificacao_Mestra.md`, como PATCH 1.1.1, com entrada em 18.4 | O campo ainda cita o nome com sufixo `_v1.1.0`, que não existe. Alterar a especificação exige DEC e aprovação formal (18.2) | substituída pela DEC-0028 |
 
 - **DEC-0026, impacto e migração:** `checkpoints/ML_Engineering_Encyclopedia_Checkpoint_CP-0004.md` dá lugar a `ML_Engineering_Encyclopedia_Checkpoint.md`; o CP-0004 é recuperável pela tag git `CP-0004`. A especificação não muda: a seção 14 e 15.1 não exigem um arquivo por checkpoint.
 - **DEC-0027, impacto e migração:** só o cabeçalho e 18.4 da especificação; nenhum comportamento muda e não há migração.
+
+## Estrutura enxuta (2026-12-01)
+
+Aprovação das duas decisões pelo responsável do projeto: "aprovadas", em resposta ao pedido `APROVO DEC-0028 e DEC-0029`.
+
+### DEC-0028: estrutura enxuta e Especificação 2.0.0 (**aprovada**)
+
+- **Decisão:** o projeto passa a ter `CLAUDE.md`, `especificacao.md`, `indice.md`, `estado.md`, `decisoes.md`, `relacoes.md`, `tecnologias.md`, `glossario.md`, `fontes.md`, `validar.py`, `esperado.json` e `.gitattributes`, todos na raiz e sem versão no nome. `estado.md` substitui o nome de arquivo usado na DEC-0026. A DEC-0027 fica substituída.
+- **Motivo:** eliminar cópias, registros vazios e relatórios de etapas encerradas.
+- **Alternativas:** manter os 27 arquivos; classificar a emenda como MINOR.
+- **Impacto e migração (18.2):** emendas em 4.6, 6.5, 10.5, 12.1, 14.1, 14.2, 15, C.6, cabeçalho, 18.4 e rodapé. O conteúdo útil foi migrado antes das remoções; o anterior está na tag git `CP-0005`. Nenhum ID ou nó muda. MAJOR, porque registros antes exigidos deixam de existir naquele formato (18.1). A pendência DA-11 (classificação da 1.1.0) deixa de precisar de decisão.
+
+### DEC-0029: listas que não existem mais (**aprovada**)
+
+- **Decisão:** encerrar sem execução, mantendo o índice como está: DA-01 (112 subdivisões de confiança média), DA-03 (5 fusões e 3 reposicionamentos), DA-04 (23 conversões em referência), DA-05 (propostas de sobreposições, novas relações e outras mudanças amplas), DA-07 (reorganização das áreas 16 e 34 e refinamentos associados), OP-05 (relações e sobreposições a reposicionar) e OP-08 (linhas novas do glossário de desambiguação).
+- **Motivo:** os originais não estão disponíveis e os documentos do repositório não bastam para executar os itens.
+- **Impacto:** fusões e reposicionamentos deixam de bloquear a aprovação do índice. Encerrar não significa que o índice foi revisado nesses pontos; granularidade segue em LAC-0016 e classificação em LAC-0003. Proposta futura exige nova análise; após o congelamento vale 4.5.
+- **Não decide:** 22.1.2.1 a 22.1.2.4, a direção de APLICA-SE-EM nem as DEC-0013 a DEC-0018 e DEC-0020 a DEC-0025.
 
 ## Premissas adotadas
 

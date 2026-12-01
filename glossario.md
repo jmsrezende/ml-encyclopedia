@@ -1,4 +1,4 @@
-# Glossário e Glossário de Desambiguação
+# Glossário
 
 ## Homônimos (7.6)
 
@@ -47,3 +47,21 @@
 | HELM | benchmark Holistic Evaluation of Language Models | 19.7.2 Stanford HELM |
 | Observabilidade | geral | 5.7.1.2 Instrumentação com OpenTelemetry |
 | Observabilidade | de infraestrutura | 24.6.1 Prometheus |
+
+## Nomes anteriores (aliases, N12)
+
+Devem migrar para os aliases das fichas quando elas existirem.
+
+| ID | Nome anterior (alias) | Nome novo |
+|---|---|---|
+| 1.8.4.3 | Controle ótimo (LQR e princípio de Pontryagin) | Controle ótimo |
+| 2.3.2.3 | Valor-p, poder e tamanho de efeito | Valor-p e tamanho de efeito |
+| 15.3.1 | Reconhecimento automático de fala (ASR: CTC, RNN-T, atenção) | Reconhecimento automático de fala (ASR) |
+| 21.5.2.2 | cuBLAS e cuSOLVER | Bibliotecas NVIDIA de álgebra linear em GPU |
+| 21.5.2.5 | NVIDIA Nsight Systems e Compute | Ferramentas NVIDIA de perfilamento de GPU |
+| 22.1.3.5 | AWS Trainium e Inferentia | Aceleradores de IA da AWS |
+| 24.4.2.1 | Terraform e OpenTofu | Provisionamento declarativo de infraestrutura |
+| 24.6.4 | Jaeger e Tempo | Backends de rastreamento distribuído |
+| 25.1.3.5 | Uvicorn e Gunicorn | Servidores de aplicação ASGI e WSGI para Python |
+| 29.4.9 | NVIDIA Isaac Sim e Isaac Lab | Plataforma NVIDIA Isaac de simulação robótica |
+| 34.4.2.2 | CaDiCaL e MiniSat | Implementações de solvers SAT |

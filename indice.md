@@ -10,8 +10,8 @@
 | Total de nós (IDs) | 3688 |
 | Nós por nível | N1=34, N2=209, N3=858, N4=2092, N5=493, N6=2 |
 | Status de todos os nós | `ND` (não iniciada): este documento é só o índice |
-| Autor | Sessão de construção (Parte 2); revisão estrutural da Fase 2A (subdivisões de confiança alta e média-alta). Validação **interna**, não independente. |
-| Base | Derivada do Índice Mestre v0.2 (3688 nós), que derivou da v0.1 (3122 nós). Alterações da Fase 2A em `Fase2A_Registro_de_Alteracoes.md`; da Fase 2B em `Fase2B_Registro_de_Alteracoes.md`. Sem aprovação formal; a numeração não está congelada. DEC-0019 aprovada; DEC-0013 a DEC-0018 e DEC-0020 a DEC-0025 permanecem não ratificadas. |
+| Autor | Sessão de construção; revisão estrutural posterior. Validação **interna**, não independente. |
+| Base | Sem aprovação formal; a numeração não está congelada. Histórico no git; decisões em `decisoes.md`. |
 
 ## Como ler
 
@@ -23,7 +23,7 @@ Formato de cada linha (especificação 1.1.0, 4.10):
 - Nós `TCN` acrescentam `mat=` (maturidade) e `ver=` (data de verificação ou `NV`, não verificado).
 - Linhas `- ↪ [→ ID-alvo] Nome-alvo · relação=REL · motivo=texto` (especificação 4.10, DEC-0019) são **referências** a um conhecimento cujo lar canônico está em outro nó. O ID entre colchetes é o **ID do nó-alvo**, não um ID próprio da referência. Elas não são nós, não têm ID próprio e não entram nas contagens.
 - A importância (`imp`) refere-se ao perfil-base P-GEN. O código `EME` aparece em campos distintos (`imp=` e `mat=`) com significados distintos.
-- Classe tecnológica, volatilidade, relações e sobreposições estão nos registros complementares.
+- Classe tecnológica e volatilidade estão em `tecnologias.md`; relações e sobreposições, em `relacoes.md`.
 
 ## Sumário das grandes áreas
 
@@ -4034,4 +4034,7 @@ Maior inteiro já usado sob cada pai. O próximo ID livre é sempre o valor + 1.
 
 ## Registro de IDs retirados
 
-Nenhum ID foi retirado nesta versão (arquivo `Registro_de_IDs_Retirados.md`).
+| ID | Último nome | Data | Motivo | Destino | DEC |
+|---|---|---|---|---|---|
+
+Nenhum ID foi retirado até esta versão.

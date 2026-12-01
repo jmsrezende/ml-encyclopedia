@@ -1,6 +1,8 @@
-# Registro de Relações (referências cruzadas)
+# Relações e sobreposições
 
-Versão 0.3 (candidata, Fase 2B) · 2026-11-09 · derivado do Registro de Relações v0.1 (inalterado na v0.2) · sincronizado com o Índice Mestre v0.3.
+Índice 0.3 (candidato). As linhas de referência (↪) ficam só em `indice.md`.
+
+## Relações
 
 Relações de 7.2 declaradas no nó de origem; inversas são derivadas e não listadas. Relações no índice são declaradas ao nível da categoria mais adequada; o refinamento nó a nó ocorre na seção G das fichas.
 
@@ -241,64 +243,44 @@ Relações de 7.2 declaradas no nó de origem; inversas são derivadas e não li
 | 34.4.1.2 | Teorias módulo satisfatibilidade (SMT) | PRE | 34.4.1.1 | Solvers SAT (DPLL, CDCL) |
 | 34.6 | Integração neural-simbólica | PRE | 34.3 | Representação |
 
-## Linhas de referência (↪) presentes no índice
+## Sobreposições legítimas (7.4)
 
-Formato no índice (DEC-0019, aprovada; especificação 1.1.0, 4.10): `- ↪ [→ ID-alvo] Nome-alvo · relação=REL · motivo=texto`. O ID é o do nó-alvo; a linha não é um nó e não tem ID próprio. "Onde aparece" é o nó dono da linha ↪ (a ↪ é declarada após o último descendente do dono).
-
-| Onde aparece | Alvo | Relação | Motivo |
+| ID | Nós | Critério | Justificativa |
 |---|---|---|---|
-| 9.2.2 Aprendizado online e teoria de regret | 11.5 Bandits e exploração | VER | bandits e regret em decisão sequencial têm lar em 11.x |
-| 9.3.1 Modelos lineares para predição | 2.5.2 Modelos lineares generalizados | VER | regressão logística como modelo estatístico tem lar em 2.x |
-| 9.7.2 Ajuste de hiperparâmetros e AutoML | 10.3.8.2 Busca de arquitetura neural (NAS) | VER | busca de arquitetura neural tem lar em 10.x |
-| 12.1.1 Fundamentos de modelagem generativa | 19.2 Métricas | VER | avaliação de geradores (FID, IS, CLIPScore) tem lar em 19.x |
-| 12.2.1 Pré-treino de LLMs | 7.6.2 Dados para modelos de fundação | PRE | dados e mixagem de pré-treino têm lar em 7.x |
-| 12.2.2 Capacidades e comportamento de LLMs | 10.6.4 Leis de escala e fenômenos emergentes | VER | capacidades emergentes e leis de escala têm lar em 10.x |
-| 12.5.2 Vídeo e 3D | 11.6.3 Dreamer e modelos de mundo latentes | VER | modelos de mundo têm lar em 11.x |
-| 13.2.2 Representações clássicas e embeddings de palavras | 17.2.2.1 Embeddings de texto e de documentos | VER | embeddings de sentenças e documentos têm lar em 17.x |
-| 16.5 Sensores e IoT | 22.5 Plataformas de borda | VER | inferência na borda: hardware em 22.x |
-| 19.3.2 Avaliação de sistemas compostos | 26.2.2.1 Red teaming de modelos e de agentes | VER | red teaming tem lar em 26.x |
-| 20.7 Custo e eficiência | 22.3.6 Pegada energética e de carbono de datacenters | VER | pegada energética de infraestrutura tem lar em 22.x |
-| 20.7 Custo e eficiência | 27.5.2.4 Impacto ambiental de IA (Green AI) | VER | impacto ambiental de IA tem lar em 27.x |
-| 10.4.2 Aprendizado auto-supervisionado | 10.4.3 Embeddings e aprendizado de métricas | VER | geometria de embeddings em 10.x |
-| 9.3.3 Métodos de kernel | 1.2.6.3 Espaços de Hilbert de núcleo reprodutor (RKHS) | PRE | fundamentos de RKHS em 1.x |
-| 9.5.4 Processos gaussianos e não paramétricos bayesianos | 2.2.3 Cálculo estocástico | VER | processos gaussianos como processos estocásticos |
-| 9.6.2 Redução de dimensionalidade e variedades | 1.7.2.3 Análise topológica de dados (homologia persistente) | VER | análise topológica de dados em 1.x |
-| 19.1 Fundamentos de avaliação | 8.1.1.5 Detecção de vazamento de dados (data leakage) | VER | detecção de vazamento de dados em 8.x |
-| 5.6.2 Testes para sistemas de ML | 19.1 Fundamentos de avaliação | VER | métodos de avaliação de modelos em 19.x |
-| 10.2 Treinamento de redes profundas | 1.3.4.1 Descida do gradiente estocástica: teoria | VER | teoria de SGD e adaptativos em 1.x |
-| 10.1.3 Retropropagação | 1.2.3.3 Diferenciação automática no modo reverso | VER | diferenciação automática em 1.x |
-| 16.1 Séries temporais e previsão com ML | 2.5.5 Séries temporais: abordagem estatística | VER | séries temporais: abordagem estatística em 2.x |
-| 17.5 Sistemas de recomendação | 11.5 Bandits e exploração | VER | exploração em recomendação usa bandits (11.x) |
-| 19.4 Experimentação online | 2.6.1 Planejamento de experimentos (DoE) | PRE | fundamentos de DoE em 2.x |
-| 19.4 Experimentação online | 11.5 Bandits e exploração | VER | experimentos adaptativos com bandits |
-| 19.3 Avaliação de LLMs e sistemas generativos | 2.5.9.1 Teoria de resposta ao item (IRT) | VER | IRT para benchmarks em 2.x |
-| 12.2 Modelos de linguagem de grande escala (LLMs) | 12.3.2 Alinhamento por preferências | VER | pós-treino e alinhamento em 12.x |
-| 18.2 Geração aumentada por recuperação (RAG) | 17.3 Índices e algoritmos de ANN | PRE | busca vetorial em 17.x |
-| 18.2 Geração aumentada por recuperação (RAG) | 6.3.4 Bancos vetoriais e extensões vetoriais | VER | bancos vetoriais em 6.x |
-| 20.1 Ciclo de vida de ML | 5.6.2 Testes para sistemas de ML | VER | testes de ML em 5.x |
-| 20.3 Pipelines e orquestração de ML | 7.3.2 Ferramentas de orquestração | VER | orquestradores gerais em 7.x |
-| 20.2 Rastreamento e gestão de artefatos | 7.4.4.7 DVC | VER | versionamento de dados em 7.x |
-| 20.5 Monitoramento e manutenção | 5.7.1.2 Instrumentação com OpenTelemetry | VER | observabilidade geral em 5.x |
-| 20.4 Serving e implantação de modelos | 24.3.2.1 Kubernetes | VER | orquestração em 24.x |
-| 21.1 Treinamento distribuído | 22.2.2.1 Slurm | VER | agendamento HPC em 22.x |
-| 21.2 Compressão e otimização de modelos | 1.4.1.4 Formatos numéricos de baixa precisão (FP16, BF16, FP8, FP4, INT8, microscaling) | PRE | formatos numéricos em 1.x |
-| 21.4 Inferência de LLMs | 10.3.3.5 Atenção agrupada (MQA, GQA, MLA) | VER | MQA, GQA e MLA reduzem o KV cache; lar da atenção agrupada em 10.x |
-| 26.3 Privacidade em ML | 26.1.3.5 Inferência de pertinência (membership inference) | VER | ataque de inferência de pertinência mede risco de privacidade; lar em 26.x |
-| 26.2 Segurança de LLMs e agentes | 18.3.1 Uso de ferramentas | VER | ferramentas de agentes em 18.x |
-| 18.4 Agentes baseados em LLMs | 26.2 Segurança de LLMs e agentes | VER | segurança de LLMs em 26.x |
-| 27.1 Robustez e confiabilidade de modelos | 9.5.5 Quantificação de incerteza em ML | VER | incerteza e calibração em 9.x |
-| 27.3 Justiça e viés | 17.4 Métodos de ranking | VER | justiça em ranking em 17.x |
-| 9.9 Estimação causal com ML | 2.6.3.7 Efeitos heterogêneos e uplift | VER | uplift em 2.x |
-| 29.2.3 Sim-to-real e randomização de domínio | 11.12 Engenharia e ferramentas de RL | VER | ferramentas de RL |
-| 22.1 Arquitetura de aceleradores | 1.4.1.4 Formatos numéricos de baixa precisão (FP16, BF16, FP8, FP4, INT8, microscaling) | VER | formatos de baixa precisão em 1.x |
-| 21.3 Compiladores e runtimes de ML | 4.1.3.5 Representações intermediárias (LLVM IR, MLIR) | VER | MLIR em 4.x |
-| 4.5 Programação de GPU | 22.1 Arquitetura de aceleradores | VER | hardware de GPU em 22.x |
-| 5.4 Integração e entrega contínuas | 20.3 Pipelines e orquestração de ML | VER | CI/CD para ML em 20.x |
-| 24.5 Serviços de nuvem para dados e ML | 7.6.1.1 Databricks | VER | plataforma de dados em 7.x |
-| 9.7.1 Engenharia de atributos | 7.5.3.1 Feast | VER | plataformas de features em 7.x |
-| 20.4 Serving e implantação de modelos | 5.4.1.3 Estratégias de implantação (blue-green, canary) | VER | estratégias de implantação (blue-green, canary) têm lar em 5.x |
-| 22.2 Computação de alto desempenho (HPC) | 6.4.3.3 Sistemas de arquivos paralelos (Lustre, GPFS) | VER | sistemas de arquivos paralelos têm lar em 6.x |
-| 12.5.3 Áudio e música generativos | 15.2.1.3 Codecs neurais de áudio | VER | codecs neurais de áudio têm lar em 15.x |
-| 8.2.1 Princípios de visualização | 9.6.2 Redução de dimensionalidade e variedades | VER | t-SNE e UMAP têm lar em 9.x |
-| 21.2.1 Quantização | 1.4.1.4 Formatos numéricos de baixa precisão (FP16, BF16, FP8, FP4, INT8, microscaling) | VER | formatos FP8 e FP4 têm lar em 1.x |
-| 2.3.2.3 Valor-p e tamanho de efeito | 2.6.1.4 Cálculo de poder e tamanho de amostra | VER | poder estatístico e cálculo de amostra têm lar em 2.x |
+| SOB-0001 | 10.1.2 Funções de perda ↔ 10.4.3 Embeddings e aprendizado de métricas | S2 | Perdas contrastivas e triplet como função objetivo (10.x) versus aprendizado de métricas e geometria de embeddings (10.x) |
+| SOB-0002 | 10.3.6 Mistura de especialistas (MoE) ↔ 21.1.1.4 Paralelismo de especialistas (MoE) | S2 | Arquitetura MoE (10.x) versus paralelismo de especialistas no treino distribuído (21.x) |
+| SOB-0003 | 11.4 Gradiente de política e atores-críticos ↔ 12.3.2.4 Otimização de política em LLMs (PPO, REINFORCE e variantes) | S1 | Algoritmos de gradiente de política em RL (11.x) versus otimização de política em LLMs com restrições próprias (12.x) |
+| SOB-0004 | 1.3.4 Otimização estocástica e em larga escala ↔ 10.2 Treinamento de redes profundas | S1 | Teoria de SGD e métodos adaptativos (1.x) versus sua aplicação, hiperparâmetros e dinâmica em redes profundas (10.x): conteúdo materialmente distinto |
+| SOB-0005 | 2.6.3 Inferência causal ↔ 9.9 Estimação causal com ML | S1 | Identificação causal (2.x) versus estimadores baseados em ML (9.x): restrições e modos de falha distintos |
+| SOB-0006 | 2.6.1 Planejamento de experimentos (DoE) ↔ 19.4 Experimentação online | S1 | Delineamento de experimentos (2.x) versus experimentação online de produto (19.x): interferência, métricas e plataformas específicas |
+| SOB-0007 | 2.5.5 Séries temporais: abordagem estatística ↔ 16.1 Séries temporais e previsão com ML | S2 | Perspectiva estatística (inferência) versus aprendizado de máquina (previsão e escala) sobre séries temporais |
+| SOB-0008 | 1.5.4 Teoria dos grafos ↔ 10.3.5 Redes neurais em grafos | S1 | Teoria dos grafos (1.x) versus redes neurais em grafos (10.x) |
+| SOB-0009 | 10.3.5 Redes neurais em grafos ↔ 16.2 Aprendizado em grafos e redes | S1 | Arquiteturas de GNN (10.x) versus tarefas e escalabilidade em grafos (16.x) |
+| SOB-0010 | 1.5.4 Teoria dos grafos ↔ 16.2.2 Ciência de redes | S1 | Matemática de grafos versus ciência de redes aplicada |
+| SOB-0011 | 6.3.4 Bancos vetoriais e extensões vetoriais ↔ 17.3 Índices e algoritmos de ANN | S3 | Bancos vetoriais (6.x) como produtos versus algoritmos de ANN (17.x) |
+| SOB-0012 | 17.3 Índices e algoritmos de ANN ↔ 18.2 Geração aumentada por recuperação (RAG) | S1 | Busca vetorial (17.x) versus arquitetura de RAG (18.x) |
+| SOB-0013 | 20.4 Serving e implantação de modelos ↔ 21.4 Inferência de LLMs | S1 | Serving geral de modelos (20.x) versus mecânica e motores de inferência de LLMs (21.x) |
+| SOB-0014 | 21.1 Treinamento distribuído ↔ 23.1 Fundamentos de sistemas distribuídos | S1 | Treino distribuído de modelos (21.x) versus fundamentos de sistemas distribuídos (23.x) |
+| SOB-0015 | 1.4.1.4 Formatos numéricos de baixa precisão (FP16, BF16, FP8, FP4, INT8, microscaling) ↔ 22.1.1.4 Suporte a esparsidade e a formatos de baixa precisão em hardware | S2 | Propriedades numéricas de formatos de baixa precisão (1.x) versus suporte em hardware (22.x) |
+| SOB-0016 | 1.4.1.4 Formatos numéricos de baixa precisão (FP16, BF16, FP8, FP4, INT8, microscaling) ↔ 21.2.1 Quantização | S1 | Formatos numéricos (1.x) versus técnicas de quantização de modelos (21.x) |
+| SOB-0017 | 21.2 Compressão e otimização de modelos ↔ 12.3.2 Alinhamento por preferências | S4 | Destilação geral (21.x) versus destilação de LLMs no pós-treino (12.x) |
+| SOB-0018 | 26.3 Privacidade em ML ↔ 7.6.2 Dados para modelos de fundação | S2 | Privacidade em ML (26.x) versus governança e anonimização de dados (7.x) |
+| SOB-0019 | 26.2 Segurança de LLMs e agentes ↔ 18.4 Agentes baseados em LLMs | S2 | Segurança de LLMs e agentes (26.x) versus controle e limites de agentes como engenharia (18.x) |
+| SOB-0020 | 11.8.4 RL baseado em preferências e modelos de recompensa ↔ 12.3.2 Alinhamento por preferências | S1 | Modelos de recompensa e RL por preferências (11.x) versus alinhamento de LLMs por preferências (12.x) |
+| SOB-0021 | 19.3 Avaliação de LLMs e sistemas generativos ↔ 20.6 LLMOps | S2 | Avaliação de LLMs (19.x) versus avaliação contínua e observabilidade em produção (20.x) |
+| SOB-0022 | 5.6.1.2 Reprodutibilidade de código e ambientes ↔ 19.1 Fundamentos de avaliação | S2 | Reprodutibilidade de código e ambientes (5.x) versus rigor e reprodutibilidade experimental (19.x) |
+| SOB-0023 | 20.7 Custo e eficiência ↔ 22.3.6 Pegada energética e de carbono de datacenters | S2 | Custos e eficiência operacional (20.x) versus infraestrutura física e energia (22.x) |
+| SOB-0024 | 27.5.2.4 Impacto ambiental de IA (Green AI) ↔ 22.3.6 Pegada energética e de carbono de datacenters | S2 | Impacto ambiental de IA como tema ético (27.x) versus infraestrutura de datacenter (22.x) |
+| SOB-0025 | 7.5.3.1 Feast ↔ 7.4.4.7 DVC | S3 | Plataformas de features e de versionamento de dados (7.x) utilizadas em MLOps (20.x) |
+| SOB-0026 | 1.9 Teoria dos jogos e teoria da decisão ↔ 11.8.4 RL baseado em preferências e modelos de recompensa | S1 | Teoria dos jogos (1.x) versus RL multiagente e preferências (11.x) |
+| SOB-0027 | 1.8.4 Teoria de controle ↔ 29.1.2 Planejamento de movimento e navegação | S2 | Teoria de controle (1.x) versus planejamento de movimento em robótica (29.x) |
+| SOB-0028 | 1.8.4.6 Estimação de estado (filtro de Kalman) ↔ 2.5.5 Séries temporais: abordagem estatística | S2 | Filtro de Kalman em controle (1.x) versus espaço de estados em séries temporais (2.x) |
+| SOB-0029 | 2.5.9.1 Teoria de resposta ao item (IRT) ↔ 19.3 Avaliação de LLMs e sistemas generativos | S2 | IRT como modelo estatístico (2.x) versus uso em avaliação de benchmarks (19.x) |
+| SOB-0030 | 9.5.5 Quantificação de incerteza em ML ↔ 2.3.6 Predição conformal e inferência livre de distribuição | S1 | Quantificação de incerteza em ML (9.x) versus predição conformal estatística (2.x) |
+| SOB-0031 | 10.2.1.7 Adam e AdamW ↔ 1.3.4.7 Métodos adaptativos: teoria (AdaGrad, RMSProp, Adam) | S1 | Uso prático de Adam e AdamW (10.x) versus teoria de métodos adaptativos (1.x) |
+| SOB-0032 | 10.4.3 Embeddings e aprendizado de métricas ↔ 17.2.2.1 Embeddings de texto e de documentos | S1 | Embeddings gerais e aprendizado de métricas (10.x) versus embeddings para recuperação (17.x) |
+| SOB-0033 | 13.2.1 Tokenização e normalização ↔ 12.2 Modelos de linguagem de grande escala (LLMs) | S2 | Tokenização como tema de NLP (13.x) versus seu papel em LLMs (12.x) |
+| SOB-0034 | 10.6.4 Leis de escala e fenômenos emergentes ↔ 12.2.1 Pré-treino de LLMs | S2 | Leis de escala como teoria (10.x) versus compute ótimo de pré-treino (12.x) |
+| SOB-0035 | 9.1.1.3 Aprendizado semi-supervisionado e auto-supervisionado ↔ 9.8.1 Aprendizado semi-supervisionado | S4 | Visão geral dos paradigmas (nível básico, 9.x) versus métodos de aprendizado semi-supervisionado (9.x) |
+| SOB-0036 | 9.1.1.3 Aprendizado semi-supervisionado e auto-supervisionado ↔ 10.4.2 Aprendizado auto-supervisionado | S4 | Visão geral dos paradigmas (9.x) versus métodos auto-supervisionados em redes profundas (10.x) |
+| SOB-0037 | 20.6.1.3 Roteamento, fallback e cascatas de modelos ↔ 25.2.3 Cascatas e roteamento de modelos | S2 | Roteamento e cascatas como operação de LLMs (20.x) versus como padrão arquitetural (25.x) |

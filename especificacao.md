@@ -4,11 +4,11 @@
 |---|---|
 | Projeto | ML Engineering Encyclopedia |
 | Documento | Especificação Mestra (a "constituição" do projeto) |
-| Versão da especificação | **1.1.0** (MINOR; emenda por DEC-0019). A v1.0.0 foi aprovada pelo responsável. |
-| Data de emissão | 2026-11-06 (v1.0.0) · 2026-11-09 (v1.1.0, data da edição; aprovação da DEC-0019 em 2026-11-10 segundo o responsável) |
-| Estado | v1.0.0 emitida e aprovada; v1.1.0 incorpora a DEC-0019 (aprovada pelo responsável) |
+| Versão da especificação | **2.0.0** (MAJOR; DEC-0028). A v1.0.0 e a emenda 1.1.0 (DEC-0019) foram aprovadas pelo responsável. |
+| Data de emissão | 2026-11-06 (v1.0.0) · 2026-11-09 (v1.1.0) · 2026-12-01 (v2.0.0) |
+| Estado | v2.0.0 incorpora a DEC-0028 (aprovada pelo responsável) |
 | Idioma de trabalho | Português do Brasil, com termos técnicos em inglês quando este for o termo dominante |
-| Arquivo | `ML_Engineering_Encyclopedia_Especificacao_Mestra_v1.1.0.md` |
+| Arquivo | `especificacao.md` |
 | Origem | Documento de continuidade `ML_Engineering_Encyclopedia_Historico.md` e prompt da Parte 1 |
 | Índice mestre | Não construído. Pertence à Parte 2. |
 
@@ -337,7 +337,7 @@ Todas as operações são **append-only**. Nenhuma altera IDs existentes.
 
 ### 4.6. Registro de IDs retirados (tombstones)
 
-Cada ID retirado permanece **para sempre** no `Registro de IDs Retirados` (formato no Anexo C), com:
+Cada ID retirado permanece **para sempre** no `Registro de IDs Retirados`, que é uma seção do índice mestre (formato no Anexo C), com:
 
 - o ID;
 - o último nome;
@@ -657,7 +657,7 @@ Se a verificação não foi possível (por exemplo, a sessão não teve acesso �
 4. Alterações de maturidade, de nome, de licença ou de descontinuação são **eventos** registrados no histórico da ficha.
 5. **Dados que a sessão NÃO DEVE afirmar de memória:** versões, preços, limites, nomes de produtos recentes, recursos de serviços, resultados de benchmarks, datas de lançamento e estado da arte. Para esses, aplica-se 11.2 (marca `[V]` ou `[N]`).
 
-**Registro de Tecnologias.** O projeto mantém um registro consolidado de tecnologias com `ID`, `nome`, `classe_tec`, `maturidade`, `volatilidade`, `verificado_em` e `status_vencimento`, para identificar vencimentos sem abrir cada ficha (15).
+**Registro de Tecnologias.** Contém, para cada `TCN`, `ID`, `nome`, `classe_tec` e `volatilidade`. `maturidade` (`mat=`) e `verificado_em` (`ver=`) ficam só na linha do nó no índice (4.10). A versão de referência e a fonte das verificações ficam no Registro de Fontes. O vencimento é calculado a partir de `verificado_em` e da volatilidade, e não armazenado (15).
 
 ### 6.6. Tecnologias compartilhadas
 
@@ -1050,14 +1050,12 @@ O status de uma categoria **NÃO** é confundido com o status da área superior.
 
 Um tópico só é adiado por **registro** `ADI-xxxx`, contendo: ID, motivo, condição de retomada e responsável. Adiar **não** é omitir: o tópico mantém o estado `ND` ou `DV` com a flag `ADIADO` e permanece visível nos checkpoints (14).
 
-### 10.5. Registro de Progresso
+### 10.5. Registro de progresso
 
-O projeto mantém um **Registro de Progresso** (15) com uma linha por nó:
-
-| ID | Nome | Tipo | Status próprio | Status agregado | Versão da ficha | Última auditoria | Flags |
-|---|---|---|---|---|---|---|---|
-
-Esse registro é a **fonte de verdade** do progresso. Ele nunca é inferido do conteúdo de uma conversa.
+- O **status próprio** de cada nó é o campo `st=` da sua linha no índice. Ele é a **fonte de verdade** do progresso e nunca é inferido do conteúdo de uma conversa.
+- O **status agregado** (10.3) é calculado, e não armazenado.
+- Versão da ficha, última auditoria e flags ficam no cabeçalho de cada ficha; adiamentos continuam registrados como `ADI` (10.4).
+- Não há arquivo de progresso separado.
 
 ---
 
@@ -1140,7 +1138,7 @@ O conhecimento de um modelo tem uma data de corte e **pode conter imprecisões**
 | # | Regra |
 |---|---|
 | A1 | Há **cinco modalidades obrigatórias**: completude disciplinar, deduplicação, consistência hierárquica, atualização tecnológica e auditoria global. |
-| A2 | Toda auditoria gera um relatório `AUD-xxxx` com: escopo (IDs), modalidade, data, auditor, método, achados (com severidade), resultado e ações. |
+| A2 | Toda auditoria gera um relatório `AUD-xxxx` com: escopo (IDs), modalidade, data, auditor, método, achados (com severidade), resultado e ações. O relatório fica em `estado.md` enquanto tiver ações abertas; depois, no histórico do git. |
 | A3 | **Independência.** O auditor **DEVERIA** ser uma **sessão distinta** da do autor, sem acesso ao raciocínio de desenvolvimento, e operando só sobre os artefatos escritos, em modo de revisão adversarial. Se isso for impossível, a auditoria é rotulada `não-independente`: ela pode levar o escopo a `AU`, mas a promoção a `AP` exige revisão adicional do responsável pelo projeto. |
 | A4 | **Severidades** na tabela abaixo. |
 | A5 | **Aprovação padrão:** zero defeitos **críticos**, zero **maiores** sem `DEC` ou `ADI`, e defeitos **menores** registrados com ação. Cada modalidade acrescenta critérios próprios. |
@@ -1278,6 +1276,8 @@ Restrições de **espaço, de tokens, de tempo ou de contexto** **NÃO** são mo
 
 O **checkpoint** preserva o estado do projeto entre conversas, sessões e diferentes LLMs. Ele **DEVE** ser suficientemente completo para que **outra LLM**, recebendo apenas os artefatos do projeto (15) e o checkpoint, continue o trabalho **sem perda de contexto** e **sem depender de nenhum raciocínio interno** de sessões anteriores.
 
+O checkpoint é o conteúdo de `estado.md`, que também reúne as pendências, as lacunas (`LAC`), os adiados (`ADI`) e as referências cruzadas pendentes (`XR`). O arquivo descreve só o estado atual; as versões anteriores ficam no git, com tags `CP-xxxx` (DEC-0026 e DEC-0028).
+
 | # | Regra |
 |---|---|
 | K1 | Todo trabalho que altera o estado do projeto **termina** com um checkpoint. |
@@ -1289,6 +1289,8 @@ O **checkpoint** preserva o estado do projeto entre conversas, sessões e difere
 | K7 | Um checkpoint **incompleto ou inconsistente** é um defeito maior. A sessão seguinte **DEVE** começar validando-o (14.5). |
 
 ### 14.2. Campos obrigatórios
+
+Os campos sobre fichas (**Áreas concluídas**, **Subáreas concluídas**, **Último ID desenvolvido** e **Próximo ID**) só são obrigatórios a partir da Parte 3.
 
 | Campo | Conteúdo |
 |---|---|
@@ -1388,46 +1390,35 @@ Esse protocolo **não** depende de nenhum raciocínio interno de sessões anteri
 
 ### 15.1. Pacote mínimo de continuidade
 
-Para continuar o projeto em qualquer sessão, ou com qualquer LLM, o pacote é:
-
-1. **Esta especificação** (versão vigente).
-2. **O índice mestre** (versão vigente), com os contadores `prox_filho`.
-3. **O Registro de Progresso.**
-4. **O Registro de IDs Retirados.**
-5. **O Registro de Decisões.**
-6. **O Registro de Lacunas, Adiados e Referências Pendentes.**
-7. **O Registro de Sobreposições Legítimas.**
-8. **O Registro de Tecnologias.**
-9. **O Glossário e o Glossário de Desambiguação.**
-10. **O último checkpoint.**
-11. **Um trecho-âncora:** uma ficha já aprovada ou de referência, que fixa a **profundidade e o formato esperados**, para evitar deriva de profundidade (17).
+Para continuar o projeto em qualquer sessão, ou com qualquer LLM, o pacote são os **arquivos do repositório** (15.2) e, quando houver fichas, **um trecho-âncora**: uma ficha já aprovada ou de referência, que fixa a **profundidade e o formato esperados**, para evitar deriva de profundidade (17).
 
 ### 15.2. Registros
 
-| Registro | Conteúdo mínimo por entrada | Formato recomendado |
+Os nomes de registro usados nesta especificação são nomes lógicos. Esta tabela indica onde cada um fica.
+
+| Registro | Conteúdo mínimo por entrada | Onde fica |
 |---|---|---|
-| **Índice mestre** | Linha do índice (4.10), `prox_filho` por pai, log de mudanças. | Markdown hierárquico. |
-| **Registro de Progresso** | ID, nome, tipo, status próprio, agregado, versão da ficha, última auditoria, flags (10.5). | Tabela. |
-| **Registro de IDs Retirados** | ID, último nome, data, motivo, destino, `DEC` (4.6). | Tabela. |
-| **Registro de Decisões** | `DEC-xxxx`, data, decisão, motivo, alternativas, impacto, autor, aprovador. | Tabela ou lista. |
-| **Registro de Lacunas** | `LAC-xxxx`, ID, descrição, severidade, plano, estado. | Tabela. |
-| **Registro de Adiados** | `ADI-xxxx`, ID, motivo, condição de retomada. | Tabela. |
-| **Registro de XR** | `XR-xxxx`, origem, destino pretendido, relação, motivo, estado. | Tabela. |
-| **Registro de Sobreposições** | `SOB-xxxx`, IDs, critério (S1–S4), justificativa. | Tabela. |
-| **Registro de Tecnologias** | ID, nome, classe, maturidade, volatilidade, `verificado_em`, vencimento. | Tabela. |
-| **Registro de Fontes** (opcional) | `SRC-xxxx` e campos de 11.4. | Tabela. |
-| **Registro de Exclusões do UR** | `EXC-xxxx`, item do UR, motivo. | Tabela. |
-| **Registro de Auditorias** | `AUD-xxxx`, modalidade, escopo, resultado, achados. | Tabela. |
-| **Glossário** | Termo, definição curta, ID do lar, aliases. | Tabela. |
-| **Glossário de Desambiguação** | Termo homônimo, sentidos, ID de cada sentido. | Tabela. |
-| **Histórico de Checkpoints** | `CP-xxxx` e data. | Lista. |
+| **Índice mestre** | Linha do índice (4.10) e `prox_filho` por pai. | `indice.md` |
+| **Registro de IDs Retirados** | ID, último nome, data, motivo, destino, `DEC` (4.6). | `indice.md` (seção própria) |
+| **Registro de Decisões** | `DEC-xxxx`, data, decisão, motivo, alternativas, impacto, autor, aprovador. | `decisoes.md` |
+| **Registro de Relações** | Origem, relação, destino (7.2). | `relacoes.md` |
+| **Registro de Sobreposições** | `SOB-xxxx`, IDs, critério (S1–S4), justificativa. | `relacoes.md` |
+| **Registro de Tecnologias** | ID, nome, `classe_tec`, volatilidade (6.5). | `tecnologias.md` |
+| **Glossário** | Termo, definição curta, ID do lar, aliases. | `glossario.md` |
+| **Glossário de Desambiguação** | Termo homônimo, sentidos, ID de cada sentido. | `glossario.md` |
+| **Registro de Fontes** (opcional) | `SRC-xxxx` e campos de 11.4; verificações de tecnologia. | `fontes.md` |
+| **Universo de Referência e Exclusões do UR** | Item do UR e nós; `EXC-xxxx`, item, motivo. | `fontes.md` |
+| **Registro de Lacunas** | `LAC-xxxx`, ID, descrição, severidade, plano, estado. | `estado.md` |
+| **Registro de Adiados** | `ADI-xxxx`, ID, motivo, condição de retomada. | `estado.md` |
+| **Registro de XR** | `XR-xxxx`, origem, destino pretendido, relação, motivo, estado. | `estado.md` |
+| **Auditorias com ações abertas** | `AUD-xxxx` (12.1). | `estado.md` |
+
+O progresso (10.5) é registrado no índice, e o histórico de checkpoints, no git: nenhum dos dois tem registro separado.
 
 ### 15.3. Organização física dos arquivos
 
-Para evitar arquivos gigantes e conflitos de edição, **DEVE-SE** dividir o conteúdo por unidades de trabalho.
-
-- **Um arquivo por grande área** (ficha FK e fichas descendentes), nomeado `AREA_<ID>_<slug>.md`.
-- **Arquivos separados** para cada registro de 15.2.
+- **Um arquivo para cada coisa**, atualizado no lugar, **sem versão no nome**. Os arquivos de 15.2 ficam na raiz.
+- **Um arquivo por grande área** para as fichas (ficha FK e fichas descendentes), nomeado `AREA_<ID>_<slug>.md`.
 - O **índice mestre** fica em arquivo próprio e é a única fonte de IDs.
 - **Nenhum** arquivo de conteúdo **DEVERIA** ultrapassar um tamanho que uma sessão consiga reler integralmente. Quando ultrapassar, divide-se por subárea, e o nome do arquivo reflete o ID da subárvore.
 
@@ -1560,6 +1551,7 @@ Decisões extraídas do documento de continuidade e da Parte 1. Estas entradas *
 |---|---|---|
 | 1.0.0 | 2026-11-06 | Emissão inicial (Parte 1). |
 | 1.1.0 | 2026-11-09 | **MINOR.** Incorpora a DEC-0019 (aprovada pelo responsável; data de aprovação informada por ele: 2026-11-10). 4.10 passa a definir o formato `- ↪ [→ ID-alvo] Nome-alvo · relação=REL · motivo=texto`, com o ID do nó-alvo (não um ID próprio), campo `relação` obrigatório e linha sem ID próprio; 4.8 esclarece o ID nas referências; A.3 acrescenta V15. Impacto: nenhum artefato existente usava o formato literal anterior (`- ↪ <ID da referência> → lar <ID do lar> · motivo=…`); o índice v0.1 já usava o formato adotado, portanto não há migração de dados. Classificada como MINOR (acréscimo do campo `relação` e formalização compatível). Alternativa considerada: PATCH 1.0.1 (esclarecimento). |
+| 2.0.0 | 2026-12-01 | **MAJOR.** DEC-0028: estrutura de arquivos enxuta. 4.6 (IDs retirados no índice), 6.5 e C.6 (colunas do Registro de Tecnologias), 10.5 (progresso no `st=`, sem registro separado), 12.1 A2 (onde ficam os relatórios), 14.1 e 14.2 (checkpoint em `estado.md`; campos de ficha a partir da Parte 3) e 15 (pacote, localização dos registros e arquivos). Regras de IDs, modalidades de auditoria e critérios de qualidade inalterados. Nenhum ID ou nó muda. |
 
 ---
 
@@ -1682,8 +1674,8 @@ Reauditoria necessária: sim|não
 ### C.6. Entrada do Registro de Tecnologias
 
 ```
-| ID | Nome | classe_tec | Maturidade | Volatilidade | verificado_em | Vencimento (dias restantes) | Fonte |
-|----|------|-----------|------------|--------------|---------------|-----------------------------|-------|
+| ID | Nome | classe_tec | Volatilidade |
+|----|------|-----------|--------------|
 ```
 
 ### C.7. Proposta de tópico
@@ -1694,4 +1686,4 @@ PROPOSTA | pai: <ID> | nome: <...> | tipo: <...> | motivo: <...> | proponente: <
 
 ---
 
-*Fim da Especificação Mestra v1.1.0.*
+*Fim da Especificação Mestra v2.0.0.*
