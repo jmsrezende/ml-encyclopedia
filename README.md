@@ -6,6 +6,12 @@ Um mapa hierárquico dos conhecimentos de **Machine Learning Engineering**, dos 
 
 **Estado:** índice **1.0.0**, com IDs congelados. Ainda não há textos sobre os tópicos (fichas); eles são opcionais e serão escritos sob demanda.
 
+## Interface visual
+
+**[Abrir no navegador](https://jmsrezende.github.io/ml-encyclopedia/)**: navegue pelo índice, busque tópicos e marque aqueles com que já está familiarizado. Cada marcação vale só para o próprio tópico. Também é possível baixar o repositório e abrir `index.html`.
+
+As marcações ficam apenas no seu navegador: a página não as envia a lugar nenhum. O site e o arquivo local guardam marcações separadas, então use sempre o mesmo. Limpar os dados do site pode apagá-las; para fazer backup ou levá-las a outro lugar, use **Exportar** e **Importar**. O `.gitignore` bloqueia o backup pelo nome padrão (`ml-encyclopedia-marcacoes*.json`); se renomeá-lo, guarde-o fora do repositório. A página foi feita para uso em computador.
+
 ## Antes de usar: limites
 
 - O índice foi construído e conferido pelo mesmo assistente de IA, **sem revisão independente nem de especialista**.
@@ -80,6 +86,9 @@ Linhas iniciadas por `↪` apontam para o lugar onde um conhecimento está: cada
 | [`relacoes.md`](relacoes.md) | ligações entre tópicos (pré-requisitos, implementações, alternativas etc.) |
 | [`especificacao.md`](especificacao.md) | as regras do projeto |
 | [`validar.py`](validar.py) | verificador de integridade |
+| [`index.html`](index.html) | a interface visual |
+| [`gerar.py`](gerar.py) | gera `dados.js` a partir do índice |
+| [`dados.js`](dados.js) | dados da interface (gerado; não editar) |
 | [`CLAUDE.md`](CLAUDE.md) | instruções para o assistente de IA que trabalha no repositório |
 
 ## Validação
@@ -90,7 +99,7 @@ Requer Python 3, sem outras dependências:
 python3 validar.py
 ```
 
-O script confere a estrutura: IDs, hierarquia, formato das linhas, referências, relações e ciclos de pré-requisitos. Ele **não** avalia se o conteúdo está correto ou completo.
+O script confere a estrutura: IDs, hierarquia, formato das linhas, referências, relações e ciclos de pré-requisitos, além de verificar se `dados.js` está em dia (depois de mudar o índice, rode `python3 gerar.py`). Ele **não** avalia se o conteúdo está correto ou completo.
 
 ## IDs
 

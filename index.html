@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ML Engineering Encyclopedia</title>
+<style>
+  :root { color-scheme: light dark; --fundo: #fff; --texto: #1f2328; --suave: #636c76; --linha: #d8dee4; --destaque: #0969da; --marcado: #dafbe1; --alvo: #fff1b8; }
+  @media (prefers-color-scheme: dark) {
+    :root { --fundo: #0d1117; --texto: #e6edf3; --suave: #8d96a0; --linha: #30363d; --destaque: #4493f8; --marcado: #12361f; --alvo: #5c4a00; }
+  }
+  body { margin: 0; background: var(--fundo); color: var(--texto); font: 15px/1.5 system-ui, sans-serif; }
+  header { position: sticky; top: 0; background: var(--fundo); border-bottom: 1px solid var(--linha); padding: 10px 20px; z-index: 1; }
+  h1 { font-size: 18px; margin: 0 0 8px; }
+  .barra { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  input, select, button { font: inherit; }
+  #busca { flex: 1 1 220px; max-width: 420px; }
+  #resumo, #aviso, footer, .id, .conta, .desc, .motivo { color: var(--suave); }
+  #resumo { margin: 6px 0 0; }
+  #aviso:empty { display: none; }
+  #aviso { margin: 4px 0 0; font-weight: 600; }
+  main, footer { padding: 12px 20px; max-width: 1100px; }
+  footer { border-top: 1px solid var(--linha); font-size: 13px; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  ul ul { margin-left: 10px; padding-left: 14px; border-left: 1px solid var(--linha); }
+  .no { display: flex; gap: 6px; align-items: baseline; padding: 2px 4px; border-radius: 4px; scroll-margin-top: 140px; }
+  .no.marcado { background: var(--marcado); }
+  .no.alvo { background: var(--alvo); }
+  .abre { flex: none; width: 20px; border: 0; background: none; color: var(--suave); cursor: pointer; padding: 0; }
+  .abre:disabled { visibility: hidden; }
+  .no input { flex: none; }
+  .id { flex: none; border: 0; background: none; padding: 0; font-size: 13px; cursor: pointer; font-variant-numeric: tabular-nums; }
+  .id:hover { color: var(--destaque); text-decoration: underline; }
+  .conta { font-size: 12px; white-space: nowrap; }
+  .desc { display: block; font-size: 13px; }
+  .ref { margin: 0 0 0 50px; font-size: 13px; }
+  .ref button { border: 0; background: none; padding: 0; color: var(--destaque); cursor: pointer; text-align: left; }
+  a { color: var(--destaque); }
+</style>
+</head>
+<body>
+<header>
+  <h1>ML Engineering Encyclopedia</h1>
+  <div class="barra">
+    <input id="busca" type="search" placeholder="Buscar por nome ou ID" aria-label="Buscar por nome ou ID">
+    <select id="filtro" aria-label="Filtrar por marcação">
+      <option value="todos">Todos</option>
+      <option value="marcados">Marcados</option>
+      <option value="nao">Não marcados</option>
+    </select>
+    <button id="recolher" type="button">Recolher tudo</button>
+    <button id="exportar" type="button">Exportar marcações</button>
+    <button id="importar" type="button">Importar</button>
+    <input id="arquivo" type="file" accept=".json,application/json" hidden>
+  </div>
+  <p id="resumo" aria-live="polite"></p>
+  <p id="aviso" role="alert"></p>
+</header>
+<main>
+  <ul id="arvore"></ul>
+  <noscript>Esta página precisa de JavaScript. O índice também pode ser lido em indice.md.</noscript>
+</main>
+<footer>
+  Marque os tópicos com que você já está familiarizado. Cada marcação vale só para o próprio tópico.
+  As marcações ficam salvas apenas neste navegador, e a página não as envia a lugar nenhum.
+  Limpar os dados do site pode apagá-las: exporte um backup de vez em quando.
+  O índice foi feito com ajuda de IA, sem revisão especializada
+  (<a href="https://github.com/jmsrezende/ml-encyclopedia">repositório</a>).
+</footer>
+<script src="dados.js"></script>
+<script>
+'use strict';
+const CHAVE = 'ml-encyclopedia:marcados';
+const FORMATO = 'ml-encyclopedia-marcacoes';
+const $ = id => document.getElementById(id);
+
+if (typeof DADOS === 'undefined') {
+  $('aviso').textContent = 'Não foi possível carregar dados.js. Ele precisa estar na mesma pasta desta página.';
+  throw new Error('dados.js ausente');
+}
+
+// ---------------------------------------------------------------- índice
+const nos = new Map();
+const raizes = [];
+for (const [id, nome, desc] of DADOS.nos) {
+  const partes = id.split('.');
+  const pai = id.endsWith('.0') ? null
+    : partes.length > 2 ? partes.slice(0, -1).join('.') : partes[0] + '.0';
+  const no = { id, nome, desc, pai, filhos: [], refs: [], chave: normaliza(nome) };
+  nos.set(id, no);
+  (pai ? nos.get(pai).filhos : raizes).push(no);
+}
+for (const [dono, alvo, motivo] of DADOS.refs) nos.get(dono).refs.push({ alvo, motivo });
+
+function normaliza(s) { return s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase(); }
+
+// ---------------------------------------------------------------- marcações
+let marcados = carregar();
+
+function carregar() {
+  try {
+    const lista = JSON.parse(localStorage.getItem(CHAVE) || '[]');
+    if (!Array.isArray(lista)) throw new Error('formato inesperado');
+    return new Set(lista);
+  } catch (e) {
+    $('aviso').textContent = 'Não foi possível ler as marcações salvas neste navegador.';
+    return new Set();
+  }
+}
+
+function salvar() {
+  try {
+    localStorage.setItem(CHAVE, JSON.stringify([...marcados]));
+    $('aviso').textContent = '';
+  } catch (e) {
+    $('aviso').textContent = 'O navegador não permitiu salvar. Exporte as marcações para não perdê-las.';
+  }
+}
+
+// ---------------------------------------------------------------- árvore
+const abertos = new Set();   // nós abertos na navegação normal
+let visiveis = null;         // null = sem busca nem filtro
+let abertosAgora = abertos;
+let contadores = new Map();  // id -> elemento com a contagem, só dos nós desenhados
+
+function elemento(tag, classe, texto) {
+  const e = document.createElement(tag);
+  if (classe) e.className = classe;
+  if (texto !== undefined) e.textContent = texto;
+  return e;
+}
+
+function filhosVisiveis(no) {
+  return visiveis ? no.filhos.filter(f => visiveis.has(f.id)) : no.filhos;
+}
+
+function desenhaNo(no) {
+  const li = elemento('li');
+  const linha = elemento('div', 'no');
+  linha.dataset.id = no.id;
+  linha.classList.toggle('marcado', marcados.has(no.id));
+
+  const filhos = filhosVisiveis(no);
+  const aberto = abertosAgora.has(no.id);
+
+  const abre = elemento('button', 'abre', aberto ? '▾' : '▸');
+  abre.type = 'button';
+  abre.disabled = !filhos.length;
+  abre.setAttribute('aria-expanded', aberto);
+  abre.setAttribute('aria-label', 'Subtópicos de ' + no.nome);
+  abre.onclick = () => {
+    if (!abertosAgora.delete(no.id)) abertosAgora.add(no.id);
+    const novo = desenhaNo(no);
+    li.replaceWith(novo);
+    atualizaContagens();
+    novo.querySelector('.abre').focus();
+  };
+
+  const caixa = elemento('input');
+  caixa.type = 'checkbox';
+  caixa.id = 'c' + no.id;
+  caixa.checked = marcados.has(no.id);
+  caixa.onchange = () => {
+    if (caixa.checked) marcados.add(no.id); else marcados.delete(no.id);
+    linha.classList.toggle('marcado', caixa.checked);
+    salvar();
+    atualizaContagens();
+  };
+
+  const id = elemento('button', 'id', no.id);
+  id.type = 'button';
+  id.title = 'Mostrar na árvore completa';
+  id.onclick = () => irPara(no.id);
+
+  const texto = elemento('span');
+  const rotulo = elemento('label', '', no.nome);
+  rotulo.htmlFor = caixa.id;
+  const conta = elemento('span', 'conta');
+  texto.append(rotulo, ' ', conta);
+  if (no.desc) texto.append(elemento('span', 'desc', no.desc));
+  if (no.filhos.length) contadores.set(no.id, conta);
+
+  linha.append(abre, caixa, id, texto);
+  li.append(linha);
+
+  if (aberto && !visiveis) {
+    for (const r of no.refs) {
+      const p = elemento('p', 'ref', '↪ ');
+      const b = elemento('button', '', r.alvo + ' ' + nos.get(r.alvo).nome);
+      b.type = 'button';
+      b.onclick = () => irPara(r.alvo);
+      p.append(b, elemento('span', 'motivo', ' — ' + r.motivo));
+      li.append(p);
+    }
+  }
+  // Um nó sem subtópicos também pode ter referências, então precisa abrir.
+  if (!visiveis && no.refs.length) abre.disabled = false;
+
+  if (aberto && filhos.length) {
+    const ul = elemento('ul');
+    ul.append(...filhos.map(desenhaNo));
+    li.append(ul);
+  }
+  return li;
+}
+
+function atualizaContagens() {
+  const dentro = new Map();   // id -> subtópicos marcados
+  let total = 0;
+  for (const id of marcados) {
+    const no = nos.get(id);
+    if (!no) continue;
+    total++;
+    for (let p = no.pai; p; p = nos.get(p).pai) dentro.set(p, (dentro.get(p) || 0) + 1);
+  }
+  for (const [id, e] of contadores) {
+    e.textContent = '(' + (dentro.get(id) || 0) + '/' + quantos(nos.get(id)) + ' subtópicos)';
+  }
+  $('resumo').textContent = total + ' de ' + nos.size + ' tópicos marcados · índice ' + DADOS.versao
+    + (visiveis && !visiveis.size ? ' · nenhum resultado' : '');
+}
+
+function quantos(no) {
+  if (no.total === undefined) no.total = no.filhos.reduce((s, f) => s + 1 + quantos(f), 0);
+  return no.total;
+}
+
+function calculaVisao() {
+  const busca = normaliza($('busca').value.trim());
+  const filtro = $('filtro').value;
+  const ehId = /^\d+(\.\d*)*$/.test(busca);
+  const buscando = ehId || busca.length >= 2;
+  if (!buscando && filtro === 'todos') { visiveis = null; abertosAgora = abertos; return; }
+
+  visiveis = new Set();
+  const caminhos = new Set();
+  for (const no of nos.values()) {
+    if (filtro !== 'todos' && marcados.has(no.id) !== (filtro === 'marcados')) continue;
+    if (buscando && !(ehId ? no.id === busca || no.id.startsWith(busca.replace(/\.?$/, '.'))
+                           : no.chave.includes(busca))) continue;
+    visiveis.add(no.id);
+    for (let p = no.pai; p; p = nos.get(p).pai) { visiveis.add(p); caminhos.add(p); }
+  }
+  // "Não marcados" sem busca é quase o índice todo: mantém o que já estava aberto.
+  abertosAgora = !buscando && filtro === 'nao' ? abertos : caminhos;
+}
+
+function desenha() {
+  calculaVisao();
+  contadores = new Map();
+  const lista = visiveis ? raizes.filter(r => visiveis.has(r.id)) : raizes;
+  $('arvore').replaceChildren(...lista.map(desenhaNo));
+  atualizaContagens();
+}
+
+function irPara(id) {
+  $('busca').value = '';
+  $('filtro').value = 'todos';
+  for (let p = nos.get(id).pai; p; p = nos.get(p).pai) abertos.add(p);
+  desenha();
+  const linha = document.querySelector('.no[data-id="' + id + '"]');
+  linha.classList.add('alvo');
+  linha.scrollIntoView({ block: 'center' });
+  linha.querySelector('input').focus({ preventScroll: true });
+}
+
+// ---------------------------------------------------------------- controles
+let espera;
+$('busca').oninput = () => { clearTimeout(espera); espera = setTimeout(desenha, 200); };
+$('filtro').onchange = desenha;
+$('recolher').onclick = () => { abertos.clear(); $('busca').value = ''; $('filtro').value = 'todos'; desenha(); };
+
+$('exportar').onclick = () => {
+  const conteudo = JSON.stringify({ formato: FORMATO, indice: DADOS.versao, marcados: [...marcados].sort() }, null, 1);
+  const link = elemento('a');
+  link.href = URL.createObjectURL(new Blob([conteudo], { type: 'application/json' }));
+  link.download = FORMATO + '.json';   // nome bloqueado no .gitignore
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+};
+
+$('importar').onclick = () => $('arquivo').click();
+$('arquivo').onchange = async () => {
+  const arquivo = $('arquivo').files[0];
+  $('arquivo').value = '';
+  if (!arquivo) return;
+  let dados;
+  try { dados = JSON.parse(await arquivo.text()); } catch (e) { dados = null; }
+  if (!dados || dados.formato !== FORMATO || !Array.isArray(dados.marcados)
+      || !dados.marcados.every(i => typeof i === 'string')) {
+    alert('Este arquivo não é um backup de marcações. Nada foi alterado.');
+    return;
+  }
+  const novos = new Set(dados.marcados);
+  if (!confirm('Substituir as ' + marcados.size + ' marcações atuais pelas ' + novos.size + ' do arquivo?')) return;
+  marcados = novos;
+  salvar();
+  desenha();
+};
+
+// Outra aba mudou as marcações: recarrega para não sobrescrevê-las.
+window.addEventListener('storage', e => {
+  if (e.key === CHAVE || e.key === null) { marcados = carregar(); desenha(); }
+});
+
+desenha();
+</script>
+</body>
+</html>

@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
-"""Confere a integridade de indice.md e relacoes.md (especificacao.md).
+"""Confere a integridade de indice.md e relacoes.md (especificacao.md) e se dados.js está em dia.
 
 Uso: python3 validar.py [pasta]    Sai com código 1 se houver erro.
 """
 import collections, os, re, sys
+
+sys.dont_write_bytecode = True
+from gerar import gerar
 
 PASTA = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.abspath(__file__))
 sys.stdout.reconfigure(encoding='utf-8')
@@ -107,6 +110,10 @@ def visita(u):
     estado[u] = 'fechado'
 for u in list(pre):
     if u not in estado: visita(u)
+
+# ---------------------------------------------------------------- dados da página
+if not os.path.exists(os.path.join(PASTA, 'dados.js')) or ler('dados.js') != gerar(indice):
+    erro('dados.js ausente ou desatualizado: rode python3 gerar.py')
 
 # ---------------------------------------------------------------- saída
 if not NOS: erro('nenhum nó encontrado')

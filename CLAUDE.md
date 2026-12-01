@@ -4,7 +4,7 @@ Projeto pessoal, feito por curiosidade: simples e pronto vale mais que completo 
 
 ## Estado
 
-**Projeto pronto.** Índice **1.0.0 aprovado** em 2026-12-01; **IDs congelados**: nunca renumerar nem reutilizar. Nenhuma ficha.
+**Projeto pronto.** Índice **1.0.0 aprovado** em 2026-12-01; **IDs congelados**: nunca renumerar nem reutilizar. Nenhuma ficha. Interface visual em `index.html`, para o GitHub Pages.
 Não há pendências nem próximo passo obrigatório. Fichas e mudanças no índice, só quando o responsável pedir.
 
 ## Arquivos
@@ -15,7 +15,9 @@ Não há pendências nem próximo passo obrigatório. Fichas e mudanças no índ
 | `especificacao.md` | regras do projeto |
 | `indice.md` | o índice, produto principal; única fonte de IDs (grande: busque por trechos) |
 | `relacoes.md` | ligações entre nós |
-| `validar.py` | confere a integridade do índice e das relações |
+| `validar.py` | confere a integridade do índice e das relações, e se `dados.js` está em dia |
+| `index.html` | interface visual; as marcações do responsável ficam só no navegador e nunca vão para o repositório |
+| `gerar.py`, `dados.js` | `dados.js` é gerado do índice: não editar; rodar `python3 gerar.py` quando o índice mudar |
 
 ## Como trabalhar
 
