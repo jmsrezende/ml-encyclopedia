@@ -11,6 +11,7 @@ Não há pendências nem próximo passo obrigatório. Fichas e mudanças no índ
 
 | Arquivo | Conteúdo |
 |---|---|
+| `README.md` | apresentação pública no GitHub (atualize se os números ou os arquivos mudarem) |
 | `especificacao.md` | regras do projeto |
 | `indice.md` | o índice, produto principal; única fonte de IDs (grande: busque por trechos) |
 | `relacoes.md` | ligações entre nós |
@@ -22,7 +23,7 @@ Não há pendências nem próximo passo obrigatório. Fichas e mudanças no índ
 - Aprovação da especificação e do índice é só do responsável. Nunca presuma.
 - Não crie arquivo, registro, relatório ou regra sem um problema concreto que o justifique. Um arquivo para cada coisa, sem versão no nome.
 - Antes de commit que altere o índice ou as relações: `python3 validar.py`.
-- Git só local (sem remoto). Commit só quando o responsável pedir ou autorizar. Fim de linha LF.
+- Remoto: `github.com/jmsrezende/ml-encyclopedia`, **público**. Commit e push só quando o responsável pedir ou autorizar; nunca `push --force`. Fim de linha LF.
 - O processo anterior (decisões, pendências, lacunas, auditorias, fontes) foi encerrado, não resolvido. Está na tag `CP-0006`: `git show CP-0006:<arquivo>`.
 
 ## Quando este estado mudar
