@@ -3,7 +3,7 @@
 Enciclopédia hierárquica de conhecimentos de ML Engineering, em Markdown, construída em etapas:
 Parte 1 (especificação mestra) e Parte 2 (índice mestre). A Parte 3 (fichas) **só com autorização explícita**.
 
-## Estado (checkpoint CP-0004, 2026-11-09)
+## Estado (checkpoint CP-0005, 2026-12-01)
 
 - Especificação **1.1.0**. Índice **0.3, candidato, NÃO aprovado**; numeração **não congelada**.
 - 3688 nós, 532 TCN, 234 relações, 55 referências ↪, 37 sobreposições. Nenhuma ficha (todos ND).
@@ -17,7 +17,7 @@ Parte 1 (especificação mestra) e Parte 2 (índice mestre). A Parte 3 (fichas) 
 | `*Especificacao_Mestra.md` | norma do projeto |
 | `*Indice_Mestre.md` | índice; única fonte de IDs (grande: busque por trechos) |
 | `registros/` | progresso, relações, decisões, lacunas, tecnologias, IDs retirados, sobreposições, fontes, exclusões e UR, auditorias, glossário, visões derivadas, histórico de checkpoints |
-| `checkpoints/` | um arquivo por checkpoint |
+| `*Checkpoint.md` | checkpoint mais recente (único; anteriores no git) |
 | `relatorios/` | relatórios da Parte 2 e da Fase 2B e saídas do validador (`validacao/`) |
 | `scripts/` | validador; `historico/` guarda a checagem de migração v0.2 → v0.3 |
 
@@ -28,15 +28,20 @@ Parte 1 (especificação mestra) e Parte 2 (índice mestre). A Parte 3 (fichas) 
 - Aprovações só pelo responsável (`APROVO <ID ou escopo>`; índice: `APROVO O ÍNDICE vX.Y.Z`). Nunca presuma.
 - Não congele IDs, não expanda disciplinas e não execute itens adiados sem autorização.
 - Só o índice cria IDs (4.9). IDs retirados não são reutilizados.
-- Todo trabalho que altera o estado termina com um checkpoint novo (14.1), registrado no histórico.
+- Todo trabalho que altera o estado termina com um checkpoint novo (14.1): atualize `*Checkpoint.md` e acrescente a linha no histórico.
 - Foco: chegar a uma primeira versão final funcional do índice, sem auditorias repetitivas; registre as pendências com transparência.
 
 ## Versionamento
 
-- Edite os arquivos no lugar; **não** crie cópias `_vX.Y`. A versão fica no cabeçalho e no git.
+- Um arquivo para cada coisa, atualizado no lugar. **Nenhum** nome de arquivo leva versão (nem documentos, scripts ou saídas); não crie arquivo novo para uma nova versão. A versão fica no cabeçalho (quando houver) e no git.
 - Mantenha os nomes dos arquivos: o validador os localiza por prefixo + nome.
-- Checkpoints continuam em arquivos separados.
-- Relatórios e checkpoints antigos citam nomes com sufixo de versão; são os arquivos atuais sem o sufixo.
+- Checkpoint em arquivo único (DEC-0026). Cada checkpoint fechado vira um commit com a tag `CP-xxxx`.
+- Git só local (sem remoto). Commit só quando o responsável pedir ou autorizar.
+- Relatórios antigos citam nomes com sufixo de versão; correspondem aos arquivos atuais sem o sufixo.
+
+## Decisão pendente (não bloqueia o índice)
+
+- DEC-0027: corrigir o nome de arquivo no cabeçalho da especificação (PATCH 1.1.1).
 
 ## Decisões pendentes (bloqueiam a aprovação do índice)
 
@@ -48,9 +53,7 @@ Parte 1 (especificação mestra) e Parte 2 (índice mestre). A Parte 3 (fichas) 
 ## Validação
 
 ```
-python3 scripts/validate_indice_v03.py --dir . registros checkpoints relatorios --out relatorios/validacao --esperado scripts/esperado_v03.json
+python3 scripts/validate_indice.py --dir . registros relatorios --out relatorios/validacao --esperado scripts/esperado.json
 ```
 
-**Ainda não roda:** falta `checkpoints/ML_Engineering_Encyclopedia_Checkpoint_CP-0002.md`
-(original no chat de 08/11; não criar substituto vazio). Se não existir mais, retirar essa dependência do validador.
-Ao resolver, retire esta pendência.
+`scripts/historico/consistencia.py` não faz parte da validação (exige as árvores v0.1 e v0.2, ausentes).

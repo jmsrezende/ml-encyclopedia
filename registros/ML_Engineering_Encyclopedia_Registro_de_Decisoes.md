@@ -1,6 +1,6 @@
 # Registro de Decisões
 
-Versão 0.3 · 2026-11-09 · alterações desta versão: DEC-0019 passa de "proposta" a "aprovada" (detalhes abaixo). Nenhuma outra decisão mudou de estado.
+Versão 0.4 · 2026-12-01 · alterações desta versão: DEC-0026 registrada como aprovada; DEC-0027 registrada como proposta (detalhes no fim). Nenhuma outra decisão mudou de estado.
 
 ## Decisões da Parte 1 (especificação v1.0.0, aprovada)
 
@@ -48,6 +48,16 @@ Versão 0.3 · 2026-11-09 · alterações desta versão: DEC-0019 passa de "prop
 - **Efeito normativo:** Especificação Mestra v1.1.0 (MINOR): 4.10, 4.8, A.3 (V15) e 18.4. Justificativa do MINOR: acrescenta o campo obrigatório `relação` e formaliza o formato, de forma compatível; nenhum artefato conforme ao literal anterior existia (o índice v0.1 já usava o formato adotado). PATCH 1.0.1 seria a alternativa de classificação.
 - **Impacto e migração (18.2):** Índice (cabeçalho e linhas ↪ revisadas na Fase 2B), Registro de Relações (seção de ↪), validador (`X-REF-FORMATO` passa a verificar a conformidade ao formato aprovado e a consistência entre 4.10 e este registro). Sem renumeração.
 - **Limite:** esta aprovação não ratifica nenhuma outra DEC. DEC-0013 a DEC-0018 e DEC-0020 a DEC-0025 permanecem propostas.
+
+## Decisões posteriores à Fase 2B
+
+| ID | Data | Decisão | Motivo | Estado |
+|---|---|---|---|---|
+| DEC-0026 | 2026-12-01 | Há um único arquivo de checkpoint, que descreve o mais recente; as versões anteriores, a partir do CP-0004, ficam no git. A numeração `CP-xxxx` continua | Versionamento pelo git, sem um arquivo por checkpoint | **aprovada** pelo responsável do projeto (`APROVO DEC-0026`) |
+| DEC-0027 | 2026-12-01 | Corrigir o campo "Arquivo" do cabeçalho da especificação para `ML_Engineering_Encyclopedia_Especificacao_Mestra.md`, como PATCH 1.1.1, com entrada em 18.4 | O campo ainda cita o nome com sufixo `_v1.1.0`, que não existe. Alterar a especificação exige DEC e aprovação formal (18.2) | proposta |
+
+- **DEC-0026, impacto e migração:** `checkpoints/ML_Engineering_Encyclopedia_Checkpoint_CP-0004.md` dá lugar a `ML_Engineering_Encyclopedia_Checkpoint.md`; o CP-0004 é recuperável pela tag git `CP-0004`. A especificação não muda: a seção 14 e 15.1 não exigem um arquivo por checkpoint.
+- **DEC-0027, impacto e migração:** só o cabeçalho e 18.4 da especificação; nenhum comportamento muda e não há migração.
 
 ## Premissas adotadas
 

@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """
-Validador do Índice Mestre da ML Engineering Encyclopedia (v0.1 -> linha de base; v0.2: parâmetro --esperado; v0.3: resolução de versões, formato DEC-0019)
+Validador do Índice Mestre da ML Engineering Encyclopedia
 Lê APENAS os arquivos Markdown publicados (nunca a fonte de geração).
 Implementa V1..V14 (Anexo A.3 da Especificação Mestra v1.0.0), os itens (1)-(12) de
 AUD-HIE (seção 12.3) e verificações adicionais de consistência entre registros.
-Uso:  python3 validate_indice_v03.py --dir <pasta1> [<pasta2> ...] --out <pasta de saída> [--esperado esperado_v03.json]
---dir aceita várias pastas em ordem de prioridade; para cada registro usa-se o primeiro arquivo encontrado entre
-NOME_v1.1.0.md, NOME_v0.3.md, NOME_v0.2.md e NOME.md (nesta ordem de sufixo, pasta a pasta).
+Uso:  python3 validate_indice.py --dir <pasta1> [<pasta2> ...] --out <pasta de saída> [--esperado esperado.json]
+--dir aceita várias pastas em ordem de prioridade; para cada registro usa-se o primeiro arquivo PREFIXO+NOME.md encontrado.
+Os nomes de arquivo não levam versão: versões anteriores ficam no git. O checkpoint não é lido nem entra nos hashes.
 Determinístico: mesma entrada => mesma saída (ordem estável, sem datas na saída).
 """
 import re, sys, json, hashlib, argparse, collections, os
@@ -15,21 +15,19 @@ P = argparse.ArgumentParser()
 P.add_argument('--dir', nargs='+', default=['/mnt/user-data/uploads'])
 P.add_argument('--out', default='.')
 P.add_argument('--prefix', default='ML_Engineering_Encyclopedia_')
-P.add_argument('--esperado', default=None, help='JSON com contagens esperadas (modo v0.2); sem ele, usa as contagens do relatório v0.1')
+P.add_argument('--esperado', default=None, help='JSON com contagens esperadas; sem ele, usa as contagens do relatório v0.1')
 A = P.parse_args()
 
-SUFIXOS = ['_v1.1.0', '_v0.3', '_v0.2', '']
 def path_of(name):
     for d in A.dir:
-        for sf in SUFIXOS:
-            p = os.path.join(d, A.prefix + name + sf + '.md')
-            if os.path.exists(p): return p
+        p = os.path.join(d, A.prefix + name + '.md')
+        if os.path.exists(p): return p
     raise FileNotFoundError(name)
 def rd(name):
     return open(path_of(name), encoding='utf-8').read().replace('\r', '')
 
 FILES = ['Especificacao_Mestra','Indice_Mestre','Registro_de_Progresso','Registro_de_Relacoes','Registro_de_Tecnologias',
-         'Relatorio_Parte2','Visoes_Derivadas','Checkpoint_CP-0002','Glossario','Historico_de_Checkpoints',
+         'Relatorio_Parte2','Visoes_Derivadas','Glossario','Historico_de_Checkpoints',
          'Registro_de_Auditorias','Registro_de_Decisoes','Registro_de_Exclusoes_e_UR','Registro_de_Fontes',
          'Registro_de_IDs_Retirados','Registro_de_Lacunas_Adiados_XR','Registro_de_Sobreposicoes']
 HASH = {}
@@ -397,7 +395,7 @@ SEVORD = {'Crítico': 0, 'Maior': 1, 'Menor': 2}
 FIND.sort(key=lambda f: (SEVORD[f['sev']], f['codigo'], f['msg'], f['ids']))
 res = {'sha256': HASH, 'contagens': C, 'achados': FIND, 'indicadores': INFO}
 os.makedirs(A.out, exist_ok=True)
-json.dump(res, open(os.path.join(A.out, 'validador_resultados_v03.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1, sort_keys=False)
+json.dump(res, open(os.path.join(A.out, 'validador_resultados.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1, sort_keys=False)
 byc = collections.Counter((f['sev'], f['codigo']) for f in FIND)
 print('ACHADOS por (severidade, código):')
 for (s, c), v in sorted(byc.items(), key=lambda x: (SEVORD[x[0][0]], x[0][1])): print('  %-8s %-22s %d' % (s, c, v))
