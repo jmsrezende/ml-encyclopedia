@@ -1,0 +1,4037 @@
+# ML Engineering Encyclopedia — Índice Mestre
+
+| Campo | Valor |
+|---|---|
+| Projeto | ML Engineering Encyclopedia |
+| Versão do índice | **0.3 (Rascunho — candidata consolidada da Fase 2B; não aprovada)** |
+| Versão da especificação | 1.1.0 (emenda DEC-0019; v1.0.0 aprovada) |
+| Estado da numeração | **Não congelada** (4.4). O congelamento depende da aprovação formal (`APROVO O ÍNDICE vX.Y.Z`). |
+| Data | 2026-11-09 (v0.2: 2026-11-09; v0.1: 2026-11-06) |
+| Total de nós (IDs) | 3688 |
+| Nós por nível | N1=34, N2=209, N3=858, N4=2092, N5=493, N6=2 |
+| Status de todos os nós | `ND` (não iniciada): este documento é só o índice |
+| Autor | Sessão de construção (Parte 2); revisão estrutural da Fase 2A (subdivisões de confiança alta e média-alta). Validação **interna**, não independente. |
+| Base | Derivada do Índice Mestre v0.2 (3688 nós), que derivou da v0.1 (3122 nós). Alterações da Fase 2A em `Fase2A_Registro_de_Alteracoes.md`; da Fase 2B em `Fase2B_Registro_de_Alteracoes.md`. Sem aprovação formal; a numeração não está congelada. DEC-0019 aprovada; DEC-0013 a DEC-0018 e DEC-0020 a DEC-0025 permanecem não ratificadas. |
+
+## Como ler
+
+Formato de cada linha (especificação 1.1.0, 4.10):
+
+`- **<ID>** <Nome> · tipo=<ORG|CNC|MTD|TCN|CSU|CMT> · dom=<BAS|INT|AVA|EXP|FRO> · imp=<FUN|CPL|ESP|EME> · nat=<tags> · lar=<ID> · st=<ND|DV|DS|AU|AP>`
+
+- Nós `ORG` omitem `dom`, `imp`, `nat` e `lar` (derivados, 5.5). Após `—` vem a descrição de escopo, quando existe.
+- Nós `TCN` acrescentam `mat=` (maturidade) e `ver=` (data de verificação ou `NV`, não verificado).
+- Linhas `- ↪ [→ ID-alvo] Nome-alvo · relação=REL · motivo=texto` (especificação 4.10, DEC-0019) são **referências** a um conhecimento cujo lar canônico está em outro nó. O ID entre colchetes é o **ID do nó-alvo**, não um ID próprio da referência. Elas não são nós, não têm ID próprio e não entram nas contagens.
+- A importância (`imp`) refere-se ao perfil-base P-GEN. O código `EME` aparece em campos distintos (`imp=` e `mat=`) com significados distintos.
+- Classe tecnológica, volatilidade, relações e sobreposições estão nos registros complementares.
+
+## Sumário das grandes áreas
+
+| ID | Grande área | Nós na subárvore |
+|---|---|---|
+| 1.0 | Matemática pura e aplicada | 336 |
+| 2.0 | Probabilidade, estatística e teoria da informação | 247 |
+| 3.0 | Fundamentos de ciência da computação | 142 |
+| 4.0 | Programação e linguagens | 110 |
+| 5.0 | Engenharia de software | 111 |
+| 6.0 | Bancos de dados e sistemas de informação | 129 |
+| 7.0 | Engenharia de dados | 111 |
+| 8.0 | Análise, visualização e processamento de dados | 51 |
+| 9.0 | Machine Learning clássico e teoria da aprendizagem | 234 |
+| 10.0 | Deep Learning | 204 |
+| 11.0 | Aprendizagem por reforço e decisão sequencial | 95 |
+| 12.0 | IA generativa e modelos fundacionais | 133 |
+| 13.0 | Processamento de linguagem natural | 76 |
+| 14.0 | Visão computacional | 97 |
+| 15.0 | Áudio, fala e processamento de sinais | 41 |
+| 16.0 | Séries temporais, grafos, dados tabulares e demais modalidades | 69 |
+| 17.0 | Recuperação de informação, busca, recomendação e ranking | 94 |
+| 18.0 | Sistemas baseados em LLMs: prompting, RAG, agentes e ferramentas | 97 |
+| 19.0 | Avaliação, experimentação e medição de sistemas de ML | 109 |
+| 20.0 | MLOps, LLMOps e operação de sistemas de ML | 106 |
+| 21.0 | Treinamento em escala e engenharia de inferência | 133 |
+| 22.0 | Hardware, aceleradores e computação de alto desempenho | 77 |
+| 23.0 | Sistemas distribuídos, concorrência e computação paralela | 75 |
+| 24.0 | Cloud computing, infraestrutura, contêineres e orquestração | 121 |
+| 25.0 | Arquitetura de software e de sistemas de IA | 64 |
+| 26.0 | Segurança e privacidade em IA | 111 |
+| 27.0 | IA confiável, responsável e governança | 133 |
+| 28.0 | Pesquisa científica e metodologia | 49 |
+| 29.0 | Robótica, IA incorporada e sistemas autônomos | 55 |
+| 30.0 | IA aplicada a domínios científicos e industriais | 74 |
+| 31.0 | Negócios, produto e economia de IA | 49 |
+| 32.0 | Competências profissionais e humanas | 46 |
+| 33.0 | Fundamentos interdisciplinares | 52 |
+| 34.0 | IA simbólica, busca e planejamento | 57 |
+
+## 1.0 Matemática pura e aplicada
+
+- **1.0** Matemática pura e aplicada · tipo=ORG · st=ND — Estruturas e métodos matemáticos formais que sustentam ML: álgebra, análise, otimização, métodos numéricos, matemática discreta, geometria, dinâmica e decisão. Probabilidade e estatística ficam em 2.0.
+  - **1.1** Álgebra linear · tipo=ORG · st=ND — Espaços vetoriais, matrizes, espectro e decomposições. Aspectos numéricos ficam em 1.4.
+    - **1.1.1** Vetores e espaços vetoriais · tipo=CNC · dom=BAS · imp=FUN · nat=MAT · lar=1.1.1 · st=ND
+      - **1.1.1.1** Espaços vetoriais e subespaços · tipo=CNC · dom=INT · imp=FUN · nat=MAT · lar=1.1.1.1 · st=ND
+      - **1.1.1.2** Base, dimensão e independência linear · tipo=CNC · dom=INT · imp=FUN · nat=MAT · lar=1.1.1.2 · st=ND
+      - **1.1.1.3** Produto interno e espaços com produto interno · tipo=CNC · dom=INT · imp=FUN · nat=MAT · lar=1.1.1.3 · st=ND
+      - **1.1.1.4** Normas vetoriais e matriciais · tipo=CNC · dom=INT · imp=FUN · nat=MAT · lar=1.1.1.4 · st=ND
+      - **1.1.1.5** Ortogonalidade e projeções · tipo=CNC · dom=INT · imp=FUN · nat=MAT · lar=1.1.1.5 · st=ND
+      - **1.1.1.6** Espaços duais e formas bilineares · tipo=CNC · dom=INT · imp=FUN · nat=MAT · lar=1.1.1.6 · st=ND
+    - **1.1.2** Matrizes e transformações lineares · tipo=CNC · dom=BAS · imp=FUN · nat=MAT · lar=1.1.2 · st=ND
+      - **1.1.2.1** Operações matriciais · tipo=CNC · dom=BAS · imp=FUN · nat=MAT · lar=1.1.2.1 · st=ND
+      - **1.1.2.2** Transformações lineares e representação matricial · tipo=CNC · dom=BAS · imp=FUN · nat=MAT · lar=1.1.2.2 · st=ND
+      - **1.1.2.3** Posto, núcleo e imagem · tipo=CNC · dom=BAS · imp=FUN · nat=MAT · lar=1.1.2.3 · st=ND
+      - **1.1.2.4** Sistemas lineares e eliminação gaussiana · tipo=CNC · dom=BAS · imp=FUN · nat=MAT · lar=1.1.2.4 · st=ND
+      - **1.1.2.5** Determinantes · tipo=CNC · dom=BAS · imp=FUN · nat=MAT · lar=1.1.2.5 · st=ND
+      - **1.1.2.6** Matrizes especiais (simétricas, ortogonais, esparsas, circulantes) · tipo=CNC · dom=BAS · imp=FUN · nat=MAT · lar=1.1.2.6 · st=ND
+        - **1.1.2.6.1** Matrizes simétricas e hermitianas · tipo=CNC · dom=BAS · imp=FUN · nat=MAT · lar=1.1.2.6.1 · st=ND
+        - **1.1.2.6.2** Matrizes ortogonais e unitárias · tipo=CNC · dom=BAS · imp=FUN · nat=MAT · lar=1.1.2.6.2 · st=ND
+        - **1.1.2.6.3** Matrizes esparsas e formatos de armazenamento · tipo=CNC · dom=BAS · imp=FUN · nat=MAT · lar=1.1.2.6.3 · st=ND
+        - **1.1.2.6.4** Matrizes circulantes · tipo=CNC · dom=BAS · imp=FUN · nat=MAT · lar=1.1.2.6.4 · st=ND
+    - **1.1.3** Autovalores e autovetores · tipo=CNC · dom=INT · imp=FUN · nat=MAT · lar=1.1.3 · st=ND
+      - **1.1.3.1** Diagonalização e forma de Jordan · tipo=CNC · dom=INT · imp=FUN · nat=MAT · lar=1.1.3.1 · st=ND
+      - **1.1.3.2** Teorema espectral para matrizes simétricas · tipo=CNC · dom=INT · imp=FUN · nat=MAT · lar=1.1.3.2 · st=ND
+      - **1.1.3.3** Matrizes definidas positivas e formas quadráticas · tipo=CNC · dom=INT · imp=FUN · nat=MAT · lar=1.1.3.3 · st=ND
+      - **1.1.3.4** Quociente de Rayleigh e princípios variacionais · tipo=CNC · dom=INT · imp=FUN · nat=MAT · lar=1.1.3.4 · st=ND
+      - **1.1.3.5** Perturbação espectral e teorema de Gershgorin · tipo=CNC · dom=INT · imp=FUN · nat=MAT · lar=1.1.3.5 · st=ND
+    - **1.1.4** Decomposições matriciais · tipo=CNC · dom=INT · imp=FUN · nat=MAT · lar=1.1.4 · st=ND
+      - **1.1.4.1** Decomposição LU · tipo=MTD · dom=INT · imp=CPL · nat=MAT · lar=1.1.4.1 · st=ND
+      - **1.1.4.2** Decomposição QR · tipo=MTD · dom=INT · imp=CPL · nat=MAT · lar=1.1.4.2 · st=ND
+      - **1.1.4.3** Decomposição de Cholesky · tipo=MTD · dom=INT · imp=CPL · nat=MAT · lar=1.1.4.3 · st=ND
+      - **1.1.4.4** Decomposição de Schur · tipo=MTD · dom=INT · imp=CPL · nat=MAT · lar=1.1.4.4 · st=ND
+      - **1.1.4.5** Decomposição em valores singulares (SVD) · tipo=MTD · dom=INT · imp=FUN · nat=MAT · lar=1.1.4.5 · st=ND
+      - **1.1.4.6** Pseudoinversa de Moore–Penrose · tipo=MTD · dom=INT · imp=FUN · nat=MAT · lar=1.1.4.6 · st=ND
+      - **1.1.4.7** Aproximação de baixo posto (Eckart–Young) · tipo=MTD · dom=INT · imp=FUN · nat=MAT · lar=1.1.4.7 · st=ND
+      - **1.1.4.8** Fatoração de matrizes não negativas (NMF) · tipo=MTD · dom=AVA · imp=ESP · nat=MAT · lar=1.1.4.8 · st=ND
+      - **1.1.4.9** Decomposições CUR e interpolativa · tipo=MTD · dom=AVA · imp=ESP · nat=MAT · lar=1.1.4.9 · st=ND
+    - **1.1.5** Álgebra multilinear e tensores · tipo=CNC · dom=INT · imp=FUN · nat=MAT · lar=1.1.5 · st=ND
+      - **1.1.5.1** Produto tensorial e contração (notação de Einstein) · tipo=CNC · dom=INT · imp=FUN · nat=MAT · lar=1.1.5.1 · st=ND
+      - **1.1.5.2** Decomposições tensoriais (CP, Tucker, Tensor Train) · tipo=CNC · dom=AVA · imp=ESP · nat=MAT · lar=1.1.5.2 · st=ND
+        - **1.1.5.2.1** Decomposição CP · tipo=MTD · dom=AVA · imp=ESP · nat=MAT · lar=1.1.5.2.1 · st=ND
+        - **1.1.5.2.2** Decomposição de Tucker · tipo=MTD · dom=AVA · imp=ESP · nat=MAT · lar=1.1.5.2.2 · st=ND
+        - **1.1.5.2.3** Tensor Train · tipo=MTD · dom=AVA · imp=ESP · nat=MAT · lar=1.1.5.2.3 · st=ND
+    - **1.1.6** Álgebra linear randomizada · tipo=CNC · dom=AVA · imp=ESP · nat=MAT · lar=1.1.6 · st=ND
+      - **1.1.6.1** Lema de Johnson–Lindenstrauss e projeções aleatórias · tipo=MTD · dom=AVA · imp=ESP · nat=MAT · lar=1.1.6.1 · st=ND
+      - **1.1.6.2** Sketching de matrizes · tipo=MTD · dom=AVA · imp=ESP · nat=MAT · lar=1.1.6.2 · st=ND
+      - **1.1.6.3** SVD randomizada · tipo=MTD · dom=AVA · imp=ESP · nat=MAT · lar=1.1.6.3 · st=ND
+  - **1.2** Cálculo e análise · tipo=ORG · st=ND — Cálculo diferencial e integral, análise real e complexa, medida, análise funcional e harmônica.
+    - **1.2.1** Cálculo de uma variável · tipo=CNC · dom=BAS · imp=FUN · nat=MAT · lar=1.2.1 · st=ND
+      - **1.2.1.1** Limites e continuidade · tipo=CNC · dom=BAS · imp=FUN · nat=MAT · lar=1.2.1.1 · st=ND
+      - **1.2.1.2** Derivadas · tipo=CNC · dom=BAS · imp=FUN · nat=MAT · lar=1.2.1.2 · st=ND
+      - **1.2.1.3** Integrais · tipo=CNC · dom=BAS · imp=FUN · nat=MAT · lar=1.2.1.3 · st=ND
+      - **1.2.1.4** Sequências e séries · tipo=CNC · dom=BAS · imp=FUN · nat=MAT · lar=1.2.1.4 · st=ND
+      - **1.2.1.5** Séries de Taylor · tipo=CNC · dom=BAS · imp=FUN · nat=MAT · lar=1.2.1.5 · st=ND
+    - **1.2.2** Cálculo multivariável e vetorial · tipo=CNC · dom=BAS · imp=FUN · nat=MAT · lar=1.2.2 · st=ND
+      - **1.2.2.1** Derivadas parciais e gradiente · tipo=CNC · dom=BAS · imp=FUN · nat=MAT · lar=1.2.2.1 · st=ND
+      - **1.2.2.2** Matriz jacobiana · tipo=CNC · dom=BAS · imp=FUN · nat=MAT · lar=1.2.2.2 · st=ND
+      - **1.2.2.3** Matriz hessiana · tipo=CNC · dom=BAS · imp=FUN · nat=MAT · lar=1.2.2.3 · st=ND
+      - **1.2.2.4** Regra da cadeia multivariável · tipo=CNC · dom=BAS · imp=FUN · nat=MAT · lar=1.2.2.4 · st=ND
+      - **1.2.2.5** Teoremas da função inversa e implícita · tipo=CNC · dom=BAS · imp=FUN · nat=MAT · lar=1.2.2.5 · st=ND
+      - **1.2.2.6** Integrais múltiplas e mudança de variáveis · tipo=CNC · dom=BAS · imp=FUN · nat=MAT · lar=1.2.2.6 · st=ND
+      - **1.2.2.7** Cálculo vetorial (divergente, rotacional, teoremas de Green, Stokes e Gauss) · tipo=CNC · dom=INT · imp=CPL · nat=MAT · lar=1.2.2.7 · st=ND
+        - **1.2.2.7.1** Campos vetoriais, divergente e rotacional · tipo=CNC · dom=INT · imp=CPL · nat=MAT · lar=1.2.2.7.1 · st=ND
+        - **1.2.2.7.2** Teoremas de Green, Stokes e da divergência · tipo=CNC · dom=INT · imp=CPL · nat=MAT · lar=1.2.2.7.2 · st=ND
+    - **1.2.3** Cálculo matricial e diferenciação automática · tipo=CNC · dom=INT · imp=FUN · nat=MAT · lar=1.2.3 · st=ND — Teoria matemática da diferenciação de programas. O uso em frameworks fica em 4.x e a retropropagação em 10.x.
+      - **1.2.3.1** Cálculo matricial (derivadas de funções matriciais) · tipo=MTD · dom=INT · imp=FUN · nat=MAT · lar=1.2.3.1 · st=ND
+      - **1.2.3.2** Diferenciação automática no modo direto · tipo=MTD · dom=INT · imp=FUN · nat=MAT · lar=1.2.3.2 · st=ND
+      - **1.2.3.3** Diferenciação automática no modo reverso · tipo=MTD · dom=INT · imp=FUN · nat=MAT · lar=1.2.3.3 · st=ND
+      - **1.2.3.4** Produtos jacobiana-vetor e hessiana-vetor · tipo=MTD · dom=INT · imp=FUN · nat=MAT · lar=1.2.3.4 · st=ND
+      - **1.2.3.5** Grafos computacionais e tape · tipo=MTD · dom=INT · imp=FUN · nat=MAT · lar=1.2.3.5 · st=ND
+      - **1.2.3.6** Diferenciação simbólica e numérica · tipo=MTD · dom=INT · imp=FUN · nat=MAT · lar=1.2.3.6 · st=ND
+      - **1.2.3.7** Diferenciação implícita e camadas implícitas · tipo=MTD · dom=AVA · imp=ESP · nat=MAT · lar=1.2.3.7 · st=ND
+    - **1.2.4** Análise real · tipo=CNC · dom=INT · imp=CPL · nat=MAT · lar=1.2.4 · st=ND
+      - **1.2.4.1** Espaços métricos e topologia da reta · tipo=CNC · dom=INT · imp=CPL · nat=MAT · lar=1.2.4.1 · st=ND
+      - **1.2.4.2** Completude e compacidade · tipo=CNC · dom=INT · imp=CPL · nat=MAT · lar=1.2.4.2 · st=ND
+      - **1.2.4.3** Convergência pontual e uniforme · tipo=CNC · dom=INT · imp=CPL · nat=MAT · lar=1.2.4.3 · st=ND
+      - **1.2.4.4** Continuidade uniforme e funções Lipschitz · tipo=CNC · dom=INT · imp=CPL · nat=MAT · lar=1.2.4.4 · st=ND
+    - **1.2.5** Teoria da medida e integração · tipo=CNC · dom=AVA · imp=CPL · nat=MAT · lar=1.2.5 · st=ND
+      - **1.2.5.1** σ-álgebras e medidas · tipo=CNC · dom=AVA · imp=CPL · nat=MAT · lar=1.2.5.1 · st=ND
+      - **1.2.5.2** Integral de Lebesgue · tipo=CNC · dom=AVA · imp=CPL · nat=MAT · lar=1.2.5.2 · st=ND
+      - **1.2.5.3** Teoremas de convergência (monótona e dominada) · tipo=CNC · dom=AVA · imp=CPL · nat=MAT · lar=1.2.5.3 · st=ND
+      - **1.2.5.4** Teorema de Radon–Nikodym · tipo=CNC · dom=AVA · imp=CPL · nat=MAT · lar=1.2.5.4 · st=ND
+      - **1.2.5.5** Espaços Lp · tipo=CNC · dom=AVA · imp=CPL · nat=MAT · lar=1.2.5.5 · st=ND
+    - **1.2.6** Análise funcional · tipo=CNC · dom=AVA · imp=CPL · nat=MAT · lar=1.2.6 · st=ND
+      - **1.2.6.1** Espaços de Banach e de Hilbert · tipo=CNC · dom=AVA · imp=CPL · nat=MAT · lar=1.2.6.1 · st=ND
+      - **1.2.6.2** Operadores lineares limitados · tipo=CNC · dom=AVA · imp=CPL · nat=MAT · lar=1.2.6.2 · st=ND
+      - **1.2.6.3** Espaços de Hilbert de núcleo reprodutor (RKHS) · tipo=CNC · dom=AVA · imp=CPL · nat=MAT · lar=1.2.6.3 · st=ND
+      - **1.2.6.4** Teoria espectral de operadores · tipo=CNC · dom=AVA · imp=CPL · nat=MAT · lar=1.2.6.4 · st=ND
+      - **1.2.6.5** Dualidade e topologias fracas · tipo=CNC · dom=AVA · imp=CPL · nat=MAT · lar=1.2.6.5 · st=ND
+    - **1.2.7** Análise de Fourier e harmônica · tipo=CNC · dom=INT · imp=CPL · nat=MAT · lar=1.2.7 · st=ND
+      - **1.2.7.1** Séries e transformada de Fourier · tipo=CNC · dom=INT · imp=CPL · nat=MAT · lar=1.2.7.1 · st=ND
+      - **1.2.7.2** Transformada discreta de Fourier (teoria) · tipo=CNC · dom=INT · imp=CPL · nat=MAT · lar=1.2.7.2 · st=ND
+      - **1.2.7.3** Wavelets e análise multirresolução · tipo=CNC · dom=INT · imp=CPL · nat=MAT · lar=1.2.7.3 · st=ND
+      - **1.2.7.4** Análise tempo-frequência · tipo=CNC · dom=INT · imp=CPL · nat=MAT · lar=1.2.7.4 · st=ND
+      - **1.2.7.5** Teoria da amostragem de Nyquist–Shannon · tipo=CNC · dom=INT · imp=CPL · nat=MAT · lar=1.2.7.5 · st=ND
+      - **1.2.7.6** Análise harmônica em grupos · tipo=CNC · dom=INT · imp=CPL · nat=MAT · lar=1.2.7.6 · st=ND
+    - **1.2.8** Análise complexa · tipo=CNC · dom=INT · imp=ESP · nat=MAT · lar=1.2.8 · st=ND
+      - **1.2.8.1** Funções analíticas e teorema de Cauchy · tipo=CNC · dom=INT · imp=ESP · nat=MAT · lar=1.2.8.1 · st=ND
+      - **1.2.8.2** Resíduos e transformadas integrais · tipo=CNC · dom=INT · imp=ESP · nat=MAT · lar=1.2.8.2 · st=ND
+  - **1.3** Otimização · tipo=ORG · st=ND — Teoria e algoritmos de otimização matemática (lar canônico da otimização). Aplicações em redes neurais ficam em 10.x e em inferência em 21.x.
+    - **1.3.1** Fundamentos de otimização · tipo=CNC · dom=INT · imp=FUN · nat=MAT · lar=1.3.1 · st=ND
+      - **1.3.1.1** Formulação de problemas de otimização · tipo=CNC · dom=INT · imp=FUN · nat=MAT · lar=1.3.1.1 · st=ND
+      - **1.3.1.2** Condições de otimalidade de primeira e segunda ordem · tipo=CNC · dom=INT · imp=FUN · nat=MAT · lar=1.3.1.2 · st=ND
+      - **1.3.1.3** Condições KKT · tipo=CNC · dom=INT · imp=FUN · nat=MAT · lar=1.3.1.3 · st=ND
+      - **1.3.1.4** Dualidade lagrangiana · tipo=CNC · dom=INT · imp=FUN · nat=MAT · lar=1.3.1.4 · st=ND
+      - **1.3.1.5** Convexidade de conjuntos e funções · tipo=CNC · dom=INT · imp=FUN · nat=MAT · lar=1.3.1.5 · st=ND
+      - **1.3.1.6** Qualificação de restrições · tipo=CNC · dom=INT · imp=FUN · nat=MAT · lar=1.3.1.6 · st=ND
+    - **1.3.2** Otimização convexa · tipo=CNC · dom=INT · imp=FUN · nat=MAT · lar=1.3.2 · st=ND
+      - **1.3.2.1** Programação linear (simplex e pontos interiores) · tipo=MTD · dom=INT · imp=CPL · nat=MAT · lar=1.3.2.1 · st=ND
+        - **1.3.2.1.1** Método simplex · tipo=MTD · dom=INT · imp=CPL · nat=MAT · lar=1.3.2.1.1 · st=ND
+        - **1.3.2.1.2** Métodos de pontos interiores · tipo=MTD · dom=INT · imp=CPL · nat=MAT · lar=1.3.2.1.2 · st=ND
+      - **1.3.2.2** Programação quadrática · tipo=MTD · dom=INT · imp=CPL · nat=MAT · lar=1.3.2.2 · st=ND
+      - **1.3.2.3** Programação cônica (SOCP e SDP) · tipo=MTD · dom=INT · imp=CPL · nat=MAT · lar=1.3.2.3 · st=ND
+      - **1.3.2.4** Programação geométrica · tipo=MTD · dom=INT · imp=CPL · nat=MAT · lar=1.3.2.4 · st=ND
+      - **1.3.2.5** Relaxações convexas · tipo=MTD · dom=INT · imp=CPL · nat=MAT · lar=1.3.2.5 · st=ND
+      - **1.3.2.6** Otimização convexa robusta · tipo=MTD · dom=AVA · imp=ESP · nat=MAT · lar=1.3.2.6 · st=ND
+    - **1.3.3** Otimização suave sem restrições · tipo=CNC · dom=INT · imp=FUN · nat=MAT · lar=1.3.3 · st=ND
+      - **1.3.3.1** Descida do gradiente · tipo=MTD · dom=INT · imp=FUN · nat=MAT · lar=1.3.3.1 · st=ND
+      - **1.3.3.2** Busca linear e regiões de confiança · tipo=MTD · dom=INT · imp=FUN · nat=MAT · lar=1.3.3.2 · st=ND
+      - **1.3.3.3** Método de Newton e quase-Newton (BFGS, L-BFGS) · tipo=MTD · dom=INT · imp=FUN · nat=MAT · lar=1.3.3.3 · st=ND
+        - **1.3.3.3.1** Método de Newton · tipo=MTD · dom=INT · imp=FUN · nat=MAT · lar=1.3.3.3.1 · st=ND
+        - **1.3.3.3.2** Métodos quase-Newton (BFGS e L-BFGS) · tipo=MTD · dom=INT · imp=FUN · nat=MAT · lar=1.3.3.3.2 · st=ND
+      - **1.3.3.4** Gradiente conjugado · tipo=MTD · dom=INT · imp=FUN · nat=MAT · lar=1.3.3.4 · st=ND
+      - **1.3.3.5** Aceleração de Nesterov e métodos de momento · tipo=MTD · dom=INT · imp=FUN · nat=MAT · lar=1.3.3.5 · st=ND
+      - **1.3.3.6** Análise de convergência e condicionamento · tipo=MTD · dom=INT · imp=FUN · nat=MAT · lar=1.3.3.6 · st=ND
+    - **1.3.4** Otimização estocástica e em larga escala · tipo=CNC · dom=AVA · imp=CPL · nat=MAT · lar=1.3.4 · st=ND — Teoria de SGD, redução de variância, métodos adaptativos e otimização online.
+      - **1.3.4.1** Descida do gradiente estocástica: teoria · tipo=MTD · dom=AVA · imp=CPL · nat=MAT · lar=1.3.4.1 · st=ND
+      - **1.3.4.2** Redução de variância em otimização estocástica (SVRG, SAGA) · tipo=MTD · dom=AVA · imp=CPL · nat=MAT · lar=1.3.4.2 · st=ND
+      - **1.3.4.3** Métodos de coordenadas · tipo=MTD · dom=AVA · imp=CPL · nat=MAT · lar=1.3.4.3 · st=ND
+      - **1.3.4.4** Otimização online e arrependimento (regret) · tipo=MTD · dom=AVA · imp=CPL · nat=MAT · lar=1.3.4.4 · st=ND
+      - **1.3.4.5** Métodos de segunda ordem estocásticos · tipo=MTD · dom=AVA · imp=CPL · nat=MAT · lar=1.3.4.5 · st=ND
+      - **1.3.4.6** Otimização distribuída e descentralizada: teoria · tipo=MTD · dom=AVA · imp=CPL · nat=MAT · lar=1.3.4.6 · st=ND
+      - **1.3.4.7** Métodos adaptativos: teoria (AdaGrad, RMSProp, Adam) · tipo=MTD · dom=AVA · imp=CPL · nat=MAT · lar=1.3.4.7 · st=ND
+        - **1.3.4.7.1** AdaGrad · tipo=MTD · dom=AVA · imp=CPL · nat=MAT · lar=1.3.4.7.1 · st=ND
+        - **1.3.4.7.2** RMSProp · tipo=MTD · dom=AVA · imp=CPL · nat=MAT · lar=1.3.4.7.2 · st=ND
+        - **1.3.4.7.3** Adam: análise de convergência · tipo=MTD · dom=AVA · imp=CPL · nat=MAT · lar=1.3.4.7.3 · st=ND
+        - **1.3.4.7.4** Contraexemplos de convergência e AMSGrad · tipo=MTD · dom=AVA · imp=CPL · nat=MAT · lar=1.3.4.7.4 · st=ND
+    - **1.3.5** Otimização não suave e proximal · tipo=CNC · dom=AVA · imp=CPL · nat=MAT · lar=1.3.5 · st=ND
+      - **1.3.5.1** Subgradientes · tipo=MTD · dom=AVA · imp=CPL · nat=MAT · lar=1.3.5.1 · st=ND
+      - **1.3.5.2** Métodos proximais · tipo=MTD · dom=AVA · imp=CPL · nat=MAT · lar=1.3.5.2 · st=ND
+      - **1.3.5.3** Gradiente proximal e FISTA · tipo=MTD · dom=AVA · imp=CPL · nat=MAT · lar=1.3.5.3 · st=ND
+      - **1.3.5.4** ADMM · tipo=MTD · dom=AVA · imp=CPL · nat=MAT · lar=1.3.5.4 · st=ND
+      - **1.3.5.5** Dualidade de Fenchel · tipo=MTD · dom=AVA · imp=CPL · nat=MAT · lar=1.3.5.5 · st=ND
+    - **1.3.6** Otimização não convexa · tipo=CNC · dom=AVA · imp=CPL · nat=MAT · lar=1.3.6 · st=ND
+      - **1.3.6.1** Pontos de sela e paisagens de perda · tipo=CNC · dom=AVA · imp=CPL · nat=MAT · lar=1.3.6.1 · st=ND
+      - **1.3.6.2** Convergência para pontos estacionários · tipo=CNC · dom=AVA · imp=CPL · nat=MAT · lar=1.3.6.2 · st=ND
+      - **1.3.6.3** Condições Polyak–Łojasiewicz e Kurdyka–Łojasiewicz · tipo=CNC · dom=AVA · imp=CPL · nat=MAT · lar=1.3.6.3 · st=ND
+      - **1.3.6.4** Geometria de problemas de fatoração de matrizes · tipo=CNC · dom=AVA · imp=CPL · nat=MAT · lar=1.3.6.4 · st=ND
+      - **1.3.6.5** Otimização em variedades riemannianas · tipo=CNC · dom=AVA · imp=CPL · nat=MAT · lar=1.3.6.5 · st=ND
+    - **1.3.7** Otimização discreta e combinatória · tipo=CNC · dom=INT · imp=CPL · nat=MAT · lar=1.3.7 · st=ND
+      - **1.3.7.1** Programação inteira · tipo=MTD · dom=INT · imp=CPL · nat=MAT · lar=1.3.7.1 · st=ND
+      - **1.3.7.2** Branch-and-bound e planos de corte · tipo=MTD · dom=INT · imp=CPL · nat=MAT · lar=1.3.7.2 · st=ND
+      - **1.3.7.3** Metaheurísticas (recozimento simulado, busca tabu) · tipo=MTD · dom=INT · imp=CPL · nat=MAT · lar=1.3.7.3 · st=ND
+      - **1.3.7.4** Algoritmos evolutivos e genéticos · tipo=MTD · dom=INT · imp=CPL · nat=MAT · lar=1.3.7.4 · st=ND
+      - **1.3.7.5** Programação por restrições · tipo=MTD · dom=INT · imp=CPL · nat=MAT · lar=1.3.7.5 · st=ND
+      - **1.3.7.6** Problemas de fluxo e emparelhamento · tipo=MTD · dom=INT · imp=CPL · nat=MAT · lar=1.3.7.6 · st=ND
+    - **1.3.8** Otimização sem derivadas · tipo=CNC · dom=INT · imp=CPL · nat=MAT · lar=1.3.8 · st=ND
+      - **1.3.8.1** Busca direta e Nelder–Mead · tipo=MTD · dom=INT · imp=CPL · nat=MAT · lar=1.3.8.1 · st=ND
+      - **1.3.8.2** Estratégias evolutivas (CMA-ES) · tipo=MTD · dom=INT · imp=CPL · nat=MAT · lar=1.3.8.2 · st=ND
+      - **1.3.8.3** Métodos baseados em modelos de substituição · tipo=MTD · dom=INT · imp=CPL · nat=MAT · lar=1.3.8.3 · st=ND
+    - **1.3.9** Otimização multiobjetivo e sob incerteza · tipo=CNC · dom=AVA · imp=CPL · nat=MAT · lar=1.3.9 · st=ND
+      - **1.3.9.1** Otimização multiobjetivo e fronteira de Pareto · tipo=CNC · dom=AVA · imp=CPL · nat=MAT · lar=1.3.9.1 · st=ND
+      - **1.3.9.2** Otimização robusta · tipo=CNC · dom=AVA · imp=CPL · nat=MAT · lar=1.3.9.2 · st=ND
+      - **1.3.9.3** Restrições probabilísticas (chance constraints) · tipo=CNC · dom=AVA · imp=CPL · nat=MAT · lar=1.3.9.3 · st=ND
+      - **1.3.9.4** Otimização estocástica em dois estágios · tipo=CNC · dom=AVA · imp=CPL · nat=MAT · lar=1.3.9.4 · st=ND
+    - **1.3.10** Transporte ótimo · tipo=CNC · dom=AVA · imp=CPL · nat=MAT · lar=1.3.10 · st=ND
+      - **1.3.10.1** Problema de Monge–Kantorovich · tipo=MTD · dom=AVA · imp=CPL · nat=MAT · lar=1.3.10.1 · st=ND
+      - **1.3.10.2** Distância de Wasserstein · tipo=MTD · dom=AVA · imp=CPL · nat=MAT · lar=1.3.10.2 · st=ND
+      - **1.3.10.3** Regularização entrópica e algoritmo de Sinkhorn · tipo=MTD · dom=AVA · imp=CPL · nat=MAT · lar=1.3.10.3 · st=ND
+      - **1.3.10.4** Transporte ótimo semidiscreto e barycenters · tipo=MTD · dom=AVA · imp=CPL · nat=MAT · lar=1.3.10.4 · st=ND
+    - **1.3.11** Solvers e modelagem de otimização · tipo=ORG · st=ND
+      - **1.3.11.1** CVXPY · tipo=TCN · dom=INT · imp=CPL · nat=CMP,PRT · lar=1.3.11.1 · st=ND · mat=CON · ver=NV
+      - **1.3.11.2** HiGHS · tipo=TCN · dom=INT · imp=CPL · nat=CMP,PRT · lar=1.3.11.2 · st=ND · mat=CON · ver=NV
+      - **1.3.11.3** OSQP · tipo=TCN · dom=INT · imp=CPL · nat=CMP,PRT · lar=1.3.11.3 · st=ND · mat=CON · ver=NV
+      - **1.3.11.4** Ipopt · tipo=TCN · dom=INT · imp=CPL · nat=CMP,PRT · lar=1.3.11.4 · st=ND · mat=CON · ver=NV
+      - **1.3.11.5** Pyomo · tipo=TCN · dom=INT · imp=CPL · nat=CMP,PRT · lar=1.3.11.5 · st=ND · mat=CON · ver=NV
+      - **1.3.11.6** JuMP · tipo=TCN · dom=INT · imp=CPL · nat=CMP,PRT · lar=1.3.11.6 · st=ND · mat=CON · ver=NV
+      - **1.3.11.7** SCIP · tipo=TCN · dom=INT · imp=CPL · nat=CMP,PRT · lar=1.3.11.7 · st=ND · mat=CON · ver=NV
+      - **1.3.11.8** Google OR-Tools · tipo=TCN · dom=INT · imp=CPL · nat=CMP,PRT · lar=1.3.11.8 · st=ND · mat=CON · ver=NV
+      - **1.3.11.9** Gurobi · tipo=TCN · dom=INT · imp=CPL · nat=CMP,PRT · lar=1.3.11.9 · st=ND · mat=CON · ver=NV
+      - **1.3.11.10** IBM CPLEX · tipo=TCN · dom=INT · imp=CPL · nat=CMP,PRT · lar=1.3.11.10 · st=ND · mat=CON · ver=NV
+      - **1.3.11.11** MOSEK · tipo=TCN · dom=INT · imp=CPL · nat=CMP,PRT · lar=1.3.11.11 · st=ND · mat=CON · ver=NV
+  - **1.4** Métodos numéricos e computação científica · tipo=ORG · st=ND — Análise numérica, estabilidade e algoritmos de álgebra linear e EDO/EDP.
+    - **1.4.1** Aritmética de ponto flutuante e erro numérico · tipo=CNC · dom=INT · imp=CPL · nat=MAT · lar=1.4.1 · st=ND
+      - **1.4.1.1** Padrão IEEE 754 · tipo=CNC · dom=INT · imp=CPL · nat=MAT · lar=1.4.1.1 · st=ND
+      - **1.4.1.2** Erros de arredondamento e cancelamento catastrófico · tipo=CNC · dom=INT · imp=CPL · nat=MAT · lar=1.4.1.2 · st=ND
+      - **1.4.1.3** Estabilidade numérica e condicionamento · tipo=CNC · dom=INT · imp=CPL · nat=MAT · lar=1.4.1.3 · st=ND
+      - **1.4.1.4** Formatos numéricos de baixa precisão (FP16, BF16, FP8, FP4, INT8, microscaling) · tipo=CNC · dom=AVA · imp=CPL · nat=MAT · lar=1.4.1.4 · st=ND
+        - **1.4.1.4.1** FP16 e BF16 · tipo=CNC · dom=AVA · imp=CPL · nat=MAT · lar=1.4.1.4.1 · st=ND
+        - **1.4.1.4.2** FP8 · tipo=CNC · dom=AVA · imp=CPL · nat=MAT · lar=1.4.1.4.2 · st=ND
+        - **1.4.1.4.3** FP4 e formatos de bloco com microscaling · tipo=CNC · dom=AVA · imp=CPL · nat=MAT · lar=1.4.1.4.3 · st=ND
+      - **1.4.1.5** Precisão mista e escalonamento de perda · tipo=CNC · dom=AVA · imp=CPL · nat=MAT · lar=1.4.1.5 · st=ND
+    - **1.4.2** Álgebra linear numérica · tipo=CNC · dom=INT · imp=CPL · nat=MAT · lar=1.4.2 · st=ND
+      - **1.4.2.1** Métodos diretos para sistemas lineares · tipo=MTD · dom=INT · imp=CPL · nat=MAT · lar=1.4.2.1 · st=ND
+      - **1.4.2.2** Métodos iterativos (Jacobi, Gauss–Seidel) · tipo=MTD · dom=INT · imp=CPL · nat=MAT · lar=1.4.2.2 · st=ND
+      - **1.4.2.3** Métodos de Krylov (CG, GMRES) · tipo=MTD · dom=INT · imp=CPL · nat=MAT · lar=1.4.2.3 · st=ND
+      - **1.4.2.4** Pré-condicionadores · tipo=MTD · dom=INT · imp=CPL · nat=MAT · lar=1.4.2.4 · st=ND
+      - **1.4.2.5** Algoritmos para autovalores (potência, QR, Lanczos, Arnoldi) · tipo=MTD · dom=INT · imp=CPL · nat=MAT · lar=1.4.2.5 · st=ND
+        - **1.4.2.5.1** Método da potência · tipo=MTD · dom=INT · imp=CPL · nat=MAT · lar=1.4.2.5.1 · st=ND
+        - **1.4.2.5.2** Algoritmo QR para autovalores · tipo=MTD · dom=INT · imp=CPL · nat=MAT · lar=1.4.2.5.2 · st=ND
+        - **1.4.2.5.3** Lanczos e Arnoldi · tipo=MTD · dom=INT · imp=CPL · nat=MAT · lar=1.4.2.5.3 · st=ND
+      - **1.4.2.6** SVD numérica · tipo=MTD · dom=INT · imp=CPL · nat=MAT · lar=1.4.2.6 · st=ND
+      - **1.4.2.7** Álgebra linear esparsa · tipo=MTD · dom=INT · imp=CPL · nat=MAT · lar=1.4.2.7 · st=ND
+    - **1.4.3** Interpolação, aproximação e quadratura · tipo=CNC · dom=INT · imp=CPL · nat=MAT · lar=1.4.3 · st=ND
+      - **1.4.3.1** Interpolação polinomial e splines · tipo=MTD · dom=INT · imp=CPL · nat=MAT · lar=1.4.3.1 · st=ND
+      - **1.4.3.2** Aproximação por mínimos quadrados · tipo=MTD · dom=INT · imp=CPL · nat=MAT · lar=1.4.3.2 · st=ND
+      - **1.4.3.3** Quadratura numérica · tipo=MTD · dom=INT · imp=CPL · nat=MAT · lar=1.4.3.3 · st=ND
+      - **1.4.3.4** Quase-Monte Carlo · tipo=MTD · dom=INT · imp=CPL · nat=MAT · lar=1.4.3.4 · st=ND
+    - **1.4.4** Equações não lineares · tipo=CNC · dom=INT · imp=CPL · nat=MAT · lar=1.4.4 · st=ND
+      - **1.4.4.1** Método de Newton e secante · tipo=MTD · dom=INT · imp=CPL · nat=MAT · lar=1.4.4.1 · st=ND
+      - **1.4.4.2** Iteração de ponto fixo · tipo=MTD · dom=INT · imp=CPL · nat=MAT · lar=1.4.4.2 · st=ND
+      - **1.4.4.3** Sistemas não lineares · tipo=MTD · dom=INT · imp=CPL · nat=MAT · lar=1.4.4.3 · st=ND
+    - **1.4.5** Equações diferenciais: métodos numéricos · tipo=CNC · dom=AVA · imp=CPL · nat=MAT · lar=1.4.5 · st=ND
+      - **1.4.5.1** Runge–Kutta e métodos de passo múltiplo · tipo=MTD · dom=AVA · imp=CPL · nat=MAT · lar=1.4.5.1 · st=ND
+        - **1.4.5.1.1** Métodos de Runge–Kutta · tipo=MTD · dom=AVA · imp=CPL · nat=MAT · lar=1.4.5.1.1 · st=ND
+        - **1.4.5.1.2** Métodos de passo múltiplo · tipo=MTD · dom=AVA · imp=CPL · nat=MAT · lar=1.4.5.1.2 · st=ND
+      - **1.4.5.2** Rigidez e métodos implícitos · tipo=MTD · dom=AVA · imp=CPL · nat=MAT · lar=1.4.5.2 · st=ND
+      - **1.4.5.3** Diferenças finitas · tipo=MTD · dom=AVA · imp=CPL · nat=MAT · lar=1.4.5.3 · st=ND
+      - **1.4.5.4** Elementos finitos · tipo=MTD · dom=AVA · imp=CPL · nat=MAT · lar=1.4.5.4 · st=ND
+      - **1.4.5.5** Volumes finitos · tipo=MTD · dom=AVA · imp=CPL · nat=MAT · lar=1.4.5.5 · st=ND
+      - **1.4.5.6** Métodos espectrais · tipo=MTD · dom=AVA · imp=CPL · nat=MAT · lar=1.4.5.6 · st=ND
+      - **1.4.5.7** Redução de ordem de modelos · tipo=MTD · dom=AVA · imp=CPL · nat=MAT · lar=1.4.5.7 · st=ND
+    - **1.4.6** Transformadas rápidas · tipo=CNC · dom=INT · imp=CPL · nat=MAT · lar=1.4.6 · st=ND
+      - **1.4.6.1** Transformada rápida de Fourier (FFT) · tipo=MTD · dom=INT · imp=CPL · nat=MAT · lar=1.4.6.1 · st=ND
+      - **1.4.6.2** Convolução rápida · tipo=MTD · dom=INT · imp=CPL · nat=MAT · lar=1.4.6.2 · st=ND
+      - **1.4.6.3** Transformada de Fourier não uniforme (NUFFT) · tipo=MTD · dom=INT · imp=CPL · nat=MAT · lar=1.4.6.3 · st=ND
+    - **1.4.7** Bibliotecas de computação numérica · tipo=ORG · st=ND
+      - **1.4.7.1** BLAS e LAPACK (especificações) · tipo=TCN · dom=INT · imp=CPL · nat=CMP,PRG · lar=1.4.7.1 · st=ND · mat=CON · ver=NV
+      - **1.4.7.2** OpenBLAS · tipo=TCN · dom=AVA · imp=ESP · nat=CMP,PRG · lar=1.4.7.2 · st=ND · mat=CON · ver=NV
+      - **1.4.7.3** Intel oneMKL · tipo=TCN · dom=AVA · imp=ESP · nat=CMP,PRG · lar=1.4.7.3 · st=ND · mat=CON · ver=NV
+      - **1.4.7.4** Eigen · tipo=TCN · dom=AVA · imp=ESP · nat=CMP,PRG · lar=1.4.7.4 · st=ND · mat=CON · ver=NV
+      - **1.4.7.5** SuiteSparse · tipo=TCN · dom=AVA · imp=ESP · nat=CMP,PRG · lar=1.4.7.5 · st=ND · mat=CON · ver=NV
+      - **1.4.7.6** FFTW · tipo=TCN · dom=AVA · imp=ESP · nat=CMP,PRG · lar=1.4.7.6 · st=ND · mat=CON · ver=NV
+      - **1.4.7.7** PETSc · tipo=TCN · dom=AVA · imp=ESP · nat=CMP,PRG · lar=1.4.7.7 · st=ND · mat=CON · ver=NV
+  - **1.5** Matemática discreta, lógica e combinatória · tipo=ORG · st=ND — Lógica, conjuntos, combinatória, grafos, teoria dos números e códigos.
+    - **1.5.1** Lógica matemática · tipo=CNC · dom=INT · imp=CPL · nat=MAT · lar=1.5.1 · st=ND
+      - **1.5.1.1** Lógica proposicional e de predicados · tipo=CNC · dom=INT · imp=CPL · nat=MAT · lar=1.5.1.1 · st=ND
+      - **1.5.1.2** Teoria da prova · tipo=CNC · dom=INT · imp=CPL · nat=MAT · lar=1.5.1.2 · st=ND
+      - **1.5.1.3** Completude e incompletude de Gödel · tipo=CNC · dom=INT · imp=CPL · nat=MAT · lar=1.5.1.3 · st=ND
+      - **1.5.1.4** Teoria de modelos · tipo=CNC · dom=INT · imp=CPL · nat=MAT · lar=1.5.1.4 · st=ND
+    - **1.5.2** Conjuntos, relações e ordem · tipo=CNC · dom=BAS · imp=FUN · nat=MAT · lar=1.5.2 · st=ND
+      - **1.5.2.1** Conjuntos, relações e funções · tipo=CNC · dom=BAS · imp=FUN · nat=MAT · lar=1.5.2.1 · st=ND
+      - **1.5.2.2** Cardinalidade · tipo=CNC · dom=BAS · imp=FUN · nat=MAT · lar=1.5.2.2 · st=ND
+      - **1.5.2.3** Ordens parciais e reticulados · tipo=CNC · dom=BAS · imp=FUN · nat=MAT · lar=1.5.2.3 · st=ND
+    - **1.5.3** Combinatória · tipo=CNC · dom=INT · imp=CPL · nat=MAT · lar=1.5.3 · st=ND
+      - **1.5.3.1** Contagem e funções geradoras · tipo=CNC · dom=INT · imp=CPL · nat=MAT · lar=1.5.3.1 · st=ND
+      - **1.5.3.2** Método probabilístico em combinatória · tipo=CNC · dom=INT · imp=CPL · nat=MAT · lar=1.5.3.2 · st=ND
+      - **1.5.3.3** Teoria de Ramsey e combinatória extremal · tipo=CNC · dom=INT · imp=CPL · nat=MAT · lar=1.5.3.3 · st=ND
+      - **1.5.3.4** Designs combinatórios · tipo=CNC · dom=INT · imp=CPL · nat=MAT · lar=1.5.3.4 · st=ND
+      - **1.5.3.5** Combinatória algébrica · tipo=CNC · dom=INT · imp=CPL · nat=MAT · lar=1.5.3.5 · st=ND
+    - **1.5.4** Teoria dos grafos · tipo=CNC · dom=INT · imp=CPL · nat=MAT · lar=1.5.4 · st=ND
+      - **1.5.4.1** Conceitos básicos: grafos, árvores e conectividade · tipo=CNC · dom=INT · imp=CPL · nat=MAT · lar=1.5.4.1 · st=ND
+      - **1.5.4.2** Coloração e emparelhamento · tipo=CNC · dom=INT · imp=CPL · nat=MAT · lar=1.5.4.2 · st=ND
+      - **1.5.4.3** Fluxos e cortes · tipo=CNC · dom=INT · imp=CPL · nat=MAT · lar=1.5.4.3 · st=ND
+      - **1.5.4.4** Teoria espectral de grafos · tipo=CNC · dom=INT · imp=CPL · nat=MAT · lar=1.5.4.4 · st=ND
+      - **1.5.4.5** Grafos aleatórios e modelos de redes · tipo=CNC · dom=INT · imp=CPL · nat=MAT · lar=1.5.4.5 · st=ND
+    - **1.5.5** Teoria dos números e criptografia matemática · tipo=CNC · dom=AVA · imp=CPL · nat=MAT · lar=1.5.5 · st=ND
+      - **1.5.5.1** Aritmética modular · tipo=CNC · dom=INT · imp=CPL · nat=MAT · lar=1.5.5.1 · st=ND
+      - **1.5.5.2** Primalidade e fatoração · tipo=CNC · dom=INT · imp=CPL · nat=MAT · lar=1.5.5.2 · st=ND
+      - **1.5.5.3** Curvas elípticas · tipo=CNC · dom=INT · imp=CPL · nat=MAT · lar=1.5.5.3 · st=ND
+      - **1.5.5.4** Reticulados e problemas de reticulado · tipo=CNC · dom=INT · imp=CPL · nat=MAT · lar=1.5.5.4 · st=ND
+    - **1.5.6** Teoria de códigos · tipo=CNC · dom=AVA · imp=ESP · nat=MAT · lar=1.5.6 · st=ND
+      - **1.5.6.1** Códigos corretores de erros · tipo=CNC · dom=AVA · imp=ESP · nat=MAT · lar=1.5.6.1 · st=ND
+      - **1.5.6.2** Códigos lineares e algébricos · tipo=CNC · dom=AVA · imp=ESP · nat=MAT · lar=1.5.6.2 · st=ND
+  - **1.6** Álgebra abstrata e estruturas · tipo=ORG · st=ND — Simetria, grupos, anéis, categorias; relevante para ML equivariante e teoria de alto nível.
+    - **1.6.1** Grupos e simetria · tipo=CNC · dom=AVA · imp=CPL · nat=MAT · lar=1.6.1 · st=ND
+      - **1.6.1.1** Grupos e homomorfismos · tipo=CNC · dom=AVA · imp=CPL · nat=MAT · lar=1.6.1.1 · st=ND
+      - **1.6.1.2** Ações de grupos · tipo=CNC · dom=AVA · imp=CPL · nat=MAT · lar=1.6.1.2 · st=ND
+      - **1.6.1.3** Teoria de representações · tipo=CNC · dom=AVA · imp=CPL · nat=MAT · lar=1.6.1.3 · st=ND
+    - **1.6.2** Anéis, corpos e módulos · tipo=CNC · dom=AVA · imp=ESP · nat=MAT · lar=1.6.2 · st=ND
+      - **1.6.2.1** Anéis e ideais · tipo=CNC · dom=AVA · imp=ESP · nat=MAT · lar=1.6.2.1 · st=ND
+      - **1.6.2.2** Corpos finitos · tipo=CNC · dom=AVA · imp=ESP · nat=MAT · lar=1.6.2.2 · st=ND
+      - **1.6.2.3** Módulos · tipo=CNC · dom=AVA · imp=ESP · nat=MAT · lar=1.6.2.3 · st=ND
+    - **1.6.3** Álgebra comutativa e geometria algébrica · tipo=CNC · dom=EXP · imp=ESP · nat=MAT · lar=1.6.3 · st=ND
+      - **1.6.3.1** Geometria algébrica computacional · tipo=CNC · dom=EXP · imp=ESP · nat=MAT · lar=1.6.3.1 · st=ND
+      - **1.6.3.2** Estatística algébrica · tipo=CNC · dom=EXP · imp=ESP · nat=MAT · lar=1.6.3.2 · st=ND
+    - **1.6.4** Teoria das categorias · tipo=CNC · dom=EXP · imp=EME · nat=MAT · lar=1.6.4 · st=ND
+      - **1.6.4.1** Categorias, funtores e transformações naturais · tipo=CNC · dom=EXP · imp=EME · nat=MAT · lar=1.6.4.1 · st=ND
+      - **1.6.4.2** Teoria de categorias aplicada a ML · tipo=CNC · dom=EXP · imp=EME · nat=MAT · lar=1.6.4.2 · st=ND
+      - **1.6.4.3** Diagramas de cordas e computação composicional · tipo=CNC · dom=EXP · imp=EME · nat=MAT · lar=1.6.4.3 · st=ND
+    - **1.6.5** Grupos e álgebras de Lie · tipo=CNC · dom=EXP · imp=ESP · nat=MAT · lar=1.6.5 · st=ND
+      - **1.6.5.1** Grupos de Lie e espaços homogêneos · tipo=CNC · dom=EXP · imp=ESP · nat=MAT · lar=1.6.5.1 · st=ND
+      - **1.6.5.2** Álgebras de Lie · tipo=CNC · dom=EXP · imp=ESP · nat=MAT · lar=1.6.5.2 · st=ND
+  - **1.7** Geometria e topologia · tipo=ORG · st=ND — Variedades, curvatura, topologia e geometria computacional.
+    - **1.7.1** Geometria diferencial · tipo=CNC · dom=AVA · imp=CPL · nat=MAT · lar=1.7.1 · st=ND
+      - **1.7.1.1** Variedades diferenciáveis · tipo=CNC · dom=AVA · imp=CPL · nat=MAT · lar=1.7.1.1 · st=ND
+      - **1.7.1.2** Geometria riemanniana e curvatura · tipo=CNC · dom=AVA · imp=CPL · nat=MAT · lar=1.7.1.2 · st=ND
+      - **1.7.1.3** Geometria de informação (métrica de Fisher) · tipo=CNC · dom=AVA · imp=CPL · nat=MAT · lar=1.7.1.3 · st=ND
+      - **1.7.1.4** Geometria hiperbólica e espaços não euclidianos · tipo=CNC · dom=AVA · imp=CPL · nat=MAT · lar=1.7.1.4 · st=ND
+    - **1.7.2** Topologia · tipo=CNC · dom=AVA · imp=ESP · nat=MAT · lar=1.7.2 · st=ND
+      - **1.7.2.1** Topologia geral · tipo=CNC · dom=AVA · imp=ESP · nat=MAT · lar=1.7.2.1 · st=ND
+      - **1.7.2.2** Topologia algébrica e homologia · tipo=CNC · dom=AVA · imp=ESP · nat=MAT · lar=1.7.2.2 · st=ND
+      - **1.7.2.3** Análise topológica de dados (homologia persistente) · tipo=CNC · dom=AVA · imp=ESP · nat=MAT · lar=1.7.2.3 · st=ND
+    - **1.7.3** Geometria convexa e computacional · tipo=CNC · dom=INT · imp=CPL · nat=MAT · lar=1.7.3 · st=ND
+      - **1.7.3.1** Politopos e geometria convexa · tipo=CNC · dom=INT · imp=CPL · nat=MAT · lar=1.7.3.1 · st=ND
+      - **1.7.3.2** Triangulação de Delaunay e diagramas de Voronoi · tipo=CNC · dom=INT · imp=CPL · nat=MAT · lar=1.7.3.2 · st=ND
+      - **1.7.3.3** Geometria computacional · tipo=CNC · dom=INT · imp=CPL · nat=MAT · lar=1.7.3.3 · st=ND
+  - **1.8** Equações diferenciais, sistemas dinâmicos e controle · tipo=ORG · st=ND — EDOs, EDPs, dinâmica e teoria de controle (base para IA incorporada e RL).
+    - **1.8.1** Equações diferenciais ordinárias · tipo=CNC · dom=INT · imp=CPL · nat=MAT · lar=1.8.1 · st=ND
+      - **1.8.1.1** Existência, unicidade e estabilidade · tipo=CNC · dom=INT · imp=CPL · nat=MAT · lar=1.8.1.1 · st=ND
+      - **1.8.1.2** Sistemas lineares de EDOs · tipo=CNC · dom=INT · imp=CPL · nat=MAT · lar=1.8.1.2 · st=ND
+      - **1.8.1.3** Teoria de Lyapunov · tipo=CNC · dom=INT · imp=CPL · nat=MAT · lar=1.8.1.3 · st=ND
+    - **1.8.2** Equações diferenciais parciais · tipo=CNC · dom=AVA · imp=CPL · nat=MAT · lar=1.8.2 · st=ND
+      - **1.8.2.1** Equações do calor, da onda e de Laplace · tipo=CNC · dom=AVA · imp=CPL · nat=MAT · lar=1.8.2.1 · st=ND
+      - **1.8.2.2** Equações de transporte e leis de conservação · tipo=CNC · dom=AVA · imp=CPL · nat=MAT · lar=1.8.2.2 · st=ND
+      - **1.8.2.3** Formulação fraca e espaços de Sobolev · tipo=CNC · dom=AVA · imp=CPL · nat=MAT · lar=1.8.2.3 · st=ND
+    - **1.8.3** Sistemas dinâmicos · tipo=CNC · dom=AVA · imp=CPL · nat=MAT · lar=1.8.3 · st=ND
+      - **1.8.3.1** Pontos fixos, bifurcações e atratores · tipo=CNC · dom=AVA · imp=CPL · nat=MAT · lar=1.8.3.1 · st=ND
+      - **1.8.3.2** Caos e expoentes de Lyapunov · tipo=CNC · dom=AVA · imp=CPL · nat=MAT · lar=1.8.3.2 · st=ND
+      - **1.8.3.3** Sistemas dinâmicos discretos · tipo=CNC · dom=AVA · imp=CPL · nat=MAT · lar=1.8.3.3 · st=ND
+      - **1.8.3.4** Teoria ergódica · tipo=CNC · dom=AVA · imp=CPL · nat=MAT · lar=1.8.3.4 · st=ND
+    - **1.8.4** Teoria de controle · tipo=CNC · dom=INT · imp=CPL · nat=MAT · lar=1.8.4 · st=ND
+      - **1.8.4.1** Sistemas lineares invariantes no tempo · tipo=CNC · dom=INT · imp=CPL · nat=MAT · lar=1.8.4.1 · st=ND
+      - **1.8.4.2** Controlabilidade e observabilidade · tipo=CNC · dom=INT · imp=CPL · nat=MAT · lar=1.8.4.2 · st=ND
+      - **1.8.4.3** Controle ótimo · tipo=CNC · dom=INT · imp=CPL · nat=MAT · lar=1.8.4.3 · st=ND
+        - **1.8.4.3.1** Regulador linear-quadrático (LQR) · tipo=MTD · dom=INT · imp=CPL · nat=MAT · lar=1.8.4.3.1 · st=ND
+        - **1.8.4.3.2** Princípio do máximo de Pontryagin · tipo=CNC · dom=INT · imp=CPL · nat=MAT · lar=1.8.4.3.2 · st=ND
+      - **1.8.4.4** Controle por modelo preditivo (MPC) · tipo=CNC · dom=INT · imp=CPL · nat=MAT · lar=1.8.4.4 · st=ND
+      - **1.8.4.5** Controle robusto e adaptativo · tipo=CNC · dom=INT · imp=CPL · nat=MAT · lar=1.8.4.5 · st=ND
+        - **1.8.4.5.1** Controle robusto · tipo=CNC · dom=INT · imp=CPL · nat=MAT · lar=1.8.4.5.1 · st=ND
+        - **1.8.4.5.2** Controle adaptativo · tipo=CNC · dom=INT · imp=CPL · nat=MAT · lar=1.8.4.5.2 · st=ND
+      - **1.8.4.6** Estimação de estado (filtro de Kalman) · tipo=CNC · dom=INT · imp=CPL · nat=MAT · lar=1.8.4.6 · st=ND
+  - **1.9** Teoria dos jogos e teoria da decisão · tipo=ORG · st=ND — Jogos, equilíbrio, utilidade e mecanismos. Usos em multiagentes ficam em 11.x e a aplicação econômica em 33.x.
+    - **1.9.1** Teoria dos jogos · tipo=CNC · dom=INT · imp=CPL · nat=MAT · lar=1.9.1 · st=ND
+      - **1.9.1.1** Jogos em forma normal e extensiva · tipo=CNC · dom=INT · imp=CPL · nat=MAT · lar=1.9.1.1 · st=ND
+      - **1.9.1.2** Equilíbrio de Nash e refinamentos · tipo=CNC · dom=INT · imp=CPL · nat=MAT · lar=1.9.1.2 · st=ND
+      - **1.9.1.3** Jogos cooperativos e valor de Shapley · tipo=CNC · dom=INT · imp=CPL · nat=MAT · lar=1.9.1.3 · st=ND
+      - **1.9.1.4** Jogos repetidos e aprendizagem em jogos · tipo=CNC · dom=INT · imp=CPL · nat=MAT · lar=1.9.1.4 · st=ND
+      - **1.9.1.5** Jogos de soma zero e minimax · tipo=CNC · dom=INT · imp=CPL · nat=MAT · lar=1.9.1.5 · st=ND
+    - **1.9.2** Teoria da decisão · tipo=CNC · dom=INT · imp=CPL · nat=MAT · lar=1.9.2 · st=ND
+      - **1.9.2.1** Teoria da utilidade · tipo=CNC · dom=INT · imp=CPL · nat=MAT · lar=1.9.2.1 · st=ND
+      - **1.9.2.2** Decisão sob incerteza · tipo=CNC · dom=INT · imp=CPL · nat=MAT · lar=1.9.2.2 · st=ND
+      - **1.9.2.3** Teoria da decisão estatística · tipo=CNC · dom=INT · imp=CPL · nat=MAT · lar=1.9.2.3 · st=ND
+      - **1.9.2.4** Preferências e escolha social · tipo=CNC · dom=INT · imp=CPL · nat=MAT · lar=1.9.2.4 · st=ND
+    - **1.9.3** Desenho de mecanismos · tipo=CNC · dom=AVA · imp=ESP · nat=MAT · lar=1.9.3 · st=ND
+      - **1.9.3.1** Leilões e design de mecanismos · tipo=CNC · dom=AVA · imp=ESP · nat=MAT · lar=1.9.3.1 · st=ND
+      - **1.9.3.2** Incentivos e compatibilidade de incentivos · tipo=CNC · dom=AVA · imp=ESP · nat=MAT · lar=1.9.3.2 · st=ND
+
+## 2.0 Probabilidade, estatística e teoria da informação
+
+- **2.0** Probabilidade, estatística e teoria da informação · tipo=ORG · st=ND — Modelagem de incerteza, inferência, experimentação e informação. Aprendizado estatístico fica em 9.0.
+  - **2.1** Teoria da probabilidade · tipo=ORG · st=ND — Axiomas, distribuições, convergência e concentração; base de toda modelagem de incerteza.
+    - **2.1.1** Fundamentos de probabilidade · tipo=CNC · dom=BAS · imp=FUN · nat=EST · lar=2.1.1 · st=ND
+      - **2.1.1.1** Espaços de probabilidade e axiomas de Kolmogorov · tipo=CNC · dom=BAS · imp=FUN · nat=EST · lar=2.1.1.1 · st=ND
+      - **2.1.1.2** Probabilidade condicional e independência · tipo=CNC · dom=BAS · imp=FUN · nat=EST · lar=2.1.1.2 · st=ND
+      - **2.1.1.3** Teorema de Bayes · tipo=CNC · dom=BAS · imp=FUN · nat=EST · lar=2.1.1.3 · st=ND
+      - **2.1.1.4** Variáveis aleatórias e distribuições · tipo=CNC · dom=BAS · imp=FUN · nat=EST · lar=2.1.1.4 · st=ND
+      - **2.1.1.5** Esperança, variância e momentos · tipo=CNC · dom=BAS · imp=FUN · nat=EST · lar=2.1.1.5 · st=ND
+      - **2.1.1.6** Funções geradoras e características · tipo=CNC · dom=BAS · imp=FUN · nat=EST · lar=2.1.1.6 · st=ND
+    - **2.1.2** Distribuições de probabilidade · tipo=CNC · dom=BAS · imp=FUN · nat=EST · lar=2.1.2 · st=ND
+      - **2.1.2.1** Família exponencial · tipo=CNC · dom=INT · imp=FUN · nat=EST · lar=2.1.2.1 · st=ND
+      - **2.1.2.2** Distribuições multivariadas (normal multivariada, Dirichlet, Wishart) · tipo=CNC · dom=INT · imp=FUN · nat=EST · lar=2.1.2.2 · st=ND
+        - **2.1.2.2.1** Normal multivariada · tipo=CNC · dom=INT · imp=FUN · nat=EST · lar=2.1.2.2.1 · st=ND
+        - **2.1.2.2.2** Dirichlet · tipo=CNC · dom=INT · imp=FUN · nat=EST · lar=2.1.2.2.2 · st=ND
+        - **2.1.2.2.3** Wishart · tipo=CNC · dom=INT · imp=FUN · nat=EST · lar=2.1.2.2.3 · st=ND
+      - **2.1.2.3** Distribuições de cauda pesada e estáveis · tipo=CNC · dom=INT · imp=FUN · nat=EST · lar=2.1.2.3 · st=ND
+      - **2.1.2.4** Misturas de distribuições · tipo=CNC · dom=INT · imp=FUN · nat=EST · lar=2.1.2.4 · st=ND
+      - **2.1.2.5** Cópulas · tipo=CNC · dom=INT · imp=FUN · nat=EST · lar=2.1.2.5 · st=ND
+      - **2.1.2.6** Distribuições contínuas (normal, exponencial, gama, beta, t) · tipo=CNC · dom=BAS · imp=FUN · nat=EST · lar=2.1.2.6 · st=ND
+        - **2.1.2.6.1** Normal (gaussiana) · tipo=CNC · dom=BAS · imp=FUN · nat=EST · lar=2.1.2.6.1 · st=ND
+        - **2.1.2.6.2** Exponencial e gama · tipo=CNC · dom=BAS · imp=FUN · nat=EST · lar=2.1.2.6.2 · st=ND
+        - **2.1.2.6.3** Beta · tipo=CNC · dom=BAS · imp=FUN · nat=EST · lar=2.1.2.6.3 · st=ND
+        - **2.1.2.6.4** t de Student e qui-quadrado · tipo=CNC · dom=BAS · imp=FUN · nat=EST · lar=2.1.2.6.4 · st=ND
+        - **2.1.2.6.5** Uniforme · tipo=CNC · dom=BAS · imp=FUN · nat=EST · lar=2.1.2.6.5 · st=ND
+      - **2.1.2.7** Distribuições discretas (Bernoulli, binomial, Poisson, categórica) · tipo=CNC · dom=BAS · imp=FUN · nat=EST · lar=2.1.2.7 · st=ND
+        - **2.1.2.7.1** Bernoulli e binomial · tipo=CNC · dom=BAS · imp=FUN · nat=EST · lar=2.1.2.7.1 · st=ND
+        - **2.1.2.7.2** Poisson · tipo=CNC · dom=BAS · imp=FUN · nat=EST · lar=2.1.2.7.2 · st=ND
+        - **2.1.2.7.3** Categórica e multinomial · tipo=CNC · dom=BAS · imp=FUN · nat=EST · lar=2.1.2.7.3 · st=ND
+        - **2.1.2.7.4** Geométrica e binomial negativa · tipo=CNC · dom=BAS · imp=FUN · nat=EST · lar=2.1.2.7.4 · st=ND
+    - **2.1.3** Convergência e teoremas limite · tipo=CNC · dom=INT · imp=FUN · nat=EST · lar=2.1.3 · st=ND
+      - **2.1.3.1** Modos de convergência · tipo=CNC · dom=INT · imp=FUN · nat=EST · lar=2.1.3.1 · st=ND
+      - **2.1.3.2** Leis dos grandes números · tipo=CNC · dom=INT · imp=FUN · nat=EST · lar=2.1.3.2 · st=ND
+      - **2.1.3.3** Teorema central do limite · tipo=CNC · dom=INT · imp=FUN · nat=EST · lar=2.1.3.3 · st=ND
+      - **2.1.3.4** Grandes desvios · tipo=CNC · dom=INT · imp=FUN · nat=EST · lar=2.1.3.4 · st=ND
+      - **2.1.3.5** Método delta e teoria assintótica · tipo=CNC · dom=INT · imp=FUN · nat=EST · lar=2.1.3.5 · st=ND
+    - **2.1.4** Desigualdades e concentração de medida · tipo=CNC · dom=AVA · imp=CPL · nat=EST · lar=2.1.4 · st=ND
+      - **2.1.4.1** Desigualdades de Markov e Chebyshev · tipo=CNC · dom=INT · imp=FUN · nat=EST · lar=2.1.4.1 · st=ND
+      - **2.1.4.2** Desigualdades de Chernoff e Hoeffding · tipo=CNC · dom=INT · imp=FUN · nat=EST · lar=2.1.4.2 · st=ND
+      - **2.1.4.3** Desigualdade de Bernstein · tipo=CNC · dom=INT · imp=FUN · nat=EST · lar=2.1.4.3 · st=ND
+      - **2.1.4.4** Concentração de McDiarmid · tipo=CNC · dom=INT · imp=FUN · nat=EST · lar=2.1.4.4 · st=ND
+      - **2.1.4.5** Variáveis sub-gaussianas e sub-exponenciais · tipo=CNC · dom=INT · imp=FUN · nat=EST · lar=2.1.4.5 · st=ND
+      - **2.1.4.6** Desigualdades de concentração matricial · tipo=CNC · dom=INT · imp=FUN · nat=EST · lar=2.1.4.6 · st=ND
+    - **2.1.5** Probabilidade avançada · tipo=CNC · dom=AVA · imp=CPL · nat=EST · lar=2.1.5 · st=ND
+      - **2.1.5.1** Martingales e tempos de parada · tipo=CNC · dom=AVA · imp=CPL · nat=EST · lar=2.1.5.1 · st=ND
+      - **2.1.5.2** Acoplamento · tipo=CNC · dom=AVA · imp=CPL · nat=EST · lar=2.1.5.2 · st=ND
+      - **2.1.5.3** Probabilidade em alta dimensão · tipo=CNC · dom=AVA · imp=CPL · nat=EST · lar=2.1.5.3 · st=ND
+      - **2.1.5.4** Teoria de processos empíricos · tipo=CNC · dom=AVA · imp=CPL · nat=EST · lar=2.1.5.4 · st=ND
+  - **2.2** Processos estocásticos · tipo=ORG · st=ND — Cadeias de Markov, processos em tempo contínuo, cálculo estocástico e filas.
+    - **2.2.1** Cadeias de Markov · tipo=CNC · dom=INT · imp=CPL · nat=EST · lar=2.2.1 · st=ND
+      - **2.2.1.1** Cadeias de Markov discretas e classificação de estados · tipo=CNC · dom=INT · imp=CPL · nat=EST · lar=2.2.1.1 · st=ND
+      - **2.2.1.2** Distribuição estacionária e ergodicidade · tipo=CNC · dom=INT · imp=CPL · nat=EST · lar=2.2.1.2 · st=ND
+      - **2.2.1.3** Tempo de mistura (mixing time) · tipo=CNC · dom=INT · imp=CPL · nat=EST · lar=2.2.1.3 · st=ND
+      - **2.2.1.4** Cadeias reversíveis · tipo=CNC · dom=INT · imp=CPL · nat=EST · lar=2.2.1.4 · st=ND
+    - **2.2.2** Processos em tempo contínuo · tipo=CNC · dom=INT · imp=CPL · nat=EST · lar=2.2.2 · st=ND
+      - **2.2.2.1** Processo de Poisson · tipo=CNC · dom=INT · imp=CPL · nat=EST · lar=2.2.2.1 · st=ND
+      - **2.2.2.2** Cadeias de Markov em tempo contínuo · tipo=CNC · dom=INT · imp=CPL · nat=EST · lar=2.2.2.2 · st=ND
+      - **2.2.2.3** Movimento browniano e processo de Wiener · tipo=CNC · dom=INT · imp=CPL · nat=EST · lar=2.2.2.3 · st=ND
+      - **2.2.2.4** Processos de difusão · tipo=CNC · dom=INT · imp=CPL · nat=EST · lar=2.2.2.4 · st=ND
+    - **2.2.3** Cálculo estocástico · tipo=CNC · dom=AVA · imp=CPL · nat=EST · lar=2.2.3 · st=ND — Base de modelos de difusão (12.x), de finanças quantitativas e de filtragem.
+      - **2.2.3.1** Integral de Itô · tipo=CNC · dom=AVA · imp=CPL · nat=EST · lar=2.2.3.1 · st=ND
+      - **2.2.3.2** Equações diferenciais estocásticas · tipo=CNC · dom=AVA · imp=CPL · nat=EST · lar=2.2.3.2 · st=ND
+      - **2.2.3.3** Equação de Fokker–Planck · tipo=CNC · dom=AVA · imp=CPL · nat=EST · lar=2.2.3.3 · st=ND
+      - **2.2.3.4** Teorema de Girsanov · tipo=CNC · dom=AVA · imp=CPL · nat=EST · lar=2.2.3.4 · st=ND
+    - **2.2.4** Teoria de filas · tipo=CNC · dom=INT · imp=CPL · nat=EST · lar=2.2.4 · st=ND
+      - **2.2.4.1** Filas M/M/1 e M/M/c · tipo=CNC · dom=INT · imp=CPL · nat=EST · lar=2.2.4.1 · st=ND
+      - **2.2.4.2** Redes de filas · tipo=CNC · dom=INT · imp=CPL · nat=EST · lar=2.2.4.2 · st=ND
+      - **2.2.4.3** Aproximações de fluido · tipo=CNC · dom=INT · imp=CPL · nat=EST · lar=2.2.4.3 · st=ND
+    - **2.2.5** Processos pontuais · tipo=CNC · dom=AVA · imp=ESP · nat=EST · lar=2.2.5 · st=ND
+      - **2.2.5.1** Processos de renovação · tipo=CNC · dom=AVA · imp=ESP · nat=EST · lar=2.2.5.1 · st=ND
+      - **2.2.5.2** Processos de Hawkes · tipo=CNC · dom=AVA · imp=ESP · nat=EST · lar=2.2.5.2 · st=ND
+  - **2.3** Inferência estatística · tipo=ORG · st=ND — Estimação, testes, inferência bayesiana, alta dimensão e predição conformal.
+    - **2.3.1** Estimação pontual · tipo=CNC · dom=INT · imp=FUN · nat=EST · lar=2.3.1 · st=ND
+      - **2.3.1.1** Método dos momentos · tipo=MTD · dom=INT · imp=FUN · nat=EST · lar=2.3.1.1 · st=ND
+      - **2.3.1.2** Estimação por máxima verossimilhança · tipo=MTD · dom=INT · imp=FUN · nat=EST · lar=2.3.1.2 · st=ND
+      - **2.3.1.3** Propriedades de estimadores: viés, consistência, eficiência · tipo=MTD · dom=INT · imp=FUN · nat=EST · lar=2.3.1.3 · st=ND
+      - **2.3.1.4** Informação de Fisher e limite de Cramér–Rao · tipo=MTD · dom=INT · imp=FUN · nat=EST · lar=2.3.1.4 · st=ND
+      - **2.3.1.5** Estatísticas suficientes e Rao–Blackwell · tipo=MTD · dom=INT · imp=FUN · nat=EST · lar=2.3.1.5 · st=ND
+      - **2.3.1.6** Estimação robusta (M-estimadores) · tipo=MTD · dom=INT · imp=FUN · nat=EST · lar=2.3.1.6 · st=ND
+    - **2.3.2** Intervalos de confiança e testes de hipótese · tipo=CNC · dom=INT · imp=FUN · nat=EST · lar=2.3.2 · st=ND
+      - **2.3.2.1** Intervalos de confiança · tipo=MTD · dom=INT · imp=FUN · nat=EST · lar=2.3.2.1 · st=ND
+      - **2.3.2.2** Testes de Neyman–Pearson · tipo=MTD · dom=INT · imp=FUN · nat=EST · lar=2.3.2.2 · st=ND
+      - **2.3.2.3** Valor-p e tamanho de efeito · tipo=ORG · st=ND — Agrupa os conceitos de valor-p e de tamanho de efeito em testes de hipótese; o poder estatístico tem lar em 2.6.1.4.
+        - **2.3.2.3.1** Valor-p · tipo=CNC · dom=INT · imp=FUN · nat=EST · lar=2.3.2.3.1 · st=ND
+        - **2.3.2.3.2** Tamanho de efeito · tipo=CNC · dom=INT · imp=FUN · nat=EST · lar=2.3.2.3.2 · st=ND
+        - ↪ [→ 2.6.1.4] Cálculo de poder e tamanho de amostra · relação=VER · motivo=poder estatístico e cálculo de amostra têm lar em 2.x
+      - **2.3.2.4** Testes paramétricos (t, z, F, qui-quadrado) · tipo=MTD · dom=INT · imp=FUN · nat=EST · lar=2.3.2.4 · st=ND
+      - **2.3.2.5** Testes não paramétricos · tipo=MTD · dom=INT · imp=FUN · nat=EST · lar=2.3.2.5 · st=ND
+      - **2.3.2.6** Testes de razão de verossimilhança, Wald e escore · tipo=MTD · dom=INT · imp=FUN · nat=EST · lar=2.3.2.6 · st=ND
+      - **2.3.2.7** Comparações múltiplas e controle de FDR · tipo=MTD · dom=INT · imp=FUN · nat=EST · lar=2.3.2.7 · st=ND
+      - **2.3.2.8** Testes sequenciais e e-values · tipo=MTD · dom=INT · imp=FUN · nat=EST · lar=2.3.2.8 · st=ND
+      - **2.3.2.9** Testes de permutação · tipo=MTD · dom=INT · imp=FUN · nat=EST · lar=2.3.2.9 · st=ND
+      - **2.3.2.10** Bootstrap e jackknife · tipo=MTD · dom=INT · imp=FUN · nat=EST · lar=2.3.2.10 · st=ND
+        - **2.3.2.10.1** Bootstrap · tipo=MTD · dom=INT · imp=FUN · nat=EST · lar=2.3.2.10.1 · st=ND
+        - **2.3.2.10.2** Jackknife · tipo=MTD · dom=INT · imp=FUN · nat=EST · lar=2.3.2.10.2 · st=ND
+    - **2.3.3** Inferência bayesiana · tipo=CNC · dom=INT · imp=FUN · nat=EST · lar=2.3.3 · st=ND
+      - **2.3.3.1** Distribuições a priori (conjugadas, não informativas, hierárquicas) · tipo=CNC · dom=INT · imp=FUN · nat=EST · lar=2.3.3.1 · st=ND
+        - **2.3.3.1.1** Priors conjugadas · tipo=CNC · dom=INT · imp=FUN · nat=EST · lar=2.3.3.1.1 · st=ND
+        - **2.3.3.1.2** Priors não informativas · tipo=CNC · dom=INT · imp=FUN · nat=EST · lar=2.3.3.1.2 · st=ND
+      - **2.3.3.2** Posteriori e distribuição preditiva · tipo=CNC · dom=INT · imp=FUN · nat=EST · lar=2.3.3.2 · st=ND
+      - **2.3.3.3** Seleção bayesiana de modelos (fator de Bayes, WAIC, LOO) · tipo=CNC · dom=INT · imp=FUN · nat=EST · lar=2.3.3.3 · st=ND
+        - **2.3.3.3.1** Fator de Bayes · tipo=CNC · dom=INT · imp=FUN · nat=EST · lar=2.3.3.3.1 · st=ND
+        - **2.3.3.3.2** WAIC e LOO · tipo=CNC · dom=INT · imp=FUN · nat=EST · lar=2.3.3.3.2 · st=ND
+      - **2.3.3.4** Modelos hierárquicos bayesianos · tipo=CNC · dom=INT · imp=FUN · nat=EST · lar=2.3.3.4 · st=ND
+    - **2.3.4** Estatística em alta dimensão · tipo=CNC · dom=AVA · imp=CPL · nat=EST · lar=2.3.4 · st=ND
+      - **2.3.4.1** Estimação esparsa e teoria do Lasso · tipo=CNC · dom=AVA · imp=CPL · nat=EST · lar=2.3.4.1 · st=ND
+      - **2.3.4.2** Seleção de variáveis em alta dimensão · tipo=CNC · dom=AVA · imp=CPL · nat=EST · lar=2.3.4.2 · st=ND
+      - **2.3.4.3** Estimação de covariância · tipo=CNC · dom=AVA · imp=CPL · nat=EST · lar=2.3.4.3 · st=ND
+      - **2.3.4.4** Inferência pós-seleção · tipo=CNC · dom=AVA · imp=CPL · nat=EST · lar=2.3.4.4 · st=ND
+      - **2.3.4.5** Estatística minimax · tipo=CNC · dom=AVA · imp=CPL · nat=EST · lar=2.3.4.5 · st=ND
+    - **2.3.5** Estatística não paramétrica · tipo=CNC · dom=INT · imp=CPL · nat=EST · lar=2.3.5 · st=ND
+      - **2.3.5.1** Estimação de densidade por kernel · tipo=MTD · dom=INT · imp=CPL · nat=EST · lar=2.3.5.1 · st=ND
+      - **2.3.5.2** Regressão não paramétrica e splines · tipo=MTD · dom=INT · imp=CPL · nat=EST · lar=2.3.5.2 · st=ND
+      - **2.3.5.3** Métodos baseados em postos · tipo=MTD · dom=INT · imp=CPL · nat=EST · lar=2.3.5.3 · st=ND
+    - **2.3.6** Predição conformal e inferência livre de distribuição · tipo=CNC · dom=AVA · imp=CPL · nat=EST · lar=2.3.6 · st=ND
+      - **2.3.6.1** Predição conformal · tipo=MTD · dom=AVA · imp=CPL · nat=EST · lar=2.3.6.1 · st=ND
+      - **2.3.6.2** Intervalos de predição livres de distribuição · tipo=MTD · dom=AVA · imp=CPL · nat=EST · lar=2.3.6.2 · st=ND
+      - **2.3.6.3** Controle de risco conformal · tipo=MTD · dom=AVA · imp=CPL · nat=EST · lar=2.3.6.3 · st=ND
+  - **2.4** Métodos computacionais em estatística · tipo=ORG · st=ND — Monte Carlo, MCMC, algoritmos de inferência e softwares estatísticos.
+    - **2.4.1** Simulação e métodos de Monte Carlo · tipo=CNC · dom=INT · imp=CPL · nat=EST · lar=2.4.1 · st=ND
+      - **2.4.1.1** Geração de números pseudoaleatórios · tipo=MTD · dom=INT · imp=CPL · nat=EST · lar=2.4.1.1 · st=ND
+      - **2.4.1.2** Amostragem por rejeição e por importância · tipo=MTD · dom=INT · imp=CPL · nat=EST · lar=2.4.1.2 · st=ND
+      - **2.4.1.3** Monte Carlo sequencial e filtros de partículas · tipo=MTD · dom=INT · imp=CPL · nat=EST · lar=2.4.1.3 · st=ND
+      - **2.4.1.4** Redução de variância em Monte Carlo · tipo=MTD · dom=INT · imp=CPL · nat=EST · lar=2.4.1.4 · st=ND
+    - **2.4.2** Monte Carlo via cadeias de Markov (MCMC) · tipo=CNC · dom=INT · imp=CPL · nat=EST · lar=2.4.2 · st=ND
+      - **2.4.2.1** Metropolis–Hastings · tipo=MTD · dom=INT · imp=CPL · nat=EST · lar=2.4.2.1 · st=ND
+      - **2.4.2.2** Amostrador de Gibbs · tipo=MTD · dom=INT · imp=CPL · nat=EST · lar=2.4.2.2 · st=ND
+      - **2.4.2.3** Hamiltonian Monte Carlo e NUTS · tipo=MTD · dom=INT · imp=CPL · nat=EST · lar=2.4.2.3 · st=ND
+      - **2.4.2.4** Langevin e MALA · tipo=MTD · dom=INT · imp=CPL · nat=EST · lar=2.4.2.4 · st=ND
+      - **2.4.2.5** Diagnóstico de convergência de cadeias · tipo=MTD · dom=INT · imp=CPL · nat=EST · lar=2.4.2.5 · st=ND
+      - **2.4.2.6** Tempering e MCMC paralelo · tipo=MTD · dom=INT · imp=CPL · nat=EST · lar=2.4.2.6 · st=ND
+    - **2.4.3** Algoritmos de inferência · tipo=CNC · dom=INT · imp=CPL · nat=EST · lar=2.4.3 · st=ND
+      - **2.4.3.1** Algoritmo EM (esperança-maximização) · tipo=MTD · dom=INT · imp=CPL · nat=EST · lar=2.4.3.1 · st=ND
+      - **2.4.3.2** Mínimos quadrados iterativamente reponderados · tipo=MTD · dom=INT · imp=CPL · nat=EST · lar=2.4.3.2 · st=ND
+      - **2.4.3.3** Aproximação de Laplace e INLA · tipo=MTD · dom=INT · imp=CPL · nat=EST · lar=2.4.3.3 · st=ND
+        - **2.4.3.3.1** Aproximação de Laplace · tipo=MTD · dom=INT · imp=CPL · nat=EST · lar=2.4.3.3.1 · st=ND
+        - **2.4.3.3.2** INLA · tipo=MTD · dom=INT · imp=CPL · nat=EST · lar=2.4.3.3.2 · st=ND
+    - **2.4.4** Softwares estatísticos · tipo=ORG · st=ND
+      - **2.4.4.1** statsmodels · tipo=TCN · dom=INT · imp=CPL · nat=PRG,EST · lar=2.4.4.1 · st=ND · mat=CON · ver=NV
+      - **2.4.4.2** SAS · tipo=TCN · dom=INT · imp=CPL · nat=PRG,EST · lar=2.4.4.2 · st=ND · mat=CON · ver=NV
+      - **2.4.4.3** Stata · tipo=TCN · dom=INT · imp=CPL · nat=PRG,EST · lar=2.4.4.3 · st=ND · mat=CON · ver=NV
+      - **2.4.4.4** SPSS · tipo=TCN · dom=INT · imp=CPL · nat=PRG,EST · lar=2.4.4.4 · st=ND · mat=CON · ver=NV
+  - **2.5** Modelos estatísticos · tipo=ORG · st=ND — Regressão, GLMs, modelos mistos, multivariados, séries temporais, sobrevivência e espacial.
+    - **2.5.1** Regressão linear · tipo=CNC · dom=BAS · imp=FUN · nat=EST · lar=2.5.1 · st=ND
+      - **2.5.1.1** Mínimos quadrados e teorema de Gauss–Markov · tipo=CNC · dom=BAS · imp=FUN · nat=EST · lar=2.5.1.1 · st=ND
+      - **2.5.1.2** Inferência em regressão linear · tipo=CNC · dom=BAS · imp=FUN · nat=EST · lar=2.5.1.2 · st=ND
+      - **2.5.1.3** Diagnóstico de modelos e regressão robusta · tipo=CNC · dom=BAS · imp=FUN · nat=EST · lar=2.5.1.3 · st=ND
+      - **2.5.1.4** Multicolinearidade e seleção de modelos clássica · tipo=CNC · dom=BAS · imp=FUN · nat=EST · lar=2.5.1.4 · st=ND
+        - **2.5.1.4.1** Multicolinearidade · tipo=CNC · dom=BAS · imp=FUN · nat=EST · lar=2.5.1.4.1 · st=ND
+        - **2.5.1.4.2** Seleção clássica de modelos · tipo=CNC · dom=BAS · imp=FUN · nat=EST · lar=2.5.1.4.2 · st=ND
+    - **2.5.2** Modelos lineares generalizados · tipo=CNC · dom=INT · imp=FUN · nat=EST · lar=2.5.2 · st=ND
+      - **2.5.2.1** Regressão logística · tipo=CNC · dom=INT · imp=FUN · nat=EST · lar=2.5.2.1 · st=ND
+      - **2.5.2.2** Regressão de Poisson e dados de contagem · tipo=CNC · dom=INT · imp=FUN · nat=EST · lar=2.5.2.2 · st=ND
+      - **2.5.2.3** Funções de ligação e famílias exponenciais · tipo=CNC · dom=INT · imp=FUN · nat=EST · lar=2.5.2.3 · st=ND
+      - **2.5.2.4** Superdispersão · tipo=CNC · dom=INT · imp=FUN · nat=EST · lar=2.5.2.4 · st=ND
+      - **2.5.2.5** Respostas ordinais e multinomiais · tipo=CNC · dom=INT · imp=FUN · nat=EST · lar=2.5.2.5 · st=ND
+    - **2.5.3** Modelos mistos e hierárquicos · tipo=CNC · dom=INT · imp=CPL · nat=EST · lar=2.5.3 · st=ND
+      - **2.5.3.1** Efeitos aleatórios e modelos de variância · tipo=CNC · dom=INT · imp=CPL · nat=EST · lar=2.5.3.1 · st=ND
+      - **2.5.3.2** Modelos lineares generalizados mistos · tipo=CNC · dom=INT · imp=CPL · nat=EST · lar=2.5.3.2 · st=ND
+      - **2.5.3.3** Modelos de painel e econometria básica · tipo=CNC · dom=INT · imp=CPL · nat=EST · lar=2.5.3.3 · st=ND
+    - **2.5.4** Análise multivariada clássica · tipo=CNC · dom=INT · imp=CPL · nat=EST · lar=2.5.4 · st=ND
+      - **2.5.4.1** Análise fatorial · tipo=CNC · dom=INT · imp=CPL · nat=EST · lar=2.5.4.1 · st=ND
+      - **2.5.4.2** Correlação canônica · tipo=CNC · dom=INT · imp=CPL · nat=EST · lar=2.5.4.2 · st=ND
+      - **2.5.4.3** MANOVA · tipo=CNC · dom=INT · imp=CPL · nat=EST · lar=2.5.4.3 · st=ND
+      - **2.5.4.4** Análise de correspondência · tipo=CNC · dom=INT · imp=CPL · nat=EST · lar=2.5.4.4 · st=ND
+    - **2.5.5** Séries temporais: abordagem estatística · tipo=CNC · dom=INT · imp=FUN · nat=EST · lar=2.5.5 · st=ND
+      - **2.5.5.1** Estacionariedade e autocorrelação · tipo=CNC · dom=INT · imp=CPL · nat=EST · lar=2.5.5.1 · st=ND
+      - **2.5.5.2** Modelos ARIMA e SARIMA · tipo=CNC · dom=INT · imp=CPL · nat=EST · lar=2.5.5.2 · st=ND
+      - **2.5.5.3** Modelos de espaço de estados e filtro de Kalman · tipo=CNC · dom=INT · imp=CPL · nat=EST · lar=2.5.5.3 · st=ND
+      - **2.5.5.4** Modelos GARCH e volatilidade · tipo=CNC · dom=INT · imp=CPL · nat=EST · lar=2.5.5.4 · st=ND
+      - **2.5.5.5** Cointegração e modelos VAR · tipo=CNC · dom=INT · imp=CPL · nat=EST · lar=2.5.5.5 · st=ND
+      - **2.5.5.6** Decomposição sazonal e modelos estruturais · tipo=CNC · dom=INT · imp=CPL · nat=EST · lar=2.5.5.6 · st=ND
+      - **2.5.5.7** Análise espectral de séries temporais · tipo=CNC · dom=INT · imp=CPL · nat=EST · lar=2.5.5.7 · st=ND
+    - **2.5.6** Análise de sobrevivência · tipo=CNC · dom=INT · imp=CPL · nat=EST · lar=2.5.6 · st=ND
+      - **2.5.6.1** Estimador de Kaplan–Meier · tipo=CNC · dom=INT · imp=CPL · nat=EST · lar=2.5.6.1 · st=ND
+      - **2.5.6.2** Modelo de riscos proporcionais de Cox · tipo=CNC · dom=INT · imp=CPL · nat=EST · lar=2.5.6.2 · st=ND
+      - **2.5.6.3** Riscos competitivos · tipo=CNC · dom=INT · imp=CPL · nat=EST · lar=2.5.6.3 · st=ND
+      - **2.5.6.4** Modelos de fragilidade · tipo=CNC · dom=INT · imp=CPL · nat=EST · lar=2.5.6.4 · st=ND
+    - **2.5.7** Estatística espacial · tipo=CNC · dom=AVA · imp=ESP · nat=EST · lar=2.5.7 · st=ND
+      - **2.5.7.1** Geoestatística e krigagem · tipo=CNC · dom=AVA · imp=ESP · nat=EST · lar=2.5.7.1 · st=ND
+      - **2.5.7.2** Processos pontuais espaciais · tipo=CNC · dom=AVA · imp=ESP · nat=EST · lar=2.5.7.2 · st=ND
+      - **2.5.7.3** Modelos de área (CAR) · tipo=CNC · dom=AVA · imp=ESP · nat=EST · lar=2.5.7.3 · st=ND
+    - **2.5.8** Análise de dados categóricos · tipo=CNC · dom=INT · imp=CPL · nat=EST · lar=2.5.8 · st=ND
+      - **2.5.8.1** Tabelas de contingência · tipo=CNC · dom=INT · imp=CPL · nat=EST · lar=2.5.8.1 · st=ND
+      - **2.5.8.2** Modelos log-lineares · tipo=CNC · dom=INT · imp=CPL · nat=EST · lar=2.5.8.2 · st=ND
+    - **2.5.9** Teoria de resposta ao item e psicometria · tipo=CNC · dom=AVA · imp=ESP · nat=EST · lar=2.5.9 · st=ND
+      - **2.5.9.1** Teoria de resposta ao item (IRT) · tipo=CNC · dom=AVA · imp=ESP · nat=EST · lar=2.5.9.1 · st=ND
+      - **2.5.9.2** Modelos de equações estruturais · tipo=CNC · dom=AVA · imp=ESP · nat=EST · lar=2.5.9.2 · st=ND
+      - **2.5.9.3** Escalas e validade psicométrica · tipo=CNC · dom=AVA · imp=ESP · nat=EST · lar=2.5.9.3 · st=ND
+    - **2.5.10** Teoria de valores extremos · tipo=CNC · dom=AVA · imp=ESP · nat=EST · lar=2.5.10 · st=ND
+      - **2.5.10.1** Máximos por blocos e distribuição GEV · tipo=CNC · dom=AVA · imp=ESP · nat=EST · lar=2.5.10.1 · st=ND
+      - **2.5.10.2** Excessos sobre limiar e distribuição de Pareto generalizada · tipo=CNC · dom=AVA · imp=ESP · nat=EST · lar=2.5.10.2 · st=ND
+  - **2.6** Planejamento de experimentos e inferência causal · tipo=ORG · st=ND — DoE, amostragem, causalidade, dados faltantes e meta-análise; ML causal fica em 9.x.
+    - **2.6.1** Planejamento de experimentos (DoE) · tipo=CNC · dom=INT · imp=FUN · nat=EST · lar=2.6.1 · st=ND
+      - **2.6.1.1** Experimentos aleatorizados controlados · tipo=CNC · dom=INT · imp=FUN · nat=EST · lar=2.6.1.1 · st=ND
+      - **2.6.1.2** Delineamentos fatoriais e em blocos · tipo=CNC · dom=INT · imp=FUN · nat=EST · lar=2.6.1.2 · st=ND
+      - **2.6.1.3** Superfícies de resposta · tipo=CNC · dom=INT · imp=FUN · nat=EST · lar=2.6.1.3 · st=ND
+      - **2.6.1.4** Cálculo de poder e tamanho de amostra · tipo=CNC · dom=INT · imp=FUN · nat=EST · lar=2.6.1.4 · st=ND
+    - **2.6.2** Amostragem e pesquisas por amostragem · tipo=CNC · dom=INT · imp=CPL · nat=EST · lar=2.6.2 · st=ND
+      - **2.6.2.1** Amostragem probabilística · tipo=CNC · dom=INT · imp=CPL · nat=EST · lar=2.6.2.1 · st=ND
+      - **2.6.2.2** Estimador de Horvitz–Thompson · tipo=CNC · dom=INT · imp=CPL · nat=EST · lar=2.6.2.2 · st=ND
+      - **2.6.2.3** Pós-estratificação e ponderação · tipo=CNC · dom=INT · imp=CPL · nat=EST · lar=2.6.2.3 · st=ND
+    - **2.6.3** Inferência causal · tipo=CNC · dom=INT · imp=FUN · nat=EST · lar=2.6.3 · st=ND — Lar canônico da causalidade estatística. Métodos de ML causal ficam em 9.x e referenciam este nó.
+      - **2.6.3.1** Resultados potenciais (modelo de Rubin) · tipo=CNC · dom=AVA · imp=CPL · nat=EST · lar=2.6.3.1 · st=ND
+      - **2.6.3.2** Modelos causais estruturais e DAGs · tipo=CNC · dom=AVA · imp=CPL · nat=EST · lar=2.6.3.2 · st=ND
+      - **2.6.3.3** Identificação: critério backdoor, front-door e do-calculus · tipo=CNC · dom=AVA · imp=CPL · nat=EST · lar=2.6.3.3 · st=ND
+      - **2.6.3.4** Estimadores por matching, ponderação e duplamente robustos · tipo=CNC · dom=AVA · imp=CPL · nat=EST · lar=2.6.3.4 · st=ND
+        - **2.6.3.4.1** Matching · tipo=MTD · dom=AVA · imp=CPL · nat=EST · lar=2.6.3.4.1 · st=ND
+        - **2.6.3.4.2** Ponderação por escore de propensão · tipo=MTD · dom=AVA · imp=CPL · nat=EST · lar=2.6.3.4.2 · st=ND
+        - **2.6.3.4.3** Estimadores duplamente robustos · tipo=MTD · dom=AVA · imp=CPL · nat=EST · lar=2.6.3.4.3 · st=ND
+      - **2.6.3.5** Variáveis instrumentais · tipo=CNC · dom=AVA · imp=CPL · nat=EST · lar=2.6.3.5 · st=ND
+      - **2.6.3.6** Diferenças em diferenças, descontinuidade e controle sintético · tipo=CNC · dom=AVA · imp=CPL · nat=EST · lar=2.6.3.6 · st=ND
+        - **2.6.3.6.1** Diferenças em diferenças · tipo=MTD · dom=AVA · imp=CPL · nat=EST · lar=2.6.3.6.1 · st=ND
+        - **2.6.3.6.2** Descontinuidade de regressão · tipo=MTD · dom=AVA · imp=CPL · nat=EST · lar=2.6.3.6.2 · st=ND
+        - **2.6.3.6.3** Controle sintético · tipo=MTD · dom=AVA · imp=CPL · nat=EST · lar=2.6.3.6.3 · st=ND
+      - **2.6.3.7** Efeitos heterogêneos e uplift · tipo=CNC · dom=AVA · imp=CPL · nat=EST · lar=2.6.3.7 · st=ND
+      - **2.6.3.8** Descoberta causal · tipo=CNC · dom=AVA · imp=CPL · nat=EST · lar=2.6.3.8 · st=ND
+      - **2.6.3.9** Mediação e contrafactuais · tipo=CNC · dom=AVA · imp=CPL · nat=EST · lar=2.6.3.9 · st=ND
+        - **2.6.3.9.1** Análise de mediação · tipo=CNC · dom=AVA · imp=CPL · nat=EST · lar=2.6.3.9.1 · st=ND
+        - **2.6.3.9.2** Contrafactuais · tipo=CNC · dom=AVA · imp=CPL · nat=EST · lar=2.6.3.9.2 · st=ND
+    - **2.6.4** Dados faltantes e viés de seleção · tipo=CNC · dom=INT · imp=FUN · nat=EST · lar=2.6.4 · st=ND
+      - **2.6.4.1** Mecanismos MCAR, MAR e MNAR · tipo=CNC · dom=INT · imp=FUN · nat=EST · lar=2.6.4.1 · st=ND
+      - **2.6.4.2** Imputação múltipla · tipo=CNC · dom=INT · imp=FUN · nat=EST · lar=2.6.4.2 · st=ND
+      - **2.6.4.3** Viés de seleção e de sobrevivência · tipo=CNC · dom=INT · imp=FUN · nat=EST · lar=2.6.4.3 · st=ND
+    - **2.6.5** Meta-análise e replicabilidade · tipo=CNC · dom=INT · imp=CPL · nat=EST · lar=2.6.5 · st=ND
+      - **2.6.5.1** Meta-análise · tipo=CNC · dom=INT · imp=CPL · nat=EST · lar=2.6.5.1 · st=ND
+      - **2.6.5.2** Crise de replicação e p-hacking · tipo=CNC · dom=INT · imp=CPL · nat=EST · lar=2.6.5.2 · st=ND
+      - **2.6.5.3** Pré-registro de estudos · tipo=CNC · dom=INT · imp=CPL · nat=EST · lar=2.6.5.3 · st=ND
+  - **2.7** Teoria da informação · tipo=ORG · st=ND — Entropia, divergências, codificação, capacidade de canal e informação em aprendizado.
+    - **2.7.1** Medidas de informação · tipo=CNC · dom=INT · imp=FUN · nat=EST · lar=2.7.1 · st=ND
+      - **2.7.1.1** Entropia · tipo=CNC · dom=INT · imp=FUN · nat=EST · lar=2.7.1.1 · st=ND
+      - **2.7.1.2** Divergência de Kullback–Leibler (entropia relativa) · tipo=CNC · dom=INT · imp=FUN · nat=EST · lar=2.7.1.2 · st=ND
+      - **2.7.1.3** Informação mútua · tipo=CNC · dom=INT · imp=FUN · nat=EST · lar=2.7.1.3 · st=ND
+      - **2.7.1.4** Entropia cruzada · tipo=CNC · dom=INT · imp=FUN · nat=EST · lar=2.7.1.4 · st=ND
+      - **2.7.1.5** f-divergências e divergência de Jensen–Shannon · tipo=CNC · dom=INT · imp=FUN · nat=EST · lar=2.7.1.5 · st=ND
+      - **2.7.1.6** Desigualdades de processamento de dados e de Fano · tipo=CNC · dom=INT · imp=FUN · nat=EST · lar=2.7.1.6 · st=ND
+    - **2.7.2** Codificação e compressão · tipo=CNC · dom=INT · imp=CPL · nat=EST · lar=2.7.2 · st=ND
+      - **2.7.2.1** Códigos de fonte (Huffman e aritmético) · tipo=CNC · dom=INT · imp=CPL · nat=EST · lar=2.7.2.1 · st=ND
+      - **2.7.2.2** Compressão sem perdas · tipo=CNC · dom=INT · imp=CPL · nat=EST · lar=2.7.2.2 · st=ND
+      - **2.7.2.3** Teoria taxa-distorção · tipo=CNC · dom=INT · imp=CPL · nat=EST · lar=2.7.2.3 · st=ND
+      - **2.7.2.4** Princípio do comprimento mínimo de descrição (MDL) · tipo=CNC · dom=INT · imp=CPL · nat=EST · lar=2.7.2.4 · st=ND
+      - **2.7.2.5** Complexidade de Kolmogorov · tipo=CNC · dom=INT · imp=CPL · nat=EST · lar=2.7.2.5 · st=ND
+    - **2.7.3** Canais e capacidade · tipo=CNC · dom=INT · imp=CPL · nat=EST · lar=2.7.3 · st=ND
+      - **2.7.3.1** Capacidade de canal · tipo=CNC · dom=INT · imp=CPL · nat=EST · lar=2.7.3.1 · st=ND
+      - **2.7.3.2** Teorema de codificação de canal · tipo=CNC · dom=INT · imp=CPL · nat=EST · lar=2.7.3.2 · st=ND
+    - **2.7.4** Teoria da informação em aprendizado · tipo=CNC · dom=AVA · imp=CPL · nat=EST · lar=2.7.4 · st=ND
+      - **2.7.4.1** Princípio do gargalo de informação · tipo=CNC · dom=AVA · imp=CPL · nat=EST · lar=2.7.4.1 · st=ND
+      - **2.7.4.2** Limites de generalização baseados em informação · tipo=CNC · dom=AVA · imp=CPL · nat=EST · lar=2.7.4.2 · st=ND
+      - **2.7.4.3** Aprendizado como compressão · tipo=CNC · dom=AVA · imp=CPL · nat=EST · lar=2.7.4.3 · st=ND
+
+## 3.0 Fundamentos de ciência da computação
+
+- **3.0** Fundamentos de ciência da computação · tipo=ORG · st=ND — Teoria da computação, algoritmos, arquitetura de computadores, sistemas operacionais e redes. Linguagens ficam em 4.0 e sistemas distribuídos em 23.0.
+  - **3.1** Teoria da computação e complexidade · tipo=ORG · st=ND — Computabilidade, classes de complexidade e dificuldade de aprendizagem.
+    - **3.1.1** Modelos de computação e computabilidade · tipo=CNC · dom=INT · imp=CPL · nat=CMP · lar=3.1.1 · st=ND
+      - **3.1.1.1** Autômatos finitos e linguagens regulares · tipo=CNC · dom=INT · imp=CPL · nat=CMP · lar=3.1.1.1 · st=ND
+      - **3.1.1.2** Gramáticas livres de contexto e autômatos de pilha · tipo=CNC · dom=INT · imp=CPL · nat=CMP · lar=3.1.1.2 · st=ND
+      - **3.1.1.3** Máquinas de Turing · tipo=CNC · dom=INT · imp=CPL · nat=CMP · lar=3.1.1.3 · st=ND
+      - **3.1.1.4** Decidibilidade e problemas indecidíveis · tipo=CNC · dom=INT · imp=CPL · nat=CMP · lar=3.1.1.4 · st=ND
+      - **3.1.1.5** Cálculo lambda · tipo=CNC · dom=INT · imp=CPL · nat=CMP · lar=3.1.1.5 · st=ND
+    - **3.1.2** Complexidade computacional · tipo=CNC · dom=INT · imp=CPL · nat=CMP · lar=3.1.2 · st=ND
+      - **3.1.2.1** Classes P e NP · tipo=CNC · dom=INT · imp=CPL · nat=CMP · lar=3.1.2.1 · st=ND
+      - **3.1.2.2** NP-completude e reduções · tipo=CNC · dom=INT · imp=CPL · nat=CMP · lar=3.1.2.2 · st=ND
+      - **3.1.2.3** Hierarquia polinomial e espaço · tipo=CNC · dom=INT · imp=CPL · nat=CMP · lar=3.1.2.3 · st=ND
+      - **3.1.2.4** Complexidade de circuitos · tipo=CNC · dom=INT · imp=CPL · nat=CMP · lar=3.1.2.4 · st=ND
+      - **3.1.2.5** Complexidade parametrizada · tipo=CNC · dom=INT · imp=CPL · nat=CMP · lar=3.1.2.5 · st=ND
+      - **3.1.2.6** Aleatoriedade e classes probabilísticas (BPP) · tipo=CNC · dom=INT · imp=CPL · nat=CMP · lar=3.1.2.6 · st=ND
+      - **3.1.2.7** Complexidade de comunicação · tipo=CNC · dom=INT · imp=CPL · nat=CMP · lar=3.1.2.7 · st=ND
+      - **3.1.2.8** Hardness de aproximação · tipo=CNC · dom=INT · imp=CPL · nat=CMP · lar=3.1.2.8 · st=ND
+    - **3.1.3** Teoria da aprendizagem computacional · tipo=CNC · dom=AVA · imp=CPL · nat=CMP · lar=3.1.3 · st=ND — Aspectos computacionais da aprendizagem (hardness). A teoria estatística fica em 9.x.
+      - **3.1.3.1** Dificuldade computacional de aprender · tipo=CNC · dom=AVA · imp=CPL · nat=CMP · lar=3.1.3.1 · st=ND
+      - **3.1.3.2** Criptografia e aprendizagem · tipo=CNC · dom=AVA · imp=CPL · nat=CMP · lar=3.1.3.2 · st=ND
+  - **3.2** Algoritmos e estruturas de dados · tipo=ORG · st=ND — Análise de algoritmos, estruturas, paradigmas, grafos, strings e dados massivos.
+    - **3.2.1** Análise de algoritmos · tipo=CNC · dom=BAS · imp=FUN · nat=CMP · lar=3.2.1 · st=ND
+      - **3.2.1.1** Notação assintótica · tipo=CNC · dom=BAS · imp=FUN · nat=CMP · lar=3.2.1.1 · st=ND
+      - **3.2.1.2** Recorrências e teorema mestre · tipo=CNC · dom=BAS · imp=FUN · nat=CMP · lar=3.2.1.2 · st=ND
+      - **3.2.1.3** Análise amortizada · tipo=CNC · dom=BAS · imp=FUN · nat=CMP · lar=3.2.1.3 · st=ND
+      - **3.2.1.4** Análise de caso médio e algoritmos randomizados · tipo=CNC · dom=BAS · imp=FUN · nat=CMP · lar=3.2.1.4 · st=ND
+      - **3.2.1.5** Análise suavizada · tipo=CNC · dom=BAS · imp=FUN · nat=CMP · lar=3.2.1.5 · st=ND
+    - **3.2.2** Estruturas de dados fundamentais · tipo=CNC · dom=BAS · imp=FUN · nat=CMP · lar=3.2.2 · st=ND
+      - **3.2.2.1** Arrays e listas encadeadas · tipo=CNC · dom=BAS · imp=FUN · nat=CMP · lar=3.2.2.1 · st=ND
+      - **3.2.2.2** Pilhas, filas e deques · tipo=CNC · dom=BAS · imp=FUN · nat=CMP · lar=3.2.2.2 · st=ND
+      - **3.2.2.3** Tabelas hash · tipo=CNC · dom=BAS · imp=FUN · nat=CMP · lar=3.2.2.3 · st=ND
+      - **3.2.2.4** Árvores binárias e de busca balanceadas · tipo=CNC · dom=BAS · imp=FUN · nat=CMP · lar=3.2.2.4 · st=ND
+      - **3.2.2.5** Heaps e filas de prioridade · tipo=CNC · dom=BAS · imp=FUN · nat=CMP · lar=3.2.2.5 · st=ND
+      - **3.2.2.6** Grafos e representações · tipo=CNC · dom=BAS · imp=FUN · nat=CMP · lar=3.2.2.6 · st=ND
+      - **3.2.2.7** Conjuntos disjuntos (union-find) · tipo=CNC · dom=BAS · imp=FUN · nat=CMP · lar=3.2.2.7 · st=ND
+    - **3.2.3** Estruturas de dados avançadas · tipo=CNC · dom=INT · imp=CPL · nat=CMP · lar=3.2.3 · st=ND
+      - **3.2.3.1** Tries e árvores de sufixo · tipo=CNC · dom=INT · imp=CPL · nat=CMP · lar=3.2.3.1 · st=ND
+      - **3.2.3.2** Árvores B e LSM · tipo=CNC · dom=INT · imp=CPL · nat=CMP · lar=3.2.3.2 · st=ND
+      - **3.2.3.3** Filtros de Bloom e sketches probabilísticos · tipo=CNC · dom=INT · imp=CPL · nat=CMP · lar=3.2.3.3 · st=ND
+      - **3.2.3.4** Estruturas persistentes e funcionais · tipo=CNC · dom=INT · imp=CPL · nat=CMP · lar=3.2.3.4 · st=ND
+      - **3.2.3.5** Estruturas espaciais (k-d tree, R-tree, quadtree) · tipo=CNC · dom=INT · imp=CPL · nat=CMP · lar=3.2.3.5 · st=ND
+        - **3.2.3.5.1** k-d tree · tipo=CNC · dom=INT · imp=CPL · nat=CMP · lar=3.2.3.5.1 · st=ND
+        - **3.2.3.5.2** R-tree · tipo=CNC · dom=INT · imp=CPL · nat=CMP · lar=3.2.3.5.2 · st=ND
+        - **3.2.3.5.3** Quadtree · tipo=CNC · dom=INT · imp=CPL · nat=CMP · lar=3.2.3.5.3 · st=ND
+      - **3.2.3.6** Estruturas de dados sucintas · tipo=CNC · dom=INT · imp=CPL · nat=CMP · lar=3.2.3.6 · st=ND
+      - **3.2.3.7** Estruturas para busca de vizinhos aproximados · tipo=CNC · dom=INT · imp=CPL · nat=CMP · lar=3.2.3.7 · st=ND
+    - **3.2.4** Paradigmas algorítmicos · tipo=CNC · dom=BAS · imp=FUN · nat=CMP · lar=3.2.4 · st=ND
+      - **3.2.4.1** Dividir e conquistar · tipo=MTD · dom=BAS · imp=FUN · nat=CMP · lar=3.2.4.1 · st=ND
+      - **3.2.4.2** Programação dinâmica · tipo=MTD · dom=BAS · imp=FUN · nat=CMP · lar=3.2.4.2 · st=ND
+      - **3.2.4.3** Algoritmos gulosos · tipo=MTD · dom=BAS · imp=FUN · nat=CMP · lar=3.2.4.3 · st=ND
+      - **3.2.4.4** Backtracking e branch-and-bound · tipo=MTD · dom=BAS · imp=FUN · nat=CMP · lar=3.2.4.4 · st=ND
+      - **3.2.4.5** Busca e ordenação · tipo=MTD · dom=BAS · imp=FUN · nat=CMP · lar=3.2.4.5 · st=ND
+      - **3.2.4.6** Algoritmos randomizados · tipo=MTD · dom=BAS · imp=FUN · nat=CMP · lar=3.2.4.6 · st=ND
+      - **3.2.4.7** Algoritmos de aproximação · tipo=MTD · dom=BAS · imp=FUN · nat=CMP · lar=3.2.4.7 · st=ND
+    - **3.2.5** Algoritmos em grafos · tipo=CNC · dom=INT · imp=FUN · nat=CMP · lar=3.2.5 · st=ND
+      - **3.2.5.1** Busca em largura e profundidade · tipo=MTD · dom=INT · imp=FUN · nat=CMP · lar=3.2.5.1 · st=ND
+      - **3.2.5.2** Caminhos mínimos · tipo=MTD · dom=INT · imp=FUN · nat=CMP · lar=3.2.5.2 · st=ND
+      - **3.2.5.3** Árvores geradoras mínimas · tipo=MTD · dom=INT · imp=FUN · nat=CMP · lar=3.2.5.3 · st=ND
+      - **3.2.5.4** Fluxo máximo e corte mínimo · tipo=MTD · dom=INT · imp=FUN · nat=CMP · lar=3.2.5.4 · st=ND
+      - **3.2.5.5** Ordenação topológica e componentes fortemente conexos · tipo=MTD · dom=INT · imp=FUN · nat=CMP · lar=3.2.5.5 · st=ND
+      - **3.2.5.6** PageRank e caminhadas aleatórias · tipo=MTD · dom=INT · imp=FUN · nat=CMP · lar=3.2.5.6 · st=ND
+    - **3.2.6** Algoritmos em strings · tipo=CNC · dom=INT · imp=CPL · nat=CMP · lar=3.2.6 · st=ND
+      - **3.2.6.1** Busca de padrões · tipo=MTD · dom=INT · imp=CPL · nat=CMP · lar=3.2.6.1 · st=ND
+      - **3.2.6.2** Distância de edição · tipo=MTD · dom=INT · imp=CPL · nat=CMP · lar=3.2.6.2 · st=ND
+      - **3.2.6.3** Estruturas e algoritmos de sufixos · tipo=MTD · dom=INT · imp=CPL · nat=CMP · lar=3.2.6.3 · st=ND
+      - **3.2.6.4** Compressão de texto · tipo=MTD · dom=INT · imp=CPL · nat=CMP · lar=3.2.6.4 · st=ND
+    - **3.2.7** Algoritmos para grandes volumes de dados · tipo=CNC · dom=AVA · imp=CPL · nat=CMP · lar=3.2.7 · st=ND
+      - **3.2.7.1** Algoritmos de streaming e sketches · tipo=MTD · dom=AVA · imp=CPL · nat=CMP · lar=3.2.7.1 · st=ND
+      - **3.2.7.2** Algoritmos externos (memória secundária) · tipo=MTD · dom=AVA · imp=CPL · nat=CMP · lar=3.2.7.2 · st=ND
+      - **3.2.7.3** Algoritmos paralelos e cache-oblivious · tipo=MTD · dom=AVA · imp=CPL · nat=CMP · lar=3.2.7.3 · st=ND
+        - **3.2.7.3.1** Algoritmos paralelos · tipo=MTD · dom=AVA · imp=CPL · nat=CMP · lar=3.2.7.3.1 · st=ND
+        - **3.2.7.3.2** Algoritmos cache-oblivious · tipo=MTD · dom=AVA · imp=CPL · nat=CMP · lar=3.2.7.3.2 · st=ND
+      - **3.2.7.4** Hash sensível à localidade (LSH) · tipo=MTD · dom=AVA · imp=CPL · nat=CMP · lar=3.2.7.4 · st=ND
+      - **3.2.7.5** Amostragem de reservatório · tipo=MTD · dom=AVA · imp=CPL · nat=CMP · lar=3.2.7.5 · st=ND
+  - **3.3** Arquitetura de computadores e organização · tipo=ORG · st=ND — Processadores, hierarquia de memória, SIMD e modelo roofline.
+    - **3.3.1** Organização e arquitetura de processadores · tipo=CNC · dom=INT · imp=FUN · nat=CMP · lar=3.3.1 · st=ND
+      - **3.3.1.1** Lógica digital e conjuntos de instruções · tipo=CNC · dom=INT · imp=FUN · nat=CMP · lar=3.3.1.1 · st=ND
+      - **3.3.1.2** Pipeline e paralelismo em nível de instrução · tipo=CNC · dom=INT · imp=FUN · nat=CMP · lar=3.3.1.2 · st=ND
+      - **3.3.1.3** Hierarquia de memória e caches · tipo=CNC · dom=INT · imp=FUN · nat=CMP · lar=3.3.1.3 · st=ND
+      - **3.3.1.4** Memória virtual · tipo=CNC · dom=INT · imp=FUN · nat=CMP · lar=3.3.1.4 · st=ND
+      - **3.3.1.5** Arquiteturas SIMD e vetoriais · tipo=CNC · dom=INT · imp=FUN · nat=CMP · lar=3.3.1.5 · st=ND
+      - **3.3.1.6** Arquiteturas multi-core e coerência de cache · tipo=CNC · dom=INT · imp=FUN · nat=CMP · lar=3.3.1.6 · st=ND
+      - **3.3.1.7** Modelo roofline e desempenho · tipo=CNC · dom=INT · imp=FUN · nat=CMP · lar=3.3.1.7 · st=ND
+    - **3.3.2** Aritmética de computadores · tipo=CNC · dom=INT · imp=CPL · nat=CMP · lar=3.3.2 · st=ND
+      - **3.3.2.1** Representação de inteiros e ponto flutuante em hardware · tipo=CNC · dom=INT · imp=CPL · nat=CMP · lar=3.3.2.1 · st=ND
+      - **3.3.2.2** Unidades aritméticas · tipo=CNC · dom=INT · imp=CPL · nat=CMP · lar=3.3.2.2 · st=ND
+  - **3.4** Sistemas operacionais · tipo=ORG · st=ND — Processos, memória, arquivos, sincronização e SOs em uso em ML.
+    - **3.4.1** Fundamentos de SO · tipo=CNC · dom=INT · imp=FUN · nat=CMP · lar=3.4.1 · st=ND
+      - **3.4.1.1** Processos e threads · tipo=CNC · dom=INT · imp=FUN · nat=CMP · lar=3.4.1.1 · st=ND
+      - **3.4.1.2** Escalonamento de CPU · tipo=CNC · dom=INT · imp=FUN · nat=CMP · lar=3.4.1.2 · st=ND
+      - **3.4.1.3** Gerenciamento de memória · tipo=CNC · dom=INT · imp=FUN · nat=CMP · lar=3.4.1.3 · st=ND
+      - **3.4.1.4** Sistemas de arquivos · tipo=CNC · dom=INT · imp=FUN · nat=CMP · lar=3.4.1.4 · st=ND
+      - **3.4.1.5** E/S e drivers · tipo=CNC · dom=INT · imp=FUN · nat=CMP · lar=3.4.1.5 · st=ND
+      - **3.4.1.6** Sincronização e deadlocks · tipo=CNC · dom=INT · imp=FUN · nat=CMP · lar=3.4.1.6 · st=ND
+      - **3.4.1.7** Virtualização e namespaces · tipo=CNC · dom=INT · imp=FUN · nat=CMP · lar=3.4.1.7 · st=ND
+    - **3.4.2** Sistemas operacionais em uso · tipo=ORG · st=ND
+      - **3.4.2.1** Linux · tipo=TCN · dom=INT · imp=FUN · nat=CMP,PRT · lar=3.4.2.1 · st=ND · mat=CON · ver=NV
+      - **3.4.2.2** macOS · tipo=TCN · dom=INT · imp=FUN · nat=CMP,PRT · lar=3.4.2.2 · st=ND · mat=CON · ver=NV
+      - **3.4.2.3** Windows e WSL · tipo=TCN · dom=INT · imp=FUN · nat=CMP,PRT · lar=3.4.2.3 · st=ND · mat=CON · ver=NV
+      - **3.4.2.4** Distribuições Linux e gerenciamento de pacotes (Debian, Ubuntu, Fedora, Alpine) · tipo=TCN · dom=AVA · imp=CPL · nat=CMP,PRT · lar=3.4.2.4 · st=ND · mat=CON · ver=NV
+    - **3.4.3** Kernel Linux para contêineres e observabilidade (cgroups, namespaces, eBPF) · tipo=CNC · dom=AVA · imp=CPL · nat=CMP · lar=3.4.3 · st=ND
+      - **3.4.3.1** cgroups · tipo=CNC · dom=AVA · imp=CPL · nat=CMP · lar=3.4.3.1 · st=ND
+      - **3.4.3.2** Namespaces · tipo=CNC · dom=AVA · imp=CPL · nat=CMP · lar=3.4.3.2 · st=ND
+      - **3.4.3.3** eBPF · tipo=CNC · dom=AVA · imp=CPL · nat=CMP · lar=3.4.3.3 · st=ND
+  - **3.5** Redes de computadores · tipo=ORG · st=ND — Protocolos em camadas e redes de datacenter e de alto desempenho.
+    - **3.5.1** Modelo em camadas e protocolos · tipo=CNC · dom=INT · imp=CPL · nat=CMP · lar=3.5.1 · st=ND
+      - **3.5.1.1** Modelo OSI e TCP/IP · tipo=CNC · dom=INT · imp=CPL · nat=CMP · lar=3.5.1.1 · st=ND
+      - **3.5.1.2** IP, roteamento e DNS · tipo=CNC · dom=INT · imp=CPL · nat=CMP · lar=3.5.1.2 · st=ND
+        - **3.5.1.2.1** IP e roteamento · tipo=CNC · dom=INT · imp=CPL · nat=CMP · lar=3.5.1.2.1 · st=ND
+        - **3.5.1.2.2** DNS · tipo=CNC · dom=INT · imp=CPL · nat=CMP · lar=3.5.1.2.2 · st=ND
+      - **3.5.1.3** TCP, UDP e QUIC · tipo=CNC · dom=INT · imp=CPL · nat=CMP · lar=3.5.1.3 · st=ND
+      - **3.5.1.4** HTTP/1.1, HTTP/2 e HTTP/3 · tipo=CNC · dom=INT · imp=CPL · nat=CMP · lar=3.5.1.4 · st=ND
+      - **3.5.1.5** TLS e PKI · tipo=CNC · dom=INT · imp=CPL · nat=CMP · lar=3.5.1.5 · st=ND
+        - **3.5.1.5.1** TLS · tipo=CNC · dom=INT · imp=CPL · nat=CMP · lar=3.5.1.5.1 · st=ND
+        - **3.5.1.5.2** PKI e certificados · tipo=CNC · dom=INT · imp=CPL · nat=CMP · lar=3.5.1.5.2 · st=ND
+      - **3.5.1.6** Redes definidas por software (SDN) · tipo=CNC · dom=INT · imp=CPL · nat=CMP · lar=3.5.1.6 · st=ND
+      - **3.5.1.7** Latência, vazão e controle de congestionamento · tipo=CNC · dom=INT · imp=CPL · nat=CMP · lar=3.5.1.7 · st=ND
+    - **3.5.2** Redes de datacenter e de alto desempenho · tipo=CNC · dom=AVA · imp=CPL · nat=CMP · lar=3.5.2 · st=ND — Interconexões usadas em clusters de treino. Ver 22.x para hardware de interconexão.
+      - **3.5.2.1** Topologias de datacenter (fat-tree) · tipo=CNC · dom=AVA · imp=CPL · nat=CMP · lar=3.5.2.1 · st=ND
+      - **3.5.2.2** RDMA, InfiniBand e RoCE · tipo=CNC · dom=AVA · imp=CPL · nat=CMP · lar=3.5.2.2 · st=ND
+      - **3.5.2.3** Congestionamento e roteamento em redes de IA · tipo=CNC · dom=AVA · imp=CPL · nat=CMP · lar=3.5.2.3 · st=ND
+  - **3.6** Computação não convencional · tipo=ORG · st=ND — Computação quântica, neuromórfica, analógica e fotônica.
+    - **3.6.1** Computação quântica · tipo=CNC · dom=AVA · imp=ESP · nat=CMP · lar=3.6.1 · st=ND
+      - **3.6.1.1** Qubits, portas e circuitos quânticos · tipo=CNC · dom=AVA · imp=EME · nat=CMP · lar=3.6.1.1 · st=ND
+      - **3.6.1.2** Algoritmos quânticos (Shor, Grover) · tipo=CNC · dom=AVA · imp=EME · nat=CMP · lar=3.6.1.2 · st=ND
+        - **3.6.1.2.1** Algoritmo de Shor · tipo=MTD · dom=AVA · imp=EME · nat=CMP · lar=3.6.1.2.1 · st=ND
+        - **3.6.1.2.2** Algoritmo de Grover · tipo=MTD · dom=AVA · imp=EME · nat=CMP · lar=3.6.1.2.2 · st=ND
+      - **3.6.1.3** Computação quântica variacional e NISQ · tipo=CNC · dom=AVA · imp=EME · nat=CMP · lar=3.6.1.3 · st=ND
+      - **3.6.1.4** Correção de erros quânticos · tipo=CNC · dom=AVA · imp=EME · nat=CMP · lar=3.6.1.4 · st=ND
+    - **3.6.2** Computação neuromórfica e analógica · tipo=CNC · dom=FRO · imp=EME · nat=CMP · lar=3.6.2 · st=ND
+      - **3.6.2.1** Redes neurais de picos (spiking) e hardware neuromórfico · tipo=CNC · dom=FRO · imp=EME · nat=CMP · lar=3.6.2.1 · st=ND
+      - **3.6.2.2** Computação analógica e em memória · tipo=CNC · dom=FRO · imp=EME · nat=CMP · lar=3.6.2.2 · st=ND
+      - **3.6.2.3** Computação óptica e fotônica · tipo=CNC · dom=FRO · imp=EME · nat=CMP · lar=3.6.2.3 · st=ND
+  - **3.7** Criptografia aplicada · tipo=CNC · dom=INT · imp=CPL · nat=CMP · lar=3.7 · st=ND
+    - **3.7.1** Criptografia simétrica e assimétrica · tipo=CNC · dom=INT · imp=CPL · nat=CMP · lar=3.7.1 · st=ND
+      - **3.7.1.1** Criptografia simétrica · tipo=CNC · dom=INT · imp=CPL · nat=CMP · lar=3.7.1.1 · st=ND
+      - **3.7.1.2** Criptografia assimétrica · tipo=CNC · dom=INT · imp=CPL · nat=CMP · lar=3.7.1.2 · st=ND
+    - **3.7.2** Funções hash e assinaturas · tipo=CNC · dom=INT · imp=CPL · nat=CMP · lar=3.7.2 · st=ND
+      - **3.7.2.1** Funções hash criptográficas · tipo=CNC · dom=INT · imp=CPL · nat=CMP · lar=3.7.2.1 · st=ND
+      - **3.7.2.2** Assinaturas digitais · tipo=CNC · dom=INT · imp=CPL · nat=CMP · lar=3.7.2.2 · st=ND
+    - **3.7.3** Protocolos de troca de chaves · tipo=CNC · dom=INT · imp=CPL · nat=CMP · lar=3.7.3 · st=ND
+    - **3.7.4** Gerenciamento de segredos · tipo=CNC · dom=INT · imp=CPL · nat=CMP · lar=3.7.4 · st=ND
+
+## 4.0 Programação e linguagens
+
+- **4.0** Programação e linguagens · tipo=ORG · st=ND — Paradigmas, linguagens, ecossistemas e ferramentas de linguagem. Padrões de projeto e qualidade ficam em 5.0.
+  - **4.1** Fundamentos de programação · tipo=ORG · st=ND — Conceitos de linguagens, paradigmas e teoria de compiladores.
+    - **4.1.1** Conceitos de linguagens de programação · tipo=CNC · dom=BAS · imp=FUN · nat=PRG · lar=4.1.1 · st=ND
+      - **4.1.1.1** Tipos e sistemas de tipos · tipo=CNC · dom=BAS · imp=FUN · nat=PRG · lar=4.1.1.1 · st=ND
+      - **4.1.1.2** Escopo, ligação e closures · tipo=CNC · dom=BAS · imp=FUN · nat=PRG · lar=4.1.1.2 · st=ND
+      - **4.1.1.3** Gerenciamento de memória em linguagens (GC, ownership, RAII) · tipo=CNC · dom=BAS · imp=FUN · nat=PRG · lar=4.1.1.3 · st=ND
+        - **4.1.1.3.1** Coleta de lixo · tipo=CNC · dom=BAS · imp=FUN · nat=PRG · lar=4.1.1.3.1 · st=ND
+        - **4.1.1.3.2** Ownership e borrowing · tipo=CNC · dom=BAS · imp=FUN · nat=PRG · lar=4.1.1.3.2 · st=ND
+        - **4.1.1.3.3** RAII · tipo=CNC · dom=BAS · imp=FUN · nat=PRG · lar=4.1.1.3.3 · st=ND
+      - **4.1.1.4** Concorrência e modelos de execução · tipo=CNC · dom=BAS · imp=FUN · nat=PRG · lar=4.1.1.4 · st=ND
+      - **4.1.1.5** Tratamento de erros · tipo=CNC · dom=BAS · imp=FUN · nat=PRG · lar=4.1.1.5 · st=ND
+      - **4.1.1.6** Metaprogramação e macros · tipo=CNC · dom=BAS · imp=FUN · nat=PRG · lar=4.1.1.6 · st=ND
+      - **4.1.1.7** Interoperabilidade (FFI) · tipo=CNC · dom=BAS · imp=FUN · nat=PRG · lar=4.1.1.7 · st=ND
+    - **4.1.2** Paradigmas de programação · tipo=CNC · dom=BAS · imp=FUN · nat=PRG · lar=4.1.2 · st=ND
+      - **4.1.2.1** Programação imperativa e procedural · tipo=CNC · dom=INT · imp=CPL · nat=PRG · lar=4.1.2.1 · st=ND
+      - **4.1.2.2** Programação orientada a objetos · tipo=CNC · dom=INT · imp=CPL · nat=PRG · lar=4.1.2.2 · st=ND
+      - **4.1.2.3** Programação funcional · tipo=CNC · dom=INT · imp=CPL · nat=PRG · lar=4.1.2.3 · st=ND
+      - **4.1.2.4** Programação declarativa e lógica · tipo=CNC · dom=INT · imp=CPL · nat=PRG · lar=4.1.2.4 · st=ND
+      - **4.1.2.5** Programação reativa e orientada a eventos · tipo=CNC · dom=INT · imp=CPL · nat=PRG · lar=4.1.2.5 · st=ND
+      - **4.1.2.6** Programação genérica · tipo=CNC · dom=INT · imp=CPL · nat=PRG · lar=4.1.2.6 · st=ND
+      - **4.1.2.7** Programação probabilística · tipo=CNC · dom=INT · imp=CPL · nat=PRG · lar=4.1.2.7 · st=ND
+    - **4.1.3** Teoria de linguagens e compiladores · tipo=CNC · dom=AVA · imp=CPL · nat=PRG · lar=4.1.3 · st=ND
+      - **4.1.3.1** Análise léxica e sintática · tipo=CNC · dom=AVA · imp=CPL · nat=PRG · lar=4.1.3.1 · st=ND
+      - **4.1.3.2** Semântica e sistemas de tipos formais · tipo=CNC · dom=AVA · imp=CPL · nat=PRG · lar=4.1.3.2 · st=ND
+      - **4.1.3.3** Geração de código e otimização · tipo=CNC · dom=AVA · imp=CPL · nat=PRG · lar=4.1.3.3 · st=ND
+      - **4.1.3.4** Compilação JIT e interpretação · tipo=CNC · dom=AVA · imp=CPL · nat=PRG · lar=4.1.3.4 · st=ND
+        - **4.1.3.4.1** Compilação JIT · tipo=CNC · dom=AVA · imp=CPL · nat=PRG · lar=4.1.3.4.1 · st=ND
+        - **4.1.3.4.2** Interpretação · tipo=CNC · dom=AVA · imp=CPL · nat=PRG · lar=4.1.3.4.2 · st=ND
+      - **4.1.3.5** Representações intermediárias (LLVM IR, MLIR) · tipo=CNC · dom=AVA · imp=CPL · nat=PRG · lar=4.1.3.5 · st=ND
+        - **4.1.3.5.1** LLVM IR · tipo=CNC · dom=AVA · imp=CPL · nat=PRG · lar=4.1.3.5.1 · st=ND
+        - **4.1.3.5.2** MLIR · tipo=CNC · dom=AVA · imp=CPL · nat=PRG · lar=4.1.3.5.2 · st=ND
+  - **4.2** Linguagens de programação · tipo=ORG · st=ND — Linguagens relevantes para ML, sistemas e GPU como tecnologias.
+    - **4.2.1** Python · tipo=TCN · dom=BAS · imp=FUN · nat=PRG,PRT · lar=4.2.1 · st=ND · mat=CON · ver=NV
+    - **4.2.2** C++ · tipo=TCN · dom=INT · imp=CPL · nat=PRG,PRT · lar=4.2.2 · st=ND · mat=CON · ver=NV
+    - **4.2.3** SQL · tipo=TCN · dom=INT · imp=CPL · nat=PRG,PRT · lar=4.2.3 · st=ND · mat=CON · ver=NV
+    - **4.2.4** C · tipo=TCN · dom=INT · imp=CPL · nat=PRG,PRT · lar=4.2.4 · st=ND · mat=CON · ver=NV
+    - **4.2.5** Rust · tipo=TCN · dom=INT · imp=CPL · nat=PRG,PRT · lar=4.2.5 · st=ND · mat=CON · ver=NV
+    - **4.2.6** Julia · tipo=TCN · dom=INT · imp=CPL · nat=PRG,PRT · lar=4.2.6 · st=ND · mat=CON · ver=NV
+    - **4.2.7** R · tipo=TCN · dom=INT · imp=CPL · nat=PRG,PRT · lar=4.2.7 · st=ND · mat=CON · ver=NV
+    - **4.2.8** Bash e Shell scripting · tipo=TCN · dom=INT · imp=CPL · nat=PRG,PRT · lar=4.2.8 · st=ND · mat=CON · ver=NV
+    - **4.2.9** Java e Kotlin · tipo=TCN · dom=INT · imp=CPL · nat=PRG,PRT · lar=4.2.9 · st=ND · mat=CON · ver=NV
+    - **4.2.10** Scala · tipo=TCN · dom=INT · imp=CPL · nat=PRG,PRT · lar=4.2.10 · st=ND · mat=CON · ver=NV
+    - **4.2.11** Go · tipo=TCN · dom=INT · imp=CPL · nat=PRG,PRT · lar=4.2.11 · st=ND · mat=CON · ver=NV
+    - **4.2.12** TypeScript e JavaScript · tipo=TCN · dom=INT · imp=CPL · nat=PRG,PRT · lar=4.2.12 · st=ND · mat=CON · ver=NV
+    - **4.2.13** C# · tipo=TCN · dom=INT · imp=CPL · nat=PRG,PRT · lar=4.2.13 · st=ND · mat=CON · ver=NV
+    - **4.2.14** Swift · tipo=TCN · dom=INT · imp=CPL · nat=PRG,PRT · lar=4.2.14 · st=ND · mat=CON · ver=NV
+    - **4.2.15** CUDA C++ · tipo=TCN · dom=AVA · imp=CPL · nat=PRG,PRT · lar=4.2.15 · st=ND · mat=CON · ver=NV
+    - **4.2.16** OpenCL · tipo=TCN · dom=AVA · imp=CPL · nat=PRG,PRT · lar=4.2.16 · st=ND · mat=CON · ver=NV
+    - **4.2.17** Mojo · tipo=TCN · dom=AVA · imp=EME · nat=PRG,PRT · lar=4.2.17 · st=ND · mat=EME · ver=NV
+    - **4.2.18** Fortran · tipo=TCN · dom=INT · imp=ESP · nat=PRG,PRT · lar=4.2.18 · st=ND · mat=LEG · ver=NV
+    - **4.2.19** MATLAB · tipo=TCN · dom=INT · imp=ESP · nat=PRG,PRT · lar=4.2.19 · st=ND · mat=CON · ver=NV
+    - **4.2.20** Haskell e OCaml · tipo=TCN · dom=INT · imp=ESP · nat=PRG,PRT · lar=4.2.20 · st=ND · mat=CON · ver=NV
+  - **4.3** Python: linguagem e ecossistema científico · tipo=ORG · st=ND — Python avançado, bibliotecas científicas, ambientes e notebooks.
+    - **4.3.1** Python avançado · tipo=CNC · dom=INT · imp=FUN · nat=PRG · lar=4.3.1 · st=ND
+      - **4.3.1.1** Modelo de dados e protocolos (dunder methods) · tipo=CNC · dom=INT · imp=FUN · nat=PRG · lar=4.3.1.1 · st=ND
+      - **4.3.1.2** Geradores, iteradores e async/await · tipo=CNC · dom=INT · imp=FUN · nat=PRG · lar=4.3.1.2 · st=ND
+        - **4.3.1.2.1** Geradores e iteradores · tipo=CNC · dom=INT · imp=FUN · nat=PRG · lar=4.3.1.2.1 · st=ND
+        - **4.3.1.2.2** async/await · tipo=CNC · dom=INT · imp=FUN · nat=PRG · lar=4.3.1.2.2 · st=ND
+      - **4.3.1.3** Concorrência: threads, multiprocessing e GIL · tipo=CNC · dom=INT · imp=FUN · nat=PRG · lar=4.3.1.3 · st=ND
+      - **4.3.1.4** Tipagem estática (type hints, mypy, pyright) · tipo=CNC · dom=INT · imp=FUN · nat=PRG · lar=4.3.1.4 · st=ND
+      - **4.3.1.5** Empacotamento e ambientes virtuais · tipo=CNC · dom=INT · imp=FUN · nat=PRG · lar=4.3.1.5 · st=ND
+      - **4.3.1.6** Extensões em C (Cython, pybind11, nanobind) · tipo=CNC · dom=INT · imp=FUN · nat=PRG · lar=4.3.1.6 · st=ND
+    - **4.3.2** Bibliotecas científicas de Python · tipo=ORG · st=ND
+      - **4.3.2.1** NumPy · tipo=TCN · dom=BAS · imp=FUN · nat=PRG,PRT · lar=4.3.2.1 · st=ND · mat=CON · ver=NV
+      - **4.3.2.2** SciPy · tipo=TCN · dom=BAS · imp=FUN · nat=PRG,PRT · lar=4.3.2.2 · st=ND · mat=CON · ver=NV
+      - **4.3.2.3** pandas · tipo=TCN · dom=BAS · imp=FUN · nat=PRG,PRT · lar=4.3.2.3 · st=ND · mat=CON · ver=NV
+      - **4.3.2.4** Matplotlib · tipo=TCN · dom=BAS · imp=FUN · nat=PRG,PRT · lar=4.3.2.4 · st=ND · mat=CON · ver=NV
+      - **4.3.2.5** Polars · tipo=TCN · dom=INT · imp=CPL · nat=PRG,PRT · lar=4.3.2.5 · st=ND · mat=EME · ver=NV
+      - **4.3.2.6** Numba · tipo=TCN · dom=INT · imp=CPL · nat=PRG,PRT · lar=4.3.2.6 · st=ND · mat=CON · ver=NV
+      - **4.3.2.7** Cython · tipo=TCN · dom=INT · imp=CPL · nat=PRG,PRT · lar=4.3.2.7 · st=ND · mat=CON · ver=NV
+    - **4.3.3** Gerenciamento de dependências e ambientes · tipo=ORG · st=ND
+      - **4.3.3.1** pip e venv · tipo=TCN · dom=INT · imp=CPL · nat=PRG,ENG · lar=4.3.3.1 · st=ND · mat=CON · ver=NV
+      - **4.3.3.2** Conda e Mamba · tipo=TCN · dom=INT · imp=CPL · nat=PRG,ENG · lar=4.3.3.2 · st=ND · mat=CON · ver=NV
+      - **4.3.3.3** Poetry e PDM · tipo=TCN · dom=INT · imp=CPL · nat=PRG,ENG · lar=4.3.3.3 · st=ND · mat=CON · ver=NV
+      - **4.3.3.4** uv · tipo=TCN · dom=INT · imp=CPL · nat=PRG,ENG · lar=4.3.3.4 · st=ND · mat=EME · ver=NV
+    - **4.3.4** Notebooks e ambientes interativos · tipo=ORG · st=ND
+      - **4.3.4.1** Jupyter (Notebook, JupyterLab) · tipo=TCN · dom=BAS · imp=FUN · nat=PRG,PRT · lar=4.3.4.1 · st=ND · mat=CON · ver=NV
+      - **4.3.4.2** IPython · tipo=TCN · dom=BAS · imp=FUN · nat=PRG,PRT · lar=4.3.4.2 · st=ND · mat=CON · ver=NV
+      - **4.3.4.3** Marimo · tipo=TCN · dom=INT · imp=CPL · nat=PRG,PRT · lar=4.3.4.3 · st=ND · mat=EME · ver=NV
+      - **4.3.4.4** Google Colab · tipo=TCN · dom=INT · imp=CPL · nat=PRG,PRT · lar=4.3.4.4 · st=ND · mat=EME · ver=NV
+      - **4.3.4.5** Kaggle Notebooks · tipo=TCN · dom=INT · imp=CPL · nat=PRG,PRT · lar=4.3.4.5 · st=ND · mat=EME · ver=NV
+  - **4.4** Programação de alto desempenho · tipo=ORG · st=ND — Otimização de código e programação paralela em CPU. GPU fica em 4.5.
+    - **4.4.1** Otimização de código · tipo=CNC · dom=AVA · imp=CPL · nat=PRG · lar=4.4.1 · st=ND
+      - **4.4.1.1** Perfilamento e análise de desempenho de CPU · tipo=CNC · dom=AVA · imp=CPL · nat=PRG · lar=4.4.1.1 · st=ND
+      - **4.4.1.2** Vetorização e intrínsecas SIMD · tipo=CNC · dom=AVA · imp=CPL · nat=PRG · lar=4.4.1.2 · st=ND
+      - **4.4.1.3** Localidade de cache e layout de dados · tipo=CNC · dom=AVA · imp=CPL · nat=PRG · lar=4.4.1.3 · st=ND
+      - **4.4.1.4** Programação sem alocação e pools de memória · tipo=CNC · dom=AVA · imp=CPL · nat=PRG · lar=4.4.1.4 · st=ND
+    - **4.4.2** Programação paralela em CPU · tipo=CNC · dom=AVA · imp=CPL · nat=PRG · lar=4.4.2 · st=ND
+      - **4.4.2.1** OpenMP · tipo=CNC · dom=AVA · imp=CPL · nat=PRG · lar=4.4.2.1 · st=ND
+      - **4.4.2.2** MPI · tipo=CNC · dom=AVA · imp=CPL · nat=PRG · lar=4.4.2.2 · st=ND
+      - **4.4.2.3** Threads e padrões de paralelismo (TBB) · tipo=CNC · dom=AVA · imp=CPL · nat=PRG · lar=4.4.2.3 · st=ND
+      - **4.4.2.4** Programação assíncrona · tipo=CNC · dom=AVA · imp=CPL · nat=PRG · lar=4.4.2.4 · st=ND
+  - **4.5** Programação de GPU · tipo=ORG · st=ND — Modelos de programação de aceleradores. Hardware fica em 22.x e compiladores de modelos em 21.x.
+    - **4.5.1** Modelos de programação de GPU · tipo=CNC · dom=AVA · imp=CPL · nat=PRG · lar=4.5.1 · st=ND
+      - **4.5.1.1** Modelo SIMT, warps e hierarquia de memória · tipo=CNC · dom=AVA · imp=CPL · nat=PRG · lar=4.5.1.1 · st=ND
+      - **4.5.1.2** Kernels, ocupação e coalescência · tipo=CNC · dom=AVA · imp=CPL · nat=PRG · lar=4.5.1.2 · st=ND
+        - **4.5.1.2.1** Kernels e lançamento · tipo=CNC · dom=AVA · imp=CPL · nat=PRG · lar=4.5.1.2.1 · st=ND
+        - **4.5.1.2.2** Ocupação · tipo=CNC · dom=AVA · imp=CPL · nat=PRG · lar=4.5.1.2.2 · st=ND
+        - **4.5.1.2.3** Coalescência de memória · tipo=CNC · dom=AVA · imp=CPL · nat=PRG · lar=4.5.1.2.3 · st=ND
+      - **4.5.1.3** Streams, eventos e execução assíncrona · tipo=CNC · dom=AVA · imp=CPL · nat=PRG · lar=4.5.1.3 · st=ND
+      - **4.5.1.4** Multi-GPU e comunicação em programação · tipo=CNC · dom=AVA · imp=CPL · nat=PRG · lar=4.5.1.4 · st=ND
+    - **4.5.2** Linguagens e APIs de kernel · tipo=ORG · st=ND
+      - **4.5.2.1** CUDA · tipo=TCN · dom=AVA · imp=CPL · nat=PRG,CMP · lar=4.5.2.1 · st=ND · mat=CON · ver=NV
+      - **4.5.2.2** Triton (linguagem para kernels) · tipo=TCN · dom=AVA · imp=CPL · nat=PRG,CMP · lar=4.5.2.2 · st=ND · mat=EME · ver=NV
+      - **4.5.2.3** ROCm e HIP · tipo=TCN · dom=AVA · imp=CPL · nat=PRG,CMP · lar=4.5.2.3 · st=ND · mat=CON · ver=NV
+      - **4.5.2.4** SYCL e oneAPI · tipo=TCN · dom=AVA · imp=CPL · nat=PRG,CMP · lar=4.5.2.4 · st=ND · mat=CON · ver=NV
+      - **4.5.2.5** OpenCL e Vulkan Compute · tipo=TCN · dom=AVA · imp=CPL · nat=PRG,CMP · lar=4.5.2.5 · st=ND · mat=CON · ver=NV
+      - **4.5.2.6** Metal · tipo=TCN · dom=AVA · imp=CPL · nat=PRG,CMP · lar=4.5.2.6 · st=ND · mat=CON · ver=NV
+      - **4.5.2.7** CUTLASS e CuTe · tipo=TCN · dom=AVA · imp=CPL · nat=PRG,CMP · lar=4.5.2.7 · st=ND · mat=EME · ver=NV
+      - **4.5.2.8** Pallas · tipo=TCN · dom=AVA · imp=CPL · nat=PRG,CMP · lar=4.5.2.8 · st=ND · mat=EME · ver=NV
+    - ↪ [→ 22.1] Arquitetura de aceleradores · relação=VER · motivo=hardware de GPU em 22.x
+
+## 5.0 Engenharia de software
+
+- **5.0** Engenharia de software · tipo=ORG · st=ND — Processo, projeto, qualidade, testes, ferramentas e práticas de desenvolvimento. Arquitetura de sistemas de IA fica em 25.0 e MLOps em 20.0.
+  - **5.1** Processo e gestão de engenharia de software · tipo=ORG · st=ND — Metodologias, requisitos, estimativa, dívida técnica e documentação.
+    - **5.1.1** Ciclo de vida e metodologias · tipo=CNC · dom=BAS · imp=CPL · nat=ENG · lar=5.1.1 · st=ND
+      - **5.1.1.1** Modelos de processo (cascata, iterativo) · tipo=CNC · dom=BAS · imp=CPL · nat=ENG · lar=5.1.1.1 · st=ND
+      - **5.1.1.2** Métodos ágeis (Scrum, Kanban) · tipo=CNC · dom=BAS · imp=CPL · nat=ENG · lar=5.1.1.2 · st=ND
+      - **5.1.1.3** DevOps e cultura de entrega contínua · tipo=CNC · dom=BAS · imp=CPL · nat=ENG · lar=5.1.1.3 · st=ND
+      - **5.1.1.4** Engenharia de requisitos · tipo=CNC · dom=BAS · imp=CPL · nat=ENG · lar=5.1.1.4 · st=ND
+      - **5.1.1.5** Estimativa e planejamento técnico · tipo=CNC · dom=BAS · imp=CPL · nat=ENG · lar=5.1.1.5 · st=ND
+      - **5.1.1.6** Gestão de dívida técnica · tipo=CNC · dom=BAS · imp=CPL · nat=ENG · lar=5.1.1.6 · st=ND
+    - **5.1.2** Documentação e comunicação técnica · tipo=CNC · dom=BAS · imp=CPL · nat=ENG · lar=5.1.2 · st=ND
+      - **5.1.2.1** Documentação de código e APIs · tipo=CNC · dom=BAS · imp=CPL · nat=ENG · lar=5.1.2.1 · st=ND
+      - **5.1.2.2** Registros de decisão arquitetural (ADR) · tipo=CNC · dom=BAS · imp=CPL · nat=ENG · lar=5.1.2.2 · st=ND
+      - **5.1.2.3** Design docs e RFCs · tipo=CNC · dom=BAS · imp=CPL · nat=ENG · lar=5.1.2.3 · st=ND
+  - **5.2** Projeto e qualidade de código · tipo=ORG · st=ND — Princípios de projeto, testes, revisão e análise estática.
+    - **5.2.1** Princípios de projeto · tipo=CNC · dom=BAS · imp=FUN · nat=ENG · lar=5.2.1 · st=ND
+      - **5.2.1.1** SOLID e coesão/acoplamento · tipo=CNC · dom=BAS · imp=FUN · nat=ENG · lar=5.2.1.1 · st=ND
+        - **5.2.1.1.1** Princípios SOLID · tipo=CNC · dom=BAS · imp=FUN · nat=ENG · lar=5.2.1.1.1 · st=ND
+        - **5.2.1.1.2** Coesão e acoplamento · tipo=CNC · dom=BAS · imp=FUN · nat=ENG · lar=5.2.1.1.2 · st=ND
+      - **5.2.1.2** Padrões de projeto (GoF) · tipo=CNC · dom=BAS · imp=FUN · nat=ENG · lar=5.2.1.2 · st=ND
+      - **5.2.1.3** Refatoração · tipo=CNC · dom=BAS · imp=FUN · nat=ENG · lar=5.2.1.3 · st=ND
+      - **5.2.1.4** Domain-driven design · tipo=CNC · dom=BAS · imp=FUN · nat=ENG · lar=5.2.1.4 · st=ND
+      - **5.2.1.5** Clean code e legibilidade · tipo=CNC · dom=BAS · imp=FUN · nat=ENG · lar=5.2.1.5 · st=ND
+      - **5.2.1.6** Programação defensiva e contratos · tipo=CNC · dom=BAS · imp=FUN · nat=ENG · lar=5.2.1.6 · st=ND
+    - **5.2.2** Testes de software · tipo=CNC · dom=BAS · imp=FUN · nat=ENG · lar=5.2.2 · st=ND
+      - **5.2.2.1** Testes unitários e de integração · tipo=CNC · dom=BAS · imp=FUN · nat=ENG · lar=5.2.2.1 · st=ND
+        - **5.2.2.1.1** Testes unitários · tipo=CNC · dom=BAS · imp=FUN · nat=ENG · lar=5.2.2.1.1 · st=ND
+        - **5.2.2.1.2** Testes de integração · tipo=CNC · dom=BAS · imp=FUN · nat=ENG · lar=5.2.2.1.2 · st=ND
+      - **5.2.2.2** Testes de propriedade e fuzzing · tipo=CNC · dom=BAS · imp=FUN · nat=ENG · lar=5.2.2.2 · st=ND
+      - **5.2.2.3** Testes de regressão · tipo=CNC · dom=BAS · imp=FUN · nat=ENG · lar=5.2.2.3 · st=ND
+      - **5.2.2.4** Cobertura e mutação · tipo=CNC · dom=BAS · imp=FUN · nat=ENG · lar=5.2.2.4 · st=ND
+      - **5.2.2.5** TDD e BDD · tipo=CNC · dom=BAS · imp=FUN · nat=ENG · lar=5.2.2.5 · st=ND
+      - **5.2.2.6** Testes de desempenho e carga · tipo=CNC · dom=BAS · imp=FUN · nat=ENG · lar=5.2.2.6 · st=ND
+      - **5.2.2.7** Mocks, stubs e injeção de dependência · tipo=CNC · dom=BAS · imp=FUN · nat=ENG · lar=5.2.2.7 · st=ND
+    - **5.2.3** Revisão de código e análise estática · tipo=CNC · dom=BAS · imp=CPL · nat=ENG · lar=5.2.3 · st=ND
+      - **5.2.3.1** Revisão de código por pares · tipo=CNC · dom=BAS · imp=CPL · nat=ENG · lar=5.2.3.1 · st=ND
+      - **5.2.3.2** Análise estática e linters · tipo=CNC · dom=BAS · imp=CPL · nat=ENG · lar=5.2.3.2 · st=ND
+      - **5.2.3.3** Análise de segurança de código (SAST) · tipo=CNC · dom=BAS · imp=CPL · nat=ENG · lar=5.2.3.3 · st=ND
+      - **5.2.3.4** Formatação automática · tipo=CNC · dom=BAS · imp=CPL · nat=ENG · lar=5.2.3.4 · st=ND
+  - **5.3** Controle de versão e colaboração · tipo=ORG · st=ND — Git, fluxos de trabalho e plataformas de colaboração.
+    - **5.3.1** Git e fluxos de trabalho · tipo=CNC · dom=BAS · imp=FUN · nat=ENG · lar=5.3.1 · st=ND
+      - **5.3.1.1** Modelo de dados do Git · tipo=CNC · dom=BAS · imp=FUN · nat=ENG · lar=5.3.1.1 · st=ND
+      - **5.3.1.2** Branching, merge e rebase · tipo=CNC · dom=BAS · imp=FUN · nat=ENG · lar=5.3.1.2 · st=ND
+      - **5.3.1.3** Fluxos (trunk-based, GitFlow) · tipo=CNC · dom=BAS · imp=FUN · nat=ENG · lar=5.3.1.3 · st=ND
+      - **5.3.1.4** Monorepos e submódulos · tipo=CNC · dom=BAS · imp=FUN · nat=ENG · lar=5.3.1.4 · st=ND
+    - **5.3.2** Plataformas de colaboração · tipo=ORG · st=ND
+      - **5.3.2.1** Git · tipo=TCN · dom=BAS · imp=FUN · nat=ENG,PRT · lar=5.3.2.1 · st=ND · mat=CON · ver=NV
+      - **5.3.2.2** GitHub · tipo=TCN · dom=BAS · imp=FUN · nat=ENG,PRT · lar=5.3.2.2 · st=ND · mat=CON · ver=NV
+      - **5.3.2.3** GitLab · tipo=TCN · dom=BAS · imp=FUN · nat=ENG,PRT · lar=5.3.2.3 · st=ND · mat=CON · ver=NV
+      - **5.3.2.4** Bitbucket · tipo=TCN · dom=BAS · imp=FUN · nat=ENG,PRT · lar=5.3.2.4 · st=ND · mat=CON · ver=NV
+  - **5.4** Integração e entrega contínuas · tipo=ORG · st=ND — CI/CD, estratégias de implantação, infraestrutura como código e ferramentas.
+    - **5.4.1** Conceitos de CI/CD · tipo=CNC · dom=INT · imp=FUN · nat=ENG · lar=5.4.1 · st=ND
+      - **5.4.1.1** Pipelines de build e teste · tipo=CNC · dom=INT · imp=FUN · nat=ENG · lar=5.4.1.1 · st=ND
+      - **5.4.1.2** Entrega e implantação contínuas · tipo=CNC · dom=INT · imp=FUN · nat=ENG · lar=5.4.1.2 · st=ND
+      - **5.4.1.3** Estratégias de implantação (blue-green, canary) · tipo=CNC · dom=INT · imp=FUN · nat=ENG · lar=5.4.1.3 · st=ND
+      - **5.4.1.4** Gerenciamento de artefatos · tipo=CNC · dom=INT · imp=FUN · nat=ENG · lar=5.4.1.4 · st=ND
+      - **5.4.1.5** Infraestrutura como código · tipo=CNC · dom=INT · imp=FUN · nat=ENG · lar=5.4.1.5 · st=ND
+    - **5.4.2** Ferramentas de CI/CD · tipo=ORG · st=ND
+      - **5.4.2.1** GitHub Actions · tipo=TCN · dom=INT · imp=FUN · nat=ENG,OPS · lar=5.4.2.1 · st=ND · mat=CON · ver=NV
+      - **5.4.2.2** GitLab CI · tipo=TCN · dom=INT · imp=FUN · nat=ENG,OPS · lar=5.4.2.2 · st=ND · mat=CON · ver=NV
+      - **5.4.2.3** Jenkins · tipo=TCN · dom=INT · imp=FUN · nat=ENG,OPS · lar=5.4.2.3 · st=ND · mat=CON · ver=NV
+      - **5.4.2.4** CircleCI · tipo=TCN · dom=INT · imp=FUN · nat=ENG,OPS · lar=5.4.2.4 · st=ND · mat=CON · ver=NV
+      - **5.4.2.5** Argo CD e GitOps · tipo=TCN · dom=INT · imp=FUN · nat=ENG,OPS · lar=5.4.2.5 · st=ND · mat=CON · ver=NV
+    - ↪ [→ 20.3] Pipelines e orquestração de ML · relação=VER · motivo=CI/CD para ML em 20.x
+  - **5.5** Ambientes e ferramentas de desenvolvimento · tipo=ORG · st=ND — IDEs, assistentes de código, terminal, protocolos de editor e depuração.
+    - **5.5.1** IDEs e editores · tipo=ORG · st=ND
+      - **5.5.1.1** Visual Studio Code · tipo=TCN · dom=BAS · imp=FUN · nat=PRG,PRT · lar=5.5.1.1 · st=ND · mat=CON · ver=NV
+      - **5.5.1.2** JetBrains IDEs (PyCharm, IntelliJ) · tipo=TCN · dom=BAS · imp=FUN · nat=PRG,PRT · lar=5.5.1.2 · st=ND · mat=CON · ver=NV
+      - **5.5.1.3** Vim e Neovim · tipo=TCN · dom=BAS · imp=FUN · nat=PRG,PRT · lar=5.5.1.3 · st=ND · mat=CON · ver=NV
+      - **5.5.1.4** Emacs · tipo=TCN · dom=BAS · imp=FUN · nat=PRG,PRT · lar=5.5.1.4 · st=ND · mat=CON · ver=NV
+    - **5.5.2** Assistentes de código e desenvolvimento assistido por IA · tipo=ORG · st=ND
+      - **5.5.2.1** GitHub Copilot · tipo=TCN · dom=BAS · imp=CPL · nat=PRT,ENG · lar=5.5.2.1 · st=ND · mat=EME · ver=NV
+      - **5.5.2.2** Cursor · tipo=TCN · dom=BAS · imp=CPL · nat=PRT,ENG · lar=5.5.2.2 · st=ND · mat=EME · ver=NV
+      - **5.5.2.3** Claude Code · tipo=TCN · dom=BAS · imp=CPL · nat=PRT,ENG · lar=5.5.2.3 · st=ND · mat=EME · ver=NV
+      - **5.5.2.4** Agentes de codificação na linha de comando · tipo=TCN · dom=BAS · imp=CPL · nat=PRT,ENG · lar=5.5.2.4 · st=ND · mat=EME · ver=NV
+    - **5.5.3** Extensões, plugins e protocolos de editor · tipo=ORG · st=ND
+      - **5.5.3.1** Language Server Protocol (LSP) · tipo=TCN · dom=INT · imp=CPL · nat=PRG,PRT · lar=5.5.3.1 · st=ND · mat=CON · ver=NV
+      - **5.5.3.2** Extensões do VS Code · tipo=TCN · dom=INT · imp=CPL · nat=PRG,PRT · lar=5.5.3.2 · st=ND · mat=CON · ver=NV
+      - **5.5.3.3** Debug Adapter Protocol · tipo=TCN · dom=INT · imp=CPL · nat=PRG,PRT · lar=5.5.3.3 · st=ND · mat=CON · ver=NV
+    - **5.5.4** Terminal e ferramentas de linha de comando · tipo=ORG · st=ND
+      - **5.5.4.1** Shell (bash, zsh) e utilitários POSIX · tipo=TCN · dom=BAS · imp=FUN · nat=PRT,ENG · lar=5.5.4.1 · st=ND · mat=CON · ver=NV
+      - **5.5.4.2** tmux e multiplexadores · tipo=TCN · dom=BAS · imp=FUN · nat=PRT,ENG · lar=5.5.4.2 · st=ND · mat=CON · ver=NV
+      - **5.5.4.3** ssh · tipo=TCN · dom=BAS · imp=FUN · nat=PRT,ENG · lar=5.5.4.3 · st=ND · mat=CON · ver=NV
+      - **5.5.4.4** make e sistemas de build (CMake, Bazel) · tipo=TCN · dom=BAS · imp=FUN · nat=PRT,ENG · lar=5.5.4.4 · st=ND · mat=CON · ver=NV
+      - **5.5.4.5** jq, grep e awk · tipo=TCN · dom=BAS · imp=FUN · nat=PRT,ENG · lar=5.5.4.5 · st=ND · mat=CON · ver=NV
+      - **5.5.4.6** Docker CLI e ferramentas de contêiner básicas · tipo=TCN · dom=BAS · imp=FUN · nat=PRT,ENG · lar=5.5.4.6 · st=ND · mat=CON · ver=NV
+    - **5.5.5** Depuração e perfilamento · tipo=CNC · dom=INT · imp=CPL · nat=ENG · lar=5.5.5 · st=ND
+      - **5.5.5.1** Depuradores (pdb, gdb, lldb) · tipo=CNC · dom=INT · imp=CPL · nat=ENG · lar=5.5.5.1 · st=ND
+      - **5.5.5.2** Perfiladores de CPU e memória · tipo=CNC · dom=INT · imp=CPL · nat=ENG · lar=5.5.5.2 · st=ND
+      - **5.5.5.3** Rastreamento (tracing) e flame graphs · tipo=CNC · dom=INT · imp=CPL · nat=ENG · lar=5.5.5.3 · st=ND
+      - **5.5.5.4** Análise de vazamentos de memória · tipo=CNC · dom=INT · imp=CPL · nat=ENG · lar=5.5.5.4 · st=ND
+  - **5.6** Engenharia de software para sistemas de dados e ML · tipo=ORG · st=ND — Boas práticas de código e testes específicos para projetos de ML.
+    - **5.6.1** Boas práticas de código para ML · tipo=CNC · dom=INT · imp=CPL · nat=ENG · lar=5.6.1 · st=ND
+      - **5.6.1.1** Estrutura de projetos de ML · tipo=CNC · dom=INT · imp=CPL · nat=ENG · lar=5.6.1.1 · st=ND
+      - **5.6.1.2** Reprodutibilidade de código e ambientes · tipo=CNC · dom=INT · imp=CPL · nat=ENG · lar=5.6.1.2 · st=ND
+      - **5.6.1.3** Gerenciamento de configuração (Hydra, YAML) · tipo=CNC · dom=INT · imp=CPL · nat=ENG · lar=5.6.1.3 · st=ND
+      - **5.6.1.4** Logging e tratamento de exceções em pipelines · tipo=CNC · dom=INT · imp=CPL · nat=ENG · lar=5.6.1.4 · st=ND
+      - **5.6.1.5** Pacotes e bibliotecas internas · tipo=CNC · dom=INT · imp=CPL · nat=ENG · lar=5.6.1.5 · st=ND
+    - **5.6.2** Testes para sistemas de ML · tipo=CNC · dom=INT · imp=CPL · nat=ENG · lar=5.6.2 · st=ND — Testes de código ML (unitários, de dados e de modelo). Métodos de avaliação de modelos ficam em 19.x.
+      - **5.6.2.1** Testes de dados e de esquema · tipo=CNC · dom=INT · imp=CPL · nat=ENG · lar=5.6.2.1 · st=ND
+      - **5.6.2.2** Testes comportamentais de modelos · tipo=CNC · dom=INT · imp=CPL · nat=ENG · lar=5.6.2.2 · st=ND
+      - **5.6.2.3** Testes de invariância e direcionais · tipo=CNC · dom=INT · imp=CPL · nat=ENG · lar=5.6.2.3 · st=ND
+      - **5.6.2.4** Testes de regressão de modelos · tipo=CNC · dom=INT · imp=CPL · nat=ENG · lar=5.6.2.4 · st=ND
+      - ↪ [→ 19.1] Fundamentos de avaliação · relação=VER · motivo=métodos de avaliação de modelos em 19.x
+  - **5.7** Confiabilidade e operação de software · tipo=ORG · st=ND — Observabilidade geral e engenharia de confiabilidade (SRE).
+    - **5.7.1** Observabilidade geral · tipo=CNC · dom=INT · imp=CPL · nat=ENG · lar=5.7.1 · st=ND
+      - **5.7.1.1** Logs, métricas e traces · tipo=CNC · dom=INT · imp=CPL · nat=ENG · lar=5.7.1.1 · st=ND
+      - **5.7.1.2** Instrumentação com OpenTelemetry · tipo=CNC · dom=INT · imp=CPL · nat=ENG · lar=5.7.1.2 · st=ND
+      - **5.7.1.3** SLIs, SLOs e orçamento de erro · tipo=CNC · dom=INT · imp=CPL · nat=ENG · lar=5.7.1.3 · st=ND
+      - **5.7.1.4** Resposta a incidentes e postmortems · tipo=CNC · dom=INT · imp=CPL · nat=ENG · lar=5.7.1.4 · st=ND
+    - **5.7.2** Engenharia de confiabilidade (SRE) · tipo=CNC · dom=INT · imp=CPL · nat=ENG · lar=5.7.2 · st=ND
+      - **5.7.2.1** Capacidade e planejamento · tipo=CNC · dom=INT · imp=CPL · nat=ENG · lar=5.7.2.1 · st=ND
+      - **5.7.2.2** Resiliência e engenharia do caos · tipo=CNC · dom=INT · imp=CPL · nat=ENG · lar=5.7.2.2 · st=ND
+      - **5.7.2.3** Gestão de mudanças e rollbacks · tipo=CNC · dom=INT · imp=CPL · nat=ENG · lar=5.7.2.3 · st=ND
+
+## 6.0 Bancos de dados e sistemas de informação
+
+- **6.0** Bancos de dados e sistemas de informação · tipo=ORG · st=ND — Modelagem, armazenamento, consulta e processamento transacional e analítico. Pipelines e plataformas de dados ficam em 7.0.
+  - **6.1** Modelagem de dados · tipo=ORG · st=ND — Modelo relacional, SQL e modelos não relacionais.
+    - **6.1.1** Modelo relacional e normalização · tipo=CNC · dom=BAS · imp=FUN · nat=ENG,CMP · lar=6.1.1 · st=ND
+      - **6.1.1.1** Álgebra relacional · tipo=CNC · dom=BAS · imp=FUN · nat=ENG,CMP · lar=6.1.1.1 · st=ND
+      - **6.1.1.2** Modelagem entidade-relacionamento · tipo=CNC · dom=BAS · imp=FUN · nat=ENG,CMP · lar=6.1.1.2 · st=ND
+      - **6.1.1.3** Normalização e formas normais · tipo=CNC · dom=BAS · imp=FUN · nat=ENG,CMP · lar=6.1.1.3 · st=ND
+      - **6.1.1.4** Integridade e restrições · tipo=CNC · dom=BAS · imp=FUN · nat=ENG,CMP · lar=6.1.1.4 · st=ND
+      - **6.1.1.5** Modelagem dimensional (estrela e floco de neve) · tipo=CNC · dom=BAS · imp=FUN · nat=ENG,CMP · lar=6.1.1.5 · st=ND
+    - **6.1.2** Linguagem SQL · tipo=CNC · dom=BAS · imp=FUN · nat=ENG,CMP · lar=6.1.2 · st=ND
+      - **6.1.2.1** Consultas, junções e agregações · tipo=CNC · dom=BAS · imp=FUN · nat=ENG,CMP · lar=6.1.2.1 · st=ND
+      - **6.1.2.2** Funções de janela · tipo=CNC · dom=BAS · imp=FUN · nat=ENG,CMP · lar=6.1.2.2 · st=ND
+      - **6.1.2.3** CTEs e consultas recursivas · tipo=CNC · dom=BAS · imp=FUN · nat=ENG,CMP · lar=6.1.2.3 · st=ND
+      - **6.1.2.4** Transações em SQL · tipo=CNC · dom=BAS · imp=FUN · nat=ENG,CMP · lar=6.1.2.4 · st=ND
+      - **6.1.2.5** Otimização de consultas SQL · tipo=CNC · dom=BAS · imp=FUN · nat=ENG,CMP · lar=6.1.2.5 · st=ND
+      - **6.1.2.6** Extensões analíticas e JSON em SQL · tipo=CNC · dom=BAS · imp=FUN · nat=ENG,CMP · lar=6.1.2.6 · st=ND
+        - **6.1.2.6.1** Extensões analíticas em SQL · tipo=CNC · dom=BAS · imp=FUN · nat=ENG,CMP · lar=6.1.2.6.1 · st=ND
+        - **6.1.2.6.2** JSON em SQL · tipo=CNC · dom=BAS · imp=FUN · nat=ENG,CMP · lar=6.1.2.6.2 · st=ND
+    - **6.1.3** Modelos de dados não relacionais · tipo=CNC · dom=INT · imp=FUN · nat=ENG,CMP · lar=6.1.3 · st=ND
+      - **6.1.3.1** Documento e chave-valor · tipo=CNC · dom=INT · imp=FUN · nat=ENG,CMP · lar=6.1.3.1 · st=ND
+        - **6.1.3.1.1** Modelo de documentos · tipo=CNC · dom=INT · imp=FUN · nat=ENG,CMP · lar=6.1.3.1.1 · st=ND
+        - **6.1.3.1.2** Modelo chave-valor · tipo=CNC · dom=INT · imp=FUN · nat=ENG,CMP · lar=6.1.3.1.2 · st=ND
+      - **6.1.3.2** Colunar e wide-column · tipo=CNC · dom=INT · imp=FUN · nat=ENG,CMP · lar=6.1.3.2 · st=ND
+        - **6.1.3.2.1** Modelo colunar · tipo=CNC · dom=INT · imp=FUN · nat=ENG,CMP · lar=6.1.3.2.1 · st=ND
+        - **6.1.3.2.2** Modelo wide-column · tipo=CNC · dom=INT · imp=FUN · nat=ENG,CMP · lar=6.1.3.2.2 · st=ND
+      - **6.1.3.3** Grafos de propriedades e RDF · tipo=CNC · dom=INT · imp=FUN · nat=ENG,CMP · lar=6.1.3.3 · st=ND
+      - **6.1.3.4** Séries temporais e dados espaciais · tipo=CNC · dom=INT · imp=FUN · nat=ENG,CMP · lar=6.1.3.4 · st=ND
+        - **6.1.3.4.1** Séries temporais · tipo=CNC · dom=INT · imp=FUN · nat=ENG,CMP · lar=6.1.3.4.1 · st=ND
+        - **6.1.3.4.2** Dados espaciais · tipo=CNC · dom=INT · imp=FUN · nat=ENG,CMP · lar=6.1.3.4.2 · st=ND
+      - **6.1.3.5** Multi-modelo · tipo=CNC · dom=INT · imp=FUN · nat=ENG,CMP · lar=6.1.3.5 · st=ND
+  - **6.2** Fundamentos de SGBDs · tipo=ORG · st=ND — Armazenamento, indexação, consultas, transações e bancos distribuídos.
+    - **6.2.1** Armazenamento e indexação · tipo=CNC · dom=INT · imp=FUN · nat=ENG,CMP · lar=6.2.1 · st=ND
+      - **6.2.1.1** Páginas, buffer pool e armazenamento em linhas e colunas · tipo=CNC · dom=INT · imp=FUN · nat=ENG,CMP · lar=6.2.1.1 · st=ND
+        - **6.2.1.1.1** Páginas e buffer pool · tipo=CNC · dom=INT · imp=FUN · nat=ENG,CMP · lar=6.2.1.1.1 · st=ND
+        - **6.2.1.1.2** Armazenamento em linhas e em colunas · tipo=CNC · dom=INT · imp=FUN · nat=ENG,CMP · lar=6.2.1.1.2 · st=ND
+      - **6.2.1.2** Índices B-tree, hash e LSM-tree · tipo=CNC · dom=INT · imp=FUN · nat=ENG,CMP · lar=6.2.1.2 · st=ND
+        - **6.2.1.2.1** Índices B-tree · tipo=CNC · dom=INT · imp=FUN · nat=ENG,CMP · lar=6.2.1.2.1 · st=ND
+        - **6.2.1.2.2** Índices hash · tipo=CNC · dom=INT · imp=FUN · nat=ENG,CMP · lar=6.2.1.2.2 · st=ND
+        - **6.2.1.2.3** LSM-tree · tipo=CNC · dom=INT · imp=FUN · nat=ENG,CMP · lar=6.2.1.2.3 · st=ND
+      - **6.2.1.3** Índices bitmap, GiST e inversos · tipo=CNC · dom=INT · imp=FUN · nat=ENG,CMP · lar=6.2.1.3 · st=ND
+        - **6.2.1.3.1** Índices bitmap · tipo=CNC · dom=INT · imp=FUN · nat=ENG,CMP · lar=6.2.1.3.1 · st=ND
+        - **6.2.1.3.2** Índices GiST · tipo=CNC · dom=INT · imp=FUN · nat=ENG,CMP · lar=6.2.1.3.2 · st=ND
+      - **6.2.1.4** Compressão e codificação colunar · tipo=CNC · dom=INT · imp=FUN · nat=ENG,CMP · lar=6.2.1.4 · st=ND
+      - **6.2.1.5** Particionamento e sharding · tipo=CNC · dom=INT · imp=FUN · nat=ENG,CMP · lar=6.2.1.5 · st=ND
+    - **6.2.2** Processamento de consultas · tipo=CNC · dom=INT · imp=FUN · nat=ENG,CMP · lar=6.2.2 · st=ND
+      - **6.2.2.1** Planejamento e otimização de consultas · tipo=CNC · dom=INT · imp=FUN · nat=ENG,CMP · lar=6.2.2.1 · st=ND
+      - **6.2.2.2** Algoritmos de junção e agregação · tipo=CNC · dom=INT · imp=FUN · nat=ENG,CMP · lar=6.2.2.2 · st=ND
+      - **6.2.2.3** Execução vetorizada e compilada · tipo=CNC · dom=INT · imp=FUN · nat=ENG,CMP · lar=6.2.2.3 · st=ND
+        - **6.2.2.3.1** Execução vetorizada · tipo=CNC · dom=INT · imp=FUN · nat=ENG,CMP · lar=6.2.2.3.1 · st=ND
+        - **6.2.2.3.2** Execução compilada · tipo=CNC · dom=INT · imp=FUN · nat=ENG,CMP · lar=6.2.2.3.2 · st=ND
+      - **6.2.2.4** Estatísticas e estimativa de cardinalidade · tipo=CNC · dom=INT · imp=FUN · nat=ENG,CMP · lar=6.2.2.4 · st=ND
+    - **6.2.3** Transações e concorrência · tipo=CNC · dom=INT · imp=FUN · nat=ENG,CMP · lar=6.2.3 · st=ND
+      - **6.2.3.1** ACID e níveis de isolamento · tipo=CNC · dom=INT · imp=FUN · nat=ENG,CMP · lar=6.2.3.1 · st=ND
+      - **6.2.3.2** Controle de concorrência (2PL, MVCC) · tipo=CNC · dom=INT · imp=FUN · nat=ENG,CMP · lar=6.2.3.2 · st=ND
+        - **6.2.3.2.1** Bloqueio em duas fases (2PL) · tipo=CNC · dom=INT · imp=FUN · nat=ENG,CMP · lar=6.2.3.2.1 · st=ND
+        - **6.2.3.2.2** MVCC · tipo=CNC · dom=INT · imp=FUN · nat=ENG,CMP · lar=6.2.3.2.2 · st=ND
+      - **6.2.3.3** Recuperação e logging (WAL) · tipo=CNC · dom=INT · imp=FUN · nat=ENG,CMP · lar=6.2.3.3 · st=ND
+      - **6.2.3.4** Transações distribuídas (2PC, Paxos commit) · tipo=CNC · dom=INT · imp=FUN · nat=ENG,CMP · lar=6.2.3.4 · st=ND
+        - **6.2.3.4.1** Commit em duas fases (2PC) · tipo=CNC · dom=INT · imp=FUN · nat=ENG,CMP · lar=6.2.3.4.1 · st=ND
+        - **6.2.3.4.2** Paxos commit · tipo=CNC · dom=INT · imp=FUN · nat=ENG,CMP · lar=6.2.3.4.2 · st=ND
+    - **6.2.4** Bancos de dados distribuídos · tipo=CNC · dom=AVA · imp=CPL · nat=ENG,CMP · lar=6.2.4 · st=ND — Aspectos de dados. Fundamentos de consenso e replicação ficam em 23.x.
+      - **6.2.4.1** Replicação e consistência · tipo=CNC · dom=AVA · imp=CPL · nat=ENG,CMP · lar=6.2.4.1 · st=ND
+      - **6.2.4.2** Teorema CAP e PACELC · tipo=CNC · dom=AVA · imp=CPL · nat=ENG,CMP · lar=6.2.4.2 · st=ND
+      - **6.2.4.3** Bancos NewSQL e globais · tipo=CNC · dom=AVA · imp=CPL · nat=ENG,CMP · lar=6.2.4.3 · st=ND
+      - **6.2.4.4** Consistência eventual e CRDTs · tipo=CNC · dom=AVA · imp=CPL · nat=ENG,CMP · lar=6.2.4.4 · st=ND
+        - **6.2.4.4.1** Consistência eventual em bancos de dados · tipo=CNC · dom=AVA · imp=CPL · nat=ENG,CMP · lar=6.2.4.4.1 · st=ND
+        - **6.2.4.4.2** CRDTs · tipo=CNC · dom=AVA · imp=CPL · nat=ENG,CMP · lar=6.2.4.4.2 · st=ND
+  - **6.3** Sistemas de bancos de dados · tipo=ORG · st=ND — Produtos relacionais, NoSQL, analíticos e vetoriais como tecnologias.
+    - **6.3.1** Bancos relacionais · tipo=ORG · st=ND
+      - **6.3.1.1** PostgreSQL · tipo=TCN · dom=BAS · imp=FUN · nat=ENG,PRT · lar=6.3.1.1 · st=ND · mat=CON · ver=NV
+      - **6.3.1.2** MySQL e MariaDB · tipo=TCN · dom=BAS · imp=FUN · nat=ENG,PRT · lar=6.3.1.2 · st=ND · mat=CON · ver=NV
+      - **6.3.1.3** SQL Server · tipo=TCN · dom=BAS · imp=FUN · nat=ENG,PRT · lar=6.3.1.3 · st=ND · mat=CON · ver=NV
+      - **6.3.1.4** Oracle Database · tipo=TCN · dom=BAS · imp=FUN · nat=ENG,PRT · lar=6.3.1.4 · st=ND · mat=CON · ver=NV
+      - **6.3.1.5** SQLite · tipo=TCN · dom=BAS · imp=FUN · nat=ENG,PRT · lar=6.3.1.5 · st=ND · mat=CON · ver=NV
+    - **6.3.2** Bancos NoSQL · tipo=ORG · st=ND
+      - **6.3.2.1** MongoDB · tipo=TCN · dom=INT · imp=CPL · nat=ENG,PRT · lar=6.3.2.1 · st=ND · mat=CON · ver=NV
+      - **6.3.2.2** Redis · tipo=TCN · dom=INT · imp=CPL · nat=ENG,PRT · lar=6.3.2.2 · st=ND · mat=CON · ver=NV
+      - **6.3.2.3** Cassandra e ScyllaDB · tipo=TCN · dom=INT · imp=CPL · nat=ENG,PRT · lar=6.3.2.3 · st=ND · mat=CON · ver=NV
+      - **6.3.2.4** DynamoDB · tipo=TCN · dom=INT · imp=CPL · nat=ENG,PRT · lar=6.3.2.4 · st=ND · mat=CON · ver=NV
+      - **6.3.2.5** Elasticsearch e OpenSearch · tipo=TCN · dom=INT · imp=CPL · nat=ENG,PRT · lar=6.3.2.5 · st=ND · mat=CON · ver=NV
+      - **6.3.2.6** Neo4j e bancos de grafos · tipo=TCN · dom=INT · imp=CPL · nat=ENG,PRT · lar=6.3.2.6 · st=ND · mat=CON · ver=NV
+    - **6.3.3** Bancos analíticos e embutidos · tipo=ORG · st=ND
+      - **6.3.3.1** DuckDB · tipo=TCN · dom=INT · imp=CPL · nat=ENG,PRT · lar=6.3.3.1 · st=ND · mat=CON · ver=NV
+      - **6.3.3.2** ClickHouse · tipo=TCN · dom=INT · imp=CPL · nat=ENG,PRT · lar=6.3.3.2 · st=ND · mat=CON · ver=NV
+      - **6.3.3.3** Apache Druid e Pinot · tipo=TCN · dom=INT · imp=CPL · nat=ENG,PRT · lar=6.3.3.3 · st=ND · mat=CON · ver=NV
+      - **6.3.3.4** Snowflake · tipo=TCN · dom=INT · imp=CPL · nat=ENG,PRT · lar=6.3.3.4 · st=ND · mat=CON · ver=NV
+      - **6.3.3.5** Google BigQuery · tipo=TCN · dom=INT · imp=CPL · nat=ENG,PRT · lar=6.3.3.5 · st=ND · mat=CON · ver=NV
+      - **6.3.3.6** Amazon Redshift · tipo=TCN · dom=INT · imp=CPL · nat=ENG,PRT · lar=6.3.3.6 · st=ND · mat=CON · ver=NV
+    - **6.3.4** Bancos vetoriais e extensões vetoriais · tipo=ORG · st=ND
+      - **6.3.4.1** pgvector · tipo=TCN · dom=INT · imp=CPL · nat=ENG,PRT · lar=6.3.4.1 · st=ND · mat=EME · ver=NV
+      - **6.3.4.2** Qdrant · tipo=TCN · dom=INT · imp=CPL · nat=ENG,PRT · lar=6.3.4.2 · st=ND · mat=EME · ver=NV
+      - **6.3.4.3** Milvus · tipo=TCN · dom=INT · imp=CPL · nat=ENG,PRT · lar=6.3.4.3 · st=ND · mat=EME · ver=NV
+      - **6.3.4.4** Weaviate · tipo=TCN · dom=INT · imp=CPL · nat=ENG,PRT · lar=6.3.4.4 · st=ND · mat=EME · ver=NV
+      - **6.3.4.5** Pinecone · tipo=TCN · dom=INT · imp=CPL · nat=ENG,PRT · lar=6.3.4.5 · st=ND · mat=EME · ver=NV
+      - **6.3.4.6** Chroma · tipo=TCN · dom=INT · imp=CPL · nat=ENG,PRT · lar=6.3.4.6 · st=ND · mat=EME · ver=NV
+      - **6.3.4.7** FAISS (biblioteca) · tipo=TCN · dom=INT · imp=CPL · nat=ENG,PRT · lar=6.3.4.7 · st=ND · mat=EME · ver=NV
+      - **6.3.4.8** LanceDB · tipo=TCN · dom=INT · imp=CPL · nat=ENG,PRT · lar=6.3.4.8 · st=ND · mat=EME · ver=NV
+      - **6.3.4.9** Vespa · tipo=TCN · dom=INT · imp=CPL · nat=ENG,PRT · lar=6.3.4.9 · st=ND · mat=EME · ver=NV
+  - **6.4** Armazenamento e formatos de dados · tipo=ORG · st=ND — Formatos de arquivo e de tabela, lakehouse e sistemas de armazenamento.
+    - **6.4.1** Formatos de arquivo · tipo=ORG · st=ND
+      - **6.4.1.1** CSV e JSON · tipo=TCN · dom=INT · imp=CPL · nat=ENG,PRT · lar=6.4.1.1 · st=ND · mat=CON · ver=NV
+      - **6.4.1.2** Parquet · tipo=TCN · dom=INT · imp=CPL · nat=ENG,PRT · lar=6.4.1.2 · st=ND · mat=CON · ver=NV
+      - **6.4.1.3** Avro e Protocol Buffers · tipo=TCN · dom=INT · imp=CPL · nat=ENG,PRT · lar=6.4.1.3 · st=ND · mat=CON · ver=NV
+      - **6.4.1.4** ORC · tipo=TCN · dom=INT · imp=CPL · nat=ENG,PRT · lar=6.4.1.4 · st=ND · mat=CON · ver=NV
+      - **6.4.1.5** Apache Arrow · tipo=TCN · dom=INT · imp=CPL · nat=ENG,PRT · lar=6.4.1.5 · st=ND · mat=CON · ver=NV
+      - **6.4.1.6** Safetensors e formatos de pesos · tipo=TCN · dom=INT · imp=CPL · nat=ENG,PRT · lar=6.4.1.6 · st=ND · mat=CON · ver=NV
+      - **6.4.1.7** HDF5 e Zarr · tipo=TCN · dom=INT · imp=CPL · nat=ENG,PRT · lar=6.4.1.7 · st=ND · mat=CON · ver=NV
+      - **6.4.1.8** WebDataset e TFRecord · tipo=TCN · dom=INT · imp=CPL · nat=ENG,PRT · lar=6.4.1.8 · st=ND · mat=CON · ver=NV
+    - **6.4.2** Formatos de tabela e lakehouse · tipo=ORG · st=ND
+      - **6.4.2.1** Delta Lake · tipo=TCN · dom=INT · imp=CPL · nat=ENG,ARQ · lar=6.4.2.1 · st=ND · mat=CON · ver=NV
+      - **6.4.2.2** Apache Iceberg · tipo=TCN · dom=INT · imp=CPL · nat=ENG,ARQ · lar=6.4.2.2 · st=ND · mat=CON · ver=NV
+      - **6.4.2.3** Apache Hudi · tipo=TCN · dom=INT · imp=CPL · nat=ENG,ARQ · lar=6.4.2.3 · st=ND · mat=CON · ver=NV
+    - **6.4.3** Sistemas de armazenamento · tipo=ORG · st=ND
+      - **6.4.3.1** Amazon S3 e armazenamento de objetos · tipo=TCN · dom=INT · imp=CPL · nat=ENG,OPS · lar=6.4.3.1 · st=ND · mat=CON · ver=NV
+      - **6.4.3.2** HDFS · tipo=TCN · dom=INT · imp=CPL · nat=ENG,OPS · lar=6.4.3.2 · st=ND · mat=CON · ver=NV
+      - **6.4.3.3** Sistemas de arquivos paralelos (Lustre, GPFS) · tipo=TCN · dom=INT · imp=CPL · nat=ENG,OPS · lar=6.4.3.3 · st=ND · mat=CON · ver=NV
+      - **6.4.3.4** Armazenamento em bloco e NAS · tipo=TCN · dom=INT · imp=CPL · nat=ENG,OPS · lar=6.4.3.4 · st=ND · mat=CON · ver=NV
+      - **6.4.3.5** Camadas de cache e armazenamento (Alluxio) · tipo=TCN · dom=INT · imp=CPL · nat=ENG,OPS · lar=6.4.3.5 · st=ND · mat=CON · ver=NV
+  - **6.5** Recuperação em bancos e dados semiestruturados · tipo=ORG · st=ND — Busca textual em bancos e grafos de conhecimento.
+    - **6.5.1** Busca textual em bancos · tipo=CNC · dom=INT · imp=CPL · nat=ENG,CMP · lar=6.5.1 · st=ND
+      - **6.5.1.1** Índices invertidos e BM25 em bancos · tipo=CNC · dom=INT · imp=CPL · nat=ENG,CMP · lar=6.5.1.1 · st=ND
+      - **6.5.1.2** Full-text search em SGBDs · tipo=CNC · dom=INT · imp=CPL · nat=ENG,CMP · lar=6.5.1.2 · st=ND
+    - **6.5.2** Grafos de conhecimento e dados ligados · tipo=CNC · dom=INT · imp=CPL · nat=ENG,CMP · lar=6.5.2 · st=ND — Modelagem e armazenamento de grafos de conhecimento. O uso em RAG e raciocínio fica em 18.x.
+      - **6.5.2.1** RDF, SPARQL e OWL · tipo=CNC · dom=INT · imp=CPL · nat=ENG,CMP · lar=6.5.2.1 · st=ND
+        - **6.5.2.1.1** RDF · tipo=CNC · dom=INT · imp=CPL · nat=ENG,CMP · lar=6.5.2.1.1 · st=ND
+        - **6.5.2.1.2** SPARQL · tipo=CNC · dom=INT · imp=CPL · nat=ENG,CMP · lar=6.5.2.1.2 · st=ND
+        - **6.5.2.1.3** OWL · tipo=CNC · dom=INT · imp=CPL · nat=ENG,CMP · lar=6.5.2.1.3 · st=ND
+      - **6.5.2.2** Ontologias e taxonomias · tipo=CNC · dom=INT · imp=CPL · nat=ENG,CMP · lar=6.5.2.2 · st=ND
+      - **6.5.2.3** Linguagens de consulta de grafos (Cypher, Gremlin) · tipo=CNC · dom=INT · imp=CPL · nat=ENG,CMP · lar=6.5.2.3 · st=ND
+      - **6.5.2.4** Construção e manutenção de grafos de conhecimento · tipo=CNC · dom=INT · imp=CPL · nat=ENG,CMP · lar=6.5.2.4 · st=ND
+
+## 7.0 Engenharia de dados
+
+- **7.0** Engenharia de dados · tipo=ORG · st=ND — Ingestão, transformação, orquestração, qualidade e governança de dados para analítica e ML.
+  - **7.1** Arquiteturas de dados · tipo=ORG · st=ND — Warehouse, lake, lakehouse, data mesh e camadas de dados.
+    - **7.1.1** Padrões arquiteturais · tipo=CNC · dom=INT · imp=FUN · nat=ENG,OPS · lar=7.1.1 · st=ND
+      - **7.1.1.1** Data warehouse · tipo=CNC · dom=INT · imp=FUN · nat=ENG,OPS · lar=7.1.1.1 · st=ND
+      - **7.1.1.2** Data lake e lakehouse · tipo=CNC · dom=INT · imp=FUN · nat=ENG,OPS · lar=7.1.1.2 · st=ND
+        - **7.1.1.2.1** Data lake · tipo=CNC · dom=INT · imp=FUN · nat=ENG,OPS · lar=7.1.1.2.1 · st=ND
+        - **7.1.1.2.2** Lakehouse · tipo=CNC · dom=INT · imp=FUN · nat=ENG,OPS · lar=7.1.1.2.2 · st=ND
+      - **7.1.1.3** Data mesh e produtos de dados · tipo=CNC · dom=INT · imp=FUN · nat=ENG,OPS · lar=7.1.1.3 · st=ND
+      - **7.1.1.4** Arquiteturas Lambda e Kappa · tipo=CNC · dom=INT · imp=FUN · nat=ENG,OPS · lar=7.1.1.4 · st=ND
+        - **7.1.1.4.1** Arquitetura Lambda · tipo=CNC · dom=INT · imp=FUN · nat=ENG,OPS · lar=7.1.1.4.1 · st=ND
+        - **7.1.1.4.2** Arquitetura Kappa · tipo=CNC · dom=INT · imp=FUN · nat=ENG,OPS · lar=7.1.1.4.2 · st=ND
+      - **7.1.1.5** Arquitetura de medalhão (bronze, prata, ouro) · tipo=CNC · dom=INT · imp=FUN · nat=ENG,OPS · lar=7.1.1.5 · st=ND
+    - **7.1.2** Modelagem e camadas · tipo=CNC · dom=INT · imp=FUN · nat=ENG,OPS · lar=7.1.2 · st=ND
+      - **7.1.2.1** Camada semântica e métricas · tipo=CNC · dom=INT · imp=FUN · nat=ENG,OPS · lar=7.1.2.1 · st=ND
+      - **7.1.2.2** Modelagem para ML (tabelas de features) · tipo=CNC · dom=INT · imp=FUN · nat=ENG,OPS · lar=7.1.2.2 · st=ND
+      - **7.1.2.3** Dados mestres e referência · tipo=CNC · dom=INT · imp=FUN · nat=ENG,OPS · lar=7.1.2.3 · st=ND
+  - **7.2** Ingestão e processamento de dados · tipo=ORG · st=ND — Processamento em lote e em fluxo e suas ferramentas.
+    - **7.2.1** Processamento em lote · tipo=CNC · dom=INT · imp=FUN · nat=ENG,OPS · lar=7.2.1 · st=ND
+      - **7.2.1.1** MapReduce e dataflow · tipo=CNC · dom=INT · imp=FUN · nat=ENG,OPS · lar=7.2.1.1 · st=ND
+      - **7.2.1.2** Particionamento e shuffle · tipo=CNC · dom=INT · imp=FUN · nat=ENG,OPS · lar=7.2.1.2 · st=ND
+      - **7.2.1.3** ELT e ETL · tipo=CNC · dom=INT · imp=FUN · nat=ENG,OPS · lar=7.2.1.3 · st=ND
+      - **7.2.1.4** Processamento incremental · tipo=CNC · dom=INT · imp=FUN · nat=ENG,OPS · lar=7.2.1.4 · st=ND
+    - **7.2.2** Processamento de fluxos · tipo=CNC · dom=INT · imp=FUN · nat=ENG,OPS · lar=7.2.2 · st=ND
+      - **7.2.2.1** Eventos, tempo e janelas · tipo=CNC · dom=INT · imp=FUN · nat=ENG,OPS · lar=7.2.2.1 · st=ND
+      - **7.2.2.2** Semânticas de entrega (at-least-once, exactly-once) · tipo=CNC · dom=INT · imp=FUN · nat=ENG,OPS · lar=7.2.2.2 · st=ND
+      - **7.2.2.3** Processamento com estado · tipo=CNC · dom=INT · imp=FUN · nat=ENG,OPS · lar=7.2.2.3 · st=ND
+      - **7.2.2.4** Change data capture (CDC) · tipo=CNC · dom=INT · imp=FUN · nat=ENG,OPS · lar=7.2.2.4 · st=ND
+    - **7.2.3** Ferramentas de processamento · tipo=ORG · st=ND
+      - **7.2.3.1** Apache Spark · tipo=TCN · dom=INT · imp=FUN · nat=ENG,PRT · lar=7.2.3.1 · st=ND · mat=CON · ver=NV
+      - **7.2.3.2** Apache Flink · tipo=TCN · dom=INT · imp=FUN · nat=ENG,PRT · lar=7.2.3.2 · st=ND · mat=CON · ver=NV
+      - **7.2.3.3** Apache Kafka · tipo=TCN · dom=INT · imp=FUN · nat=ENG,PRT · lar=7.2.3.3 · st=ND · mat=CON · ver=NV
+      - **7.2.3.4** Apache Beam · tipo=TCN · dom=INT · imp=FUN · nat=ENG,PRT · lar=7.2.3.4 · st=ND · mat=CON · ver=NV
+      - **7.2.3.5** Dask · tipo=TCN · dom=INT · imp=FUN · nat=ENG,PRT · lar=7.2.3.5 · st=ND · mat=CON · ver=NV
+      - **7.2.3.6** Hadoop MapReduce · tipo=TCN · dom=INT · imp=ESP · nat=ENG,PRT · lar=7.2.3.6 · st=ND · mat=LEG · ver=NV
+      - **7.2.3.7** Kafka Streams · tipo=TCN · dom=INT · imp=CPL · nat=ENG,PRT · lar=7.2.3.7 · st=ND · mat=CON · ver=NV
+      - **7.2.3.8** Redpanda · tipo=TCN · dom=INT · imp=CPL · nat=ENG,PRT · lar=7.2.3.8 · st=ND · mat=CON · ver=NV
+  - **7.3** Orquestração e pipelines · tipo=ORG · st=ND — Orquestração de fluxos de dados, agendamento e transformação analítica.
+    - **7.3.1** Orquestração de fluxos de trabalho · tipo=CNC · dom=INT · imp=FUN · nat=ENG,OPS · lar=7.3.1 · st=ND
+      - **7.3.1.1** DAGs e dependências · tipo=CNC · dom=INT · imp=FUN · nat=ENG,OPS · lar=7.3.1.1 · st=ND
+      - **7.3.1.2** Agendamento e backfill · tipo=CNC · dom=INT · imp=FUN · nat=ENG,OPS · lar=7.3.1.2 · st=ND
+      - **7.3.1.3** Idempotência e retentativas · tipo=CNC · dom=INT · imp=FUN · nat=ENG,OPS · lar=7.3.1.3 · st=ND
+      - **7.3.1.4** Orquestração dirigida a dados (assets) · tipo=CNC · dom=INT · imp=FUN · nat=ENG,OPS · lar=7.3.1.4 · st=ND
+    - **7.3.2** Ferramentas de orquestração · tipo=ORG · st=ND
+      - **7.3.2.1** Apache Airflow · tipo=TCN · dom=INT · imp=FUN · nat=ENG,OPS · lar=7.3.2.1 · st=ND · mat=CON · ver=NV
+      - **7.3.2.2** Dagster · tipo=TCN · dom=INT · imp=FUN · nat=ENG,OPS · lar=7.3.2.2 · st=ND · mat=CON · ver=NV
+      - **7.3.2.3** Prefect · tipo=TCN · dom=INT · imp=FUN · nat=ENG,OPS · lar=7.3.2.3 · st=ND · mat=CON · ver=NV
+      - **7.3.2.4** Argo Workflows · tipo=TCN · dom=INT · imp=FUN · nat=ENG,OPS · lar=7.3.2.4 · st=ND · mat=CON · ver=NV
+      - **7.3.2.5** Temporal · tipo=TCN · dom=INT · imp=FUN · nat=ENG,OPS · lar=7.3.2.5 · st=ND · mat=CON · ver=NV
+    - **7.3.3** Transformação e modelagem analítica · tipo=ORG · st=ND
+      - **7.3.3.1** dbt · tipo=TCN · dom=INT · imp=FUN · nat=ENG,PRT · lar=7.3.3.1 · st=ND · mat=CON · ver=NV
+      - **7.3.3.2** SQLMesh · tipo=TCN · dom=INT · imp=FUN · nat=ENG,PRT · lar=7.3.3.2 · st=ND · mat=CON · ver=NV
+      - **7.3.3.3** Spark SQL e dataframes distribuídos · tipo=TCN · dom=INT · imp=FUN · nat=ENG,PRT · lar=7.3.3.3 · st=ND · mat=CON · ver=NV
+  - **7.4** Qualidade, linhagem e governança de dados · tipo=ORG · st=ND — Qualidade, metadados, linhagem, versionamento e conformidade de dados.
+    - **7.4.1** Qualidade de dados · tipo=CNC · dom=INT · imp=CPL · nat=ENG,OPS · lar=7.4.1 · st=ND
+      - **7.4.1.1** Dimensões de qualidade · tipo=CNC · dom=INT · imp=CPL · nat=ENG,OPS · lar=7.4.1.1 · st=ND
+      - **7.4.1.2** Perfilamento e validação de dados · tipo=CNC · dom=INT · imp=CPL · nat=ENG,OPS · lar=7.4.1.2 · st=ND
+      - **7.4.1.3** Contratos de dados · tipo=CNC · dom=INT · imp=CPL · nat=ENG,OPS · lar=7.4.1.3 · st=ND
+      - **7.4.1.4** Detecção de anomalias em dados · tipo=CNC · dom=INT · imp=CPL · nat=ENG,OPS · lar=7.4.1.4 · st=ND
+      - **7.4.1.5** Testes de dados em pipelines · tipo=CNC · dom=INT · imp=CPL · nat=ENG,OPS · lar=7.4.1.5 · st=ND
+    - **7.4.2** Linhagem, catálogo e metadados · tipo=CNC · dom=INT · imp=CPL · nat=ENG,OPS · lar=7.4.2 · st=ND
+      - **7.4.2.1** Metadados e catálogos de dados · tipo=CNC · dom=INT · imp=CPL · nat=ENG,OPS · lar=7.4.2.1 · st=ND
+      - **7.4.2.2** Linhagem de dados · tipo=CNC · dom=INT · imp=CPL · nat=ENG,OPS · lar=7.4.2.2 · st=ND
+      - **7.4.2.3** Descoberta e glossários de dados · tipo=CNC · dom=INT · imp=CPL · nat=ENG,OPS · lar=7.4.2.3 · st=ND
+      - **7.4.2.4** Versionamento de dados · tipo=CNC · dom=INT · imp=CPL · nat=ENG,OPS · lar=7.4.2.4 · st=ND
+    - **7.4.3** Governança, privacidade e conformidade de dados · tipo=CNC · dom=INT · imp=CPL · nat=ENG,OPS · lar=7.4.3 · st=ND — Ver 27.x para governança de IA e 26.x para privacidade em ML.
+      - **7.4.3.1** Políticas de acesso e classificação de dados · tipo=CNC · dom=INT · imp=CPL · nat=ENG,OPS · lar=7.4.3.1 · st=ND
+      - **7.4.3.2** Retenção e ciclo de vida · tipo=CNC · dom=INT · imp=CPL · nat=ENG,OPS · lar=7.4.3.2 · st=ND
+      - **7.4.3.3** Mascaramento e anonimização operacional · tipo=CNC · dom=INT · imp=CPL · nat=ENG,OPS · lar=7.4.3.3 · st=ND
+      - **7.4.3.4** LGPD, GDPR e conformidade de dados · tipo=CNC · dom=INT · imp=CPL · nat=ENG,OPS · lar=7.4.3.4 · st=ND
+    - **7.4.4** Ferramentas de qualidade e catálogo · tipo=ORG · st=ND
+      - **7.4.4.1** Great Expectations · tipo=TCN · dom=INT · imp=CPL · nat=ENG,OPS · lar=7.4.4.1 · st=ND · mat=CON · ver=NV
+      - **7.4.4.2** Pandera · tipo=TCN · dom=INT · imp=CPL · nat=ENG,OPS · lar=7.4.4.2 · st=ND · mat=CON · ver=NV
+      - **7.4.4.3** OpenLineage · tipo=TCN · dom=INT · imp=CPL · nat=ENG,OPS · lar=7.4.4.3 · st=ND · mat=CON · ver=NV
+      - **7.4.4.4** DataHub · tipo=TCN · dom=INT · imp=CPL · nat=ENG,OPS · lar=7.4.4.4 · st=ND · mat=CON · ver=NV
+      - **7.4.4.5** Apache Atlas · tipo=TCN · dom=INT · imp=CPL · nat=ENG,OPS · lar=7.4.4.5 · st=ND · mat=CON · ver=NV
+      - **7.4.4.6** Amundsen · tipo=TCN · dom=INT · imp=CPL · nat=ENG,OPS · lar=7.4.4.6 · st=ND · mat=CON · ver=NV
+      - **7.4.4.7** DVC · tipo=TCN · dom=INT · imp=CPL · nat=ENG,OPS · lar=7.4.4.7 · st=ND · mat=CON · ver=NV
+      - **7.4.4.8** lakeFS · tipo=TCN · dom=INT · imp=CPL · nat=ENG,OPS · lar=7.4.4.8 · st=ND · mat=CON · ver=NV
+      - **7.4.4.9** Pachyderm · tipo=TCN · dom=INT · imp=CPL · nat=ENG,OPS · lar=7.4.4.9 · st=ND · mat=CON · ver=NV
+  - **7.5** Engenharia de dados para ML · tipo=ORG · st=ND — Rotulagem, features em escala e plataformas de features.
+    - **7.5.1** Conjuntos de dados e engenharia de rótulos · tipo=CNC · dom=INT · imp=CPL · nat=ENG,OPS · lar=7.5.1 · st=ND
+      - **7.5.1.1** Coleta e aquisição de dados · tipo=CNC · dom=INT · imp=CPL · nat=ENG,OPS · lar=7.5.1.1 · st=ND
+      - **7.5.1.2** Anotação e rotulagem (humana e assistida) · tipo=CNC · dom=INT · imp=CPL · nat=ENG,OPS · lar=7.5.1.2 · st=ND
+      - **7.5.1.3** Rotulagem programática e supervisão fraca · tipo=CNC · dom=INT · imp=CPL · nat=ENG,OPS · lar=7.5.1.3 · st=ND
+      - **7.5.1.4** Concordância entre anotadores · tipo=CNC · dom=INT · imp=CPL · nat=ENG,OPS · lar=7.5.1.4 · st=ND
+      - **7.5.1.5** Curadoria e deduplicação de dados · tipo=CNC · dom=INT · imp=CPL · nat=ENG,OPS · lar=7.5.1.5 · st=ND
+      - **7.5.1.6** Dados sintéticos para treinamento · tipo=CNC · dom=INT · imp=CPL · nat=ENG,OPS · lar=7.5.1.6 · st=ND
+    - **7.5.2** Feature engineering em escala · tipo=CNC · dom=INT · imp=CPL · nat=ENG,OPS · lar=7.5.2 · st=ND
+      - **7.5.2.1** Features offline e online · tipo=CNC · dom=INT · imp=CPL · nat=ENG,OPS · lar=7.5.2.1 · st=ND
+      - **7.5.2.2** Consistência treino-serviço (training-serving skew) · tipo=CNC · dom=INT · imp=CPL · nat=ENG,OPS · lar=7.5.2.2 · st=ND
+      - **7.5.2.3** Janelas e agregações temporais · tipo=CNC · dom=INT · imp=CPL · nat=ENG,OPS · lar=7.5.2.3 · st=ND
+      - **7.5.2.4** Cálculo de features em streaming · tipo=CNC · dom=INT · imp=CPL · nat=ENG,OPS · lar=7.5.2.4 · st=ND
+    - **7.5.3** Plataformas de features e de dados de treino · tipo=ORG · st=ND
+      - **7.5.3.1** Feast · tipo=TCN · dom=INT · imp=CPL · nat=ENG,OPS · lar=7.5.3.1 · st=ND · mat=CON · ver=NV
+      - **7.5.3.2** Tecton · tipo=TCN · dom=INT · imp=CPL · nat=ENG,OPS · lar=7.5.3.2 · st=ND · mat=CON · ver=NV
+      - **7.5.3.3** Hopsworks Feature Store · tipo=TCN · dom=INT · imp=CPL · nat=ENG,OPS · lar=7.5.3.3 · st=ND · mat=CON · ver=NV
+      - **7.5.3.4** Feature stores gerenciadas de provedores de nuvem · tipo=TCN · dom=INT · imp=CPL · nat=ENG,OPS · lar=7.5.3.4 · st=ND · mat=CON · ver=NV
+  - **7.6** Dados em escala de plataforma · tipo=ORG · st=ND — Plataformas de dados em nuvem e dados para modelos de fundação.
+    - **7.6.1** Plataformas de dados em nuvem · tipo=ORG · st=ND
+      - **7.6.1.1** Databricks · tipo=TCN · dom=INT · imp=CPL · nat=ENG,OPS · lar=7.6.1.1 · st=ND · mat=CON · ver=NV
+      - **7.6.1.2** Google Cloud Dataflow e Dataproc · tipo=TCN · dom=INT · imp=CPL · nat=ENG,OPS · lar=7.6.1.2 · st=ND · mat=CON · ver=NV
+      - **7.6.1.3** Amazon EMR e Glue · tipo=TCN · dom=INT · imp=CPL · nat=ENG,OPS · lar=7.6.1.3 · st=ND · mat=CON · ver=NV
+      - **7.6.1.4** Azure Synapse e Microsoft Fabric · tipo=TCN · dom=INT · imp=CPL · nat=ENG,OPS · lar=7.6.1.4 · st=ND · mat=CON · ver=NV
+    - **7.6.2** Dados para modelos de fundação · tipo=CNC · dom=AVA · imp=CPL · nat=ENG,OPS · lar=7.6.2 · st=ND — Pipelines de corpora e de dados multimodais de grande escala. A curadoria para treino de LLMs também é tratada em 12.x.
+      - **7.6.2.1** Crawling e extração de corpora · tipo=CNC · dom=AVA · imp=CPL · nat=ENG,OPS · lar=7.6.2.1 · st=ND
+      - **7.6.2.2** Filtragem de qualidade e deduplicação em escala · tipo=CNC · dom=AVA · imp=CPL · nat=ENG,OPS · lar=7.6.2.2 · st=ND
+      - **7.6.2.3** Tokenização e empacotamento de dados em escala · tipo=CNC · dom=AVA · imp=CPL · nat=ENG,OPS · lar=7.6.2.3 · st=ND
+        - **7.6.2.3.1** Tokenização em escala · tipo=CNC · dom=AVA · imp=CPL · nat=ENG,OPS · lar=7.6.2.3.1 · st=ND
+        - **7.6.2.3.2** Empacotamento de sequências · tipo=CNC · dom=AVA · imp=CPL · nat=ENG,OPS · lar=7.6.2.3.2 · st=ND
+      - **7.6.2.4** Mixagem de dados e curriculum · tipo=CNC · dom=AVA · imp=CPL · nat=ENG,OPS · lar=7.6.2.4 · st=ND
+      - **7.6.2.5** Governança e licenciamento de corpora · tipo=CNC · dom=AVA · imp=CPL · nat=ENG,OPS · lar=7.6.2.5 · st=ND
+
+## 8.0 Análise, visualização e processamento de dados
+
+- **8.0** Análise, visualização e processamento de dados · tipo=ORG · st=ND — Análise exploratória, preparação de dados, visualização e comunicação de resultados.
+  - **8.1** Análise exploratória e preparação de dados · tipo=ORG · st=ND — EDA, limpeza, transformação e bibliotecas de análise.
+    - **8.1.1** Análise exploratória · tipo=CNC · dom=BAS · imp=FUN · nat=EST,PRT · lar=8.1.1 · st=ND
+      - **8.1.1.1** Estatísticas descritivas · tipo=CNC · dom=BAS · imp=FUN · nat=EST,PRT · lar=8.1.1.1 · st=ND
+      - **8.1.1.2** Distribuições e outliers · tipo=CNC · dom=BAS · imp=FUN · nat=EST,PRT · lar=8.1.1.2 · st=ND
+      - **8.1.1.3** Análise de correlação e dependência · tipo=CNC · dom=BAS · imp=FUN · nat=EST,PRT · lar=8.1.1.3 · st=ND
+      - **8.1.1.4** Análise de dados faltantes · tipo=CNC · dom=BAS · imp=FUN · nat=EST,PRT · lar=8.1.1.4 · st=ND
+      - **8.1.1.5** Detecção de vazamento de dados (data leakage) · tipo=CNC · dom=BAS · imp=FUN · nat=EST,PRT · lar=8.1.1.5 · st=ND
+    - **8.1.2** Limpeza e transformação · tipo=CNC · dom=BAS · imp=FUN · nat=EST,PRT · lar=8.1.2 · st=ND
+      - **8.1.2.1** Limpeza e padronização · tipo=CNC · dom=BAS · imp=FUN · nat=EST,PRT · lar=8.1.2.1 · st=ND
+      - **8.1.2.2** Transformações e normalização · tipo=CNC · dom=BAS · imp=FUN · nat=EST,PRT · lar=8.1.2.2 · st=ND
+      - **8.1.2.3** Codificação de variáveis categóricas · tipo=CNC · dom=BAS · imp=FUN · nat=EST,PRT · lar=8.1.2.3 · st=ND
+      - **8.1.2.4** Tratamento de datas, textos e tipos especiais · tipo=CNC · dom=BAS · imp=FUN · nat=EST,PRT · lar=8.1.2.4 · st=ND
+      - **8.1.2.5** Amostragem e balanceamento de dados · tipo=CNC · dom=BAS · imp=FUN · nat=EST,PRT · lar=8.1.2.5 · st=ND
+    - **8.1.3** tidyverse (R) · tipo=TCN · dom=BAS · imp=CPL · nat=PRG,PRT · lar=8.1.3 · st=ND · mat=CON · ver=NV
+  - **8.2** Visualização de dados · tipo=ORG · st=ND — Princípios, ferramentas de visualização e business intelligence.
+    - **8.2.1** Princípios de visualização · tipo=CNC · dom=BAS · imp=FUN · nat=EST,PRT · lar=8.2.1 · st=ND
+      - **8.2.1.1** Percepção visual e codificação visual · tipo=CNC · dom=BAS · imp=FUN · nat=EST,PRT · lar=8.2.1.1 · st=ND
+      - **8.2.1.2** Escolha de gráficos · tipo=CNC · dom=BAS · imp=FUN · nat=EST,PRT · lar=8.2.1.2 · st=ND
+      - **8.2.1.3** Cor, escala e acessibilidade · tipo=CNC · dom=BAS · imp=FUN · nat=EST,PRT · lar=8.2.1.3 · st=ND
+      - **8.2.1.4** Visualização de incerteza · tipo=CNC · dom=BAS · imp=FUN · nat=EST,PRT · lar=8.2.1.4 · st=ND
+      - **8.2.1.5** Narrativa e storytelling com dados · tipo=CNC · dom=BAS · imp=FUN · nat=EST,PRT · lar=8.2.1.5 · st=ND
+      - ↪ [→ 9.6.2] Redução de dimensionalidade e variedades · relação=VER · motivo=t-SNE e UMAP têm lar em 9.x
+    - **8.2.2** Ferramentas de visualização · tipo=ORG · st=ND
+      - **8.2.2.1** Seaborn · tipo=TCN · dom=BAS · imp=CPL · nat=PRG,PRT · lar=8.2.2.1 · st=ND · mat=CON · ver=NV
+      - **8.2.2.2** Plotly · tipo=TCN · dom=BAS · imp=CPL · nat=PRG,PRT · lar=8.2.2.2 · st=ND · mat=CON · ver=NV
+      - **8.2.2.3** Altair e Vega · tipo=TCN · dom=BAS · imp=CPL · nat=PRG,PRT · lar=8.2.2.3 · st=ND · mat=CON · ver=NV
+      - **8.2.2.4** ggplot2 · tipo=TCN · dom=BAS · imp=CPL · nat=PRG,PRT · lar=8.2.2.4 · st=ND · mat=CON · ver=NV
+      - **8.2.2.5** D3.js · tipo=TCN · dom=BAS · imp=CPL · nat=PRG,PRT · lar=8.2.2.5 · st=ND · mat=CON · ver=NV
+      - **8.2.2.6** Streamlit · tipo=TCN · dom=BAS · imp=CPL · nat=PRG,PRT · lar=8.2.2.6 · st=ND · mat=CON · ver=NV
+      - **8.2.2.7** Gradio · tipo=TCN · dom=BAS · imp=CPL · nat=PRG,PRT · lar=8.2.2.7 · st=ND · mat=CON · ver=NV
+      - **8.2.2.8** Dash · tipo=TCN · dom=BAS · imp=CPL · nat=PRG,PRT · lar=8.2.2.8 · st=ND · mat=CON · ver=NV
+      - **8.2.2.9** Panel · tipo=TCN · dom=BAS · imp=CPL · nat=PRG,PRT · lar=8.2.2.9 · st=ND · mat=CON · ver=NV
+    - **8.2.3** Business intelligence · tipo=ORG · st=ND
+      - **8.2.3.1** Tableau · tipo=TCN · dom=INT · imp=CPL · nat=NEG,PRT · lar=8.2.3.1 · st=ND · mat=CON · ver=NV
+      - **8.2.3.2** Power BI · tipo=TCN · dom=INT · imp=CPL · nat=NEG,PRT · lar=8.2.3.2 · st=ND · mat=CON · ver=NV
+      - **8.2.3.3** Looker · tipo=TCN · dom=INT · imp=CPL · nat=NEG,PRT · lar=8.2.3.3 · st=ND · mat=CON · ver=NV
+      - **8.2.3.4** Apache Superset · tipo=TCN · dom=INT · imp=CPL · nat=NEG,PRT · lar=8.2.3.4 · st=ND · mat=CON · ver=NV
+      - **8.2.3.5** Metabase · tipo=TCN · dom=INT · imp=CPL · nat=NEG,PRT · lar=8.2.3.5 · st=ND · mat=CON · ver=NV
+      - **8.2.3.6** Microsoft Excel e Google Sheets · tipo=TCN · dom=BAS · imp=FUN · nat=NEG,PRT · lar=8.2.3.6 · st=ND · mat=CON · ver=NV
+  - **8.3** Dados não estruturados e processamento específico · tipo=ORG · st=ND — Documentos, texto, imagens e mídia como dados.
+    - **8.3.1** Processamento de texto e documentos · tipo=CNC · dom=INT · imp=CPL · nat=EST,PRT · lar=8.3.1 · st=ND
+      - **8.3.1.1** OCR e extração de documentos · tipo=CNC · dom=INT · imp=CPL · nat=EST,PRT · lar=8.3.1.1 · st=ND
+      - **8.3.1.2** Limpeza e normalização de texto · tipo=CNC · dom=INT · imp=CPL · nat=EST,PRT · lar=8.3.1.2 · st=ND
+      - **8.3.1.3** Parsing de PDF e HTML · tipo=CNC · dom=INT · imp=CPL · nat=EST,PRT · lar=8.3.1.3 · st=ND
+        - **8.3.1.3.1** Parsing de PDF · tipo=CNC · dom=INT · imp=CPL · nat=EST,PRT · lar=8.3.1.3.1 · st=ND
+        - **8.3.1.3.2** Parsing de HTML · tipo=CNC · dom=INT · imp=CPL · nat=EST,PRT · lar=8.3.1.3.2 · st=ND
+      - **8.3.1.4** Extração de tabelas · tipo=CNC · dom=INT · imp=CPL · nat=EST,PRT · lar=8.3.1.4 · st=ND
+    - **8.3.2** Processamento de imagens e mídia · tipo=CNC · dom=INT · imp=CPL · nat=EST,PRT · lar=8.3.2 · st=ND
+      - **8.3.2.1** Formatos e codecs · tipo=CNC · dom=INT · imp=CPL · nat=EST,PRT · lar=8.3.2.1 · st=ND
+      - **8.3.2.2** Decodificação e pipelines de mídia · tipo=CNC · dom=INT · imp=CPL · nat=EST,PRT · lar=8.3.2.2 · st=ND
+      - **8.3.2.3** Processamento de metadados (EXIF) · tipo=CNC · dom=INT · imp=CPL · nat=EST,PRT · lar=8.3.2.3 · st=ND
+
+## 9.0 Machine Learning clássico e teoria da aprendizagem
+
+- **9.0** Machine Learning clássico e teoria da aprendizagem · tipo=ORG · st=ND — Aprendizado estatístico e métodos não profundos. Redes profundas ficam em 10.0 e a avaliação de modelos em 19.0.
+  - **9.1** Fundamentos de aprendizado de máquina · tipo=ORG · st=ND — Paradigmas e aprendizado estatístico: risco, viés-variância e generalização.
+    - **9.1.1** Paradigmas e formulação de problemas · tipo=CNC · dom=BAS · imp=FUN · nat=TEO,EST · lar=9.1.1 · st=ND
+      - **9.1.1.1** Aprendizado supervisionado: classificação e regressão · tipo=CNC · dom=BAS · imp=FUN · nat=TEO,EST · lar=9.1.1.1 · st=ND
+      - **9.1.1.2** Aprendizado não supervisionado · tipo=CNC · dom=BAS · imp=FUN · nat=TEO,EST · lar=9.1.1.2 · st=ND
+      - **9.1.1.3** Aprendizado semi-supervisionado e auto-supervisionado · tipo=CNC · dom=BAS · imp=FUN · nat=TEO,EST · lar=9.1.1.3 · st=ND
+        - **9.1.1.3.1** Aprendizado semi-supervisionado: visão geral · tipo=CNC · dom=BAS · imp=FUN · nat=TEO,EST · lar=9.1.1.3.1 · st=ND
+        - **9.1.1.3.2** Aprendizado auto-supervisionado: visão geral · tipo=CNC · dom=BAS · imp=FUN · nat=TEO,EST · lar=9.1.1.3.2 · st=ND
+      - **9.1.1.4** Aprendizado fracamente supervisionado · tipo=CNC · dom=BAS · imp=FUN · nat=TEO,EST · lar=9.1.1.4 · st=ND
+      - **9.1.1.5** Aprendizado online · tipo=CNC · dom=BAS · imp=FUN · nat=TEO,EST · lar=9.1.1.5 · st=ND
+      - **9.1.1.6** Aprendizado multitarefa e transferência · tipo=CNC · dom=BAS · imp=FUN · nat=TEO,EST · lar=9.1.1.6 · st=ND
+        - **9.1.1.6.1** Aprendizado multitarefa · tipo=CNC · dom=BAS · imp=FUN · nat=TEO,EST · lar=9.1.1.6.1 · st=ND
+        - **9.1.1.6.2** Aprendizado por transferência: visão geral · tipo=CNC · dom=BAS · imp=FUN · nat=TEO,EST · lar=9.1.1.6.2 · st=ND
+      - **9.1.1.7** Formulação de problemas de ML a partir de problemas de negócio · tipo=CNC · dom=BAS · imp=FUN · nat=TEO,EST · lar=9.1.1.7 · st=ND
+    - **9.1.2** Aprendizado estatístico · tipo=CNC · dom=BAS · imp=FUN · nat=TEO,EST · lar=9.1.2 · st=ND
+      - **9.1.2.1** Risco, perda e minimização empírica de risco · tipo=CNC · dom=BAS · imp=FUN · nat=TEO,EST · lar=9.1.2.1 · st=ND
+      - **9.1.2.2** Viés, variância e compromisso viés-variância · tipo=CNC · dom=BAS · imp=FUN · nat=TEO,EST · lar=9.1.2.2 · st=ND
+      - **9.1.2.3** Sobreajuste e subajuste · tipo=CNC · dom=BAS · imp=FUN · nat=TEO,EST · lar=9.1.2.3 · st=ND
+      - **9.1.2.4** Regularização: conceito · tipo=CNC · dom=BAS · imp=FUN · nat=TEO,EST · lar=9.1.2.4 · st=ND
+      - **9.1.2.5** Maldição da dimensionalidade · tipo=CNC · dom=BAS · imp=FUN · nat=TEO,EST · lar=9.1.2.5 · st=ND
+      - **9.1.2.6** Teoremas sem almoço grátis · tipo=CNC · dom=BAS · imp=FUN · nat=TEO,EST · lar=9.1.2.6 · st=ND
+      - **9.1.2.7** Generalização e conjuntos de treino, validação e teste · tipo=CNC · dom=BAS · imp=FUN · nat=TEO,EST · lar=9.1.2.7 · st=ND
+  - **9.2** Teoria da aprendizagem · tipo=ORG · st=ND — PAC, VC, Rademacher, aprendizado online e generalização moderna.
+    - **9.2.1** Teoria PAC e capacidade · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,EST · lar=9.2.1 · st=ND
+      - **9.2.1.1** Modelo PAC · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,EST · lar=9.2.1.1 · st=ND
+      - **9.2.1.2** Dimensão VC · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,EST · lar=9.2.1.2 · st=ND
+      - **9.2.1.3** Complexidade de Rademacher · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,EST · lar=9.2.1.3 · st=ND
+      - **9.2.1.4** Números de cobertura · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,EST · lar=9.2.1.4 · st=ND
+      - **9.2.1.5** Estabilidade algorítmica · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,EST · lar=9.2.1.5 · st=ND
+      - **9.2.1.6** Limites PAC-Bayes · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,EST · lar=9.2.1.6 · st=ND
+      - **9.2.1.7** Limites de generalização uniformes · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,EST · lar=9.2.1.7 · st=ND
+    - **9.2.2** Aprendizado online e teoria de regret · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,EST · lar=9.2.2 · st=ND
+      - **9.2.2.1** Previsão com conselhos de especialistas · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,EST · lar=9.2.2.1 · st=ND
+      - **9.2.2.2** Weighted majority e Hedge · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,EST · lar=9.2.2.2 · st=ND
+      - **9.2.2.3** Aprendizado online convexo · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,EST · lar=9.2.2.3 · st=ND
+      - ↪ [→ 11.5] Bandits e exploração · relação=VER · motivo=bandits e regret em decisão sequencial têm lar em 11.x
+    - **9.2.3** Generalização moderna · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,EST · lar=9.2.3 · st=ND
+      - **9.2.3.1** Dupla descida (double descent) · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,EST · lar=9.2.3.1 · st=ND
+      - **9.2.3.2** Interpolação benigna · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,EST · lar=9.2.3.2 · st=ND
+      - **9.2.3.3** Viés implícito da otimização · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,EST · lar=9.2.3.3 · st=ND
+      - **9.2.3.4** Superparametrização · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,EST · lar=9.2.3.4 · st=ND
+    - **9.2.4** Aprendizado sob mudança de distribuição · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,EST · lar=9.2.4 · st=ND
+      - **9.2.4.1** Teoria de adaptação de domínio · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,EST · lar=9.2.4.1 · st=ND
+      - **9.2.4.2** Aprendizado com ruído de rótulos · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,EST · lar=9.2.4.2 · st=ND
+      - **9.2.4.3** Aprendizado robusto · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,EST · lar=9.2.4.3 · st=ND
+      - **9.2.4.4** Teoria de transferência · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,EST · lar=9.2.4.4 · st=ND
+  - **9.3** Modelos lineares e métodos de kernel · tipo=ORG · st=ND — Modelos lineares, SVMs e métodos de kernel.
+    - **9.3.1** Modelos lineares para predição · tipo=CNC · dom=INT · imp=FUN · nat=TEO,EST · lar=9.3.1 · st=ND
+      - **9.3.1.1** Regressão regularizada (ridge, lasso, elastic net) · tipo=MTD · dom=INT · imp=FUN · nat=TEO,EST · lar=9.3.1.1 · st=ND
+        - **9.3.1.1.1** Regressão ridge · tipo=MTD · dom=INT · imp=FUN · nat=TEO,EST · lar=9.3.1.1.1 · st=ND
+        - **9.3.1.1.2** Regressão lasso · tipo=MTD · dom=INT · imp=FUN · nat=TEO,EST · lar=9.3.1.1.2 · st=ND
+        - **9.3.1.1.3** Elastic net · tipo=MTD · dom=INT · imp=FUN · nat=TEO,EST · lar=9.3.1.1.3 · st=ND
+      - **9.3.1.2** Perceptron e classificadores lineares · tipo=MTD · dom=INT · imp=FUN · nat=TEO,EST · lar=9.3.1.2 · st=ND
+      - **9.3.1.3** Análise discriminante linear e quadrática · tipo=MTD · dom=INT · imp=FUN · nat=TEO,EST · lar=9.3.1.3 · st=ND
+      - ↪ [→ 2.5.2] Modelos lineares generalizados · relação=VER · motivo=regressão logística como modelo estatístico tem lar em 2.x
+    - **9.3.2** Máquinas de vetores de suporte · tipo=CNC · dom=INT · imp=CPL · nat=TEO,EST · lar=9.3.2 · st=ND
+      - **9.3.2.1** Margem máxima e dualidade · tipo=MTD · dom=INT · imp=CPL · nat=TEO,EST · lar=9.3.2.1 · st=ND
+      - **9.3.2.2** Truque do kernel · tipo=MTD · dom=INT · imp=CPL · nat=TEO,EST · lar=9.3.2.2 · st=ND
+      - **9.3.2.3** Regressão por vetores de suporte · tipo=MTD · dom=INT · imp=CPL · nat=TEO,EST · lar=9.3.2.3 · st=ND
+      - **9.3.2.4** SVM de uma classe · tipo=MTD · dom=INT · imp=CPL · nat=TEO,EST · lar=9.3.2.4 · st=ND
+    - **9.3.3** Métodos de kernel · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,EST · lar=9.3.3 · st=ND
+      - **9.3.3.1** Kernels e matrizes de Gram · tipo=MTD · dom=AVA · imp=CPL · nat=TEO,EST · lar=9.3.3.1 · st=ND
+      - **9.3.3.2** Regressão ridge com kernel · tipo=MTD · dom=AVA · imp=CPL · nat=TEO,EST · lar=9.3.3.2 · st=ND
+      - **9.3.3.3** PCA com kernel · tipo=MTD · dom=AVA · imp=CPL · nat=TEO,EST · lar=9.3.3.3 · st=ND
+      - **9.3.3.4** Aproximação de kernels (Nyström, random Fourier features) · tipo=MTD · dom=AVA · imp=CPL · nat=TEO,EST · lar=9.3.3.4 · st=ND
+        - **9.3.3.4.1** Aproximação de Nyström · tipo=MTD · dom=AVA · imp=CPL · nat=TEO,EST · lar=9.3.3.4.1 · st=ND
+        - **9.3.3.4.2** Random Fourier features · tipo=MTD · dom=AVA · imp=CPL · nat=TEO,EST · lar=9.3.3.4.2 · st=ND
+      - **9.3.3.5** Embeddings de médias em kernel e MMD · tipo=MTD · dom=AVA · imp=CPL · nat=TEO,EST · lar=9.3.3.5 · st=ND
+      - ↪ [→ 1.2.6.3] Espaços de Hilbert de núcleo reprodutor (RKHS) · relação=PRE · motivo=fundamentos de RKHS em 1.x
+  - **9.4** Árvores, vizinhança e ensembles · tipo=ORG · st=ND — k-NN, árvores, ensembles, boosting e bibliotecas de ML clássico.
+    - **9.4.1** Aprendizado baseado em instâncias · tipo=CNC · dom=INT · imp=FUN · nat=TEO,EST · lar=9.4.1 · st=ND
+      - **9.4.1.1** k-vizinhos mais próximos · tipo=MTD · dom=INT · imp=FUN · nat=TEO,EST · lar=9.4.1.1 · st=ND
+      - **9.4.1.2** Métricas de distância e similaridade · tipo=MTD · dom=INT · imp=FUN · nat=TEO,EST · lar=9.4.1.2 · st=ND
+      - **9.4.1.3** Maldição da dimensionalidade em vizinhança · tipo=MTD · dom=INT · imp=FUN · nat=TEO,EST · lar=9.4.1.3 · st=ND
+    - **9.4.2** Árvores de decisão · tipo=CNC · dom=INT · imp=FUN · nat=TEO,EST · lar=9.4.2 · st=ND
+      - **9.4.2.1** CART, ID3 e C4.5 · tipo=MTD · dom=INT · imp=FUN · nat=TEO,EST · lar=9.4.2.1 · st=ND
+      - **9.4.2.2** Poda e regularização de árvores · tipo=MTD · dom=INT · imp=FUN · nat=TEO,EST · lar=9.4.2.2 · st=ND
+      - **9.4.2.3** Árvores de regressão · tipo=MTD · dom=INT · imp=FUN · nat=TEO,EST · lar=9.4.2.3 · st=ND
+    - **9.4.3** Ensembles · tipo=CNC · dom=INT · imp=FUN · nat=TEO,EST · lar=9.4.3 · st=ND
+      - **9.4.3.1** Bagging e florestas aleatórias · tipo=MTD · dom=INT · imp=FUN · nat=TEO,EST · lar=9.4.3.1 · st=ND
+      - **9.4.3.2** Boosting e AdaBoost · tipo=MTD · dom=INT · imp=FUN · nat=TEO,EST · lar=9.4.3.2 · st=ND
+      - **9.4.3.3** Stacking e blending · tipo=MTD · dom=INT · imp=FUN · nat=TEO,EST · lar=9.4.3.3 · st=ND
+      - **9.4.3.4** Extra Trees · tipo=MTD · dom=INT · imp=FUN · nat=TEO,EST · lar=9.4.3.4 · st=ND
+      - **9.4.3.5** Teoria de ensembles e diversidade · tipo=MTD · dom=INT · imp=FUN · nat=TEO,EST · lar=9.4.3.5 · st=ND
+      - **9.4.3.6** Gradient boosting · tipo=MTD · dom=INT · imp=FUN · nat=TEO,EST · lar=9.4.3.6 · st=ND
+        - **9.4.3.6.1** Boosting aditivo e perdas funcionais · tipo=MTD · dom=INT · imp=FUN · nat=TEO,EST · lar=9.4.3.6.1 · st=ND
+        - **9.4.3.6.2** Regularização, shrinkage e subamostragem em boosting · tipo=MTD · dom=INT · imp=FUN · nat=TEO,EST · lar=9.4.3.6.2 · st=ND
+        - **9.4.3.6.3** Boosting baseado em histogramas · tipo=MTD · dom=INT · imp=FUN · nat=TEO,EST · lar=9.4.3.6.3 · st=ND
+        - **9.4.3.6.4** Boosting com informação de segunda ordem · tipo=MTD · dom=INT · imp=FUN · nat=TEO,EST · lar=9.4.3.6.4 · st=ND
+    - **9.4.4** Bibliotecas de ML clássico e gradient boosting · tipo=ORG · st=ND
+      - **9.4.4.1** scikit-learn · tipo=TCN · dom=BAS · imp=FUN · nat=PRG,PRT · lar=9.4.4.1 · st=ND · mat=CON · ver=NV
+      - **9.4.4.2** XGBoost · tipo=TCN · dom=BAS · imp=FUN · nat=PRG,PRT · lar=9.4.4.2 · st=ND · mat=CON · ver=NV
+      - **9.4.4.3** LightGBM · tipo=TCN · dom=BAS · imp=FUN · nat=PRG,PRT · lar=9.4.4.3 · st=ND · mat=CON · ver=NV
+      - **9.4.4.4** CatBoost · tipo=TCN · dom=BAS · imp=FUN · nat=PRG,PRT · lar=9.4.4.4 · st=ND · mat=CON · ver=NV
+      - **9.4.4.5** imbalanced-learn · tipo=TCN · dom=INT · imp=CPL · nat=PRG,PRT · lar=9.4.4.5 · st=ND · mat=CON · ver=NV
+      - **9.4.4.6** cuML (RAPIDS) · tipo=TCN · dom=INT · imp=CPL · nat=PRG,PRT · lar=9.4.4.6 · st=ND · mat=CON · ver=NV
+      - **9.4.4.7** Spark MLlib · tipo=TCN · dom=INT · imp=CPL · nat=PRG,PRT · lar=9.4.4.7 · st=ND · mat=CON · ver=NV
+      - **9.4.4.8** Weka · tipo=TCN · dom=INT · imp=ESP · nat=PRG,PRT · lar=9.4.4.8 · st=ND · mat=LEG · ver=NV
+  - **9.5** Modelos probabilísticos e bayesianos · tipo=ORG · st=ND — Modelos gráficos, latentes, inferência variacional, GPs e incerteza.
+    - **9.5.1** Modelos gráficos probabilísticos · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,EST · lar=9.5.1 · st=ND
+      - **9.5.1.1** Redes bayesianas · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,EST · lar=9.5.1.1 · st=ND
+      - **9.5.1.2** Campos aleatórios de Markov · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,EST · lar=9.5.1.2 · st=ND
+      - **9.5.1.3** Inferência exata (eliminação de variáveis, junction tree) · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,EST · lar=9.5.1.3 · st=ND
+        - **9.5.1.3.1** Eliminação de variáveis · tipo=MTD · dom=AVA · imp=CPL · nat=TEO,EST · lar=9.5.1.3.1 · st=ND
+        - **9.5.1.3.2** Árvore de junção · tipo=MTD · dom=AVA · imp=CPL · nat=TEO,EST · lar=9.5.1.3.2 · st=ND
+      - **9.5.1.4** Inferência aproximada (propagação de crenças, mean-field) · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,EST · lar=9.5.1.4 · st=ND
+      - **9.5.1.5** Aprendizado de estrutura e de parâmetros · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,EST · lar=9.5.1.5 · st=ND
+        - **9.5.1.5.1** Aprendizado de parâmetros · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,EST · lar=9.5.1.5.1 · st=ND
+        - **9.5.1.5.2** Aprendizado de estrutura · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,EST · lar=9.5.1.5.2 · st=ND
+    - **9.5.2** Modelos de variáveis latentes · tipo=CNC · dom=INT · imp=CPL · nat=TEO,EST · lar=9.5.2 · st=ND
+      - **9.5.2.1** Misturas gaussianas e EM · tipo=MTD · dom=INT · imp=CPL · nat=TEO,EST · lar=9.5.2.1 · st=ND
+        - **9.5.2.1.1** Misturas gaussianas · tipo=MTD · dom=INT · imp=CPL · nat=TEO,EST · lar=9.5.2.1.1 · st=ND
+        - **9.5.2.1.2** Algoritmo EM · tipo=MTD · dom=INT · imp=CPL · nat=TEO,EST · lar=9.5.2.1.2 · st=ND
+      - **9.5.2.2** Modelos ocultos de Markov (HMM) · tipo=MTD · dom=INT · imp=CPL · nat=TEO,EST · lar=9.5.2.2 · st=ND
+      - **9.5.2.3** Modelos de tópicos (LDA) · tipo=MTD · dom=INT · imp=CPL · nat=TEO,EST · lar=9.5.2.3 · st=ND
+      - **9.5.2.4** PCA probabilístico · tipo=MTD · dom=INT · imp=CPL · nat=TEO,EST · lar=9.5.2.4 · st=ND
+      - **9.5.2.5** Fatoração de matrizes probabilística · tipo=MTD · dom=INT · imp=CPL · nat=TEO,EST · lar=9.5.2.5 · st=ND
+    - **9.5.3** Inferência variacional · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,EST · lar=9.5.3 · st=ND
+      - **9.5.3.1** ELBO e inferência variacional · tipo=MTD · dom=AVA · imp=CPL · nat=TEO,EST · lar=9.5.3.1 · st=ND
+      - **9.5.3.2** Mean-field e CAVI · tipo=MTD · dom=AVA · imp=CPL · nat=TEO,EST · lar=9.5.3.2 · st=ND
+      - **9.5.3.3** Inferência variacional estocástica · tipo=MTD · dom=AVA · imp=CPL · nat=TEO,EST · lar=9.5.3.3 · st=ND
+      - **9.5.3.4** Truque da reparametrização · tipo=MTD · dom=AVA · imp=CPL · nat=TEO,EST · lar=9.5.3.4 · st=ND
+    - **9.5.4** Processos gaussianos e não paramétricos bayesianos · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,EST · lar=9.5.4 · st=ND
+      - **9.5.4.1** Regressão por processos gaussianos · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,EST · lar=9.5.4.1 · st=ND
+      - **9.5.4.2** Kernels e hiperparâmetros de GPs · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,EST · lar=9.5.4.2 · st=ND
+      - **9.5.4.3** Processos gaussianos esparsos · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,EST · lar=9.5.4.3 · st=ND
+      - **9.5.4.4** Processos de Dirichlet · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,EST · lar=9.5.4.4 · st=ND
+      - **9.5.4.5** Processo do restaurante chinês e Beta · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,EST · lar=9.5.4.5 · st=ND
+      - ↪ [→ 2.2.3] Cálculo estocástico · relação=VER · motivo=processos gaussianos como processos estocásticos
+    - **9.5.5** Quantificação de incerteza em ML · tipo=CNC · dom=INT · imp=CPL · nat=TEO,EST · lar=9.5.5 · st=ND
+      - **9.5.5.1** Incerteza aleatória e epistêmica · tipo=CNC · dom=INT · imp=CPL · nat=TEO,EST · lar=9.5.5.1 · st=ND
+      - **9.5.5.2** Calibração de probabilidades (temperature scaling, Platt) · tipo=CNC · dom=INT · imp=CPL · nat=TEO,EST · lar=9.5.5.2 · st=ND
+      - **9.5.5.3** Ensembles de modelos para incerteza · tipo=CNC · dom=INT · imp=CPL · nat=TEO,EST · lar=9.5.5.3 · st=ND
+      - **9.5.5.4** Monte Carlo dropout · tipo=CNC · dom=INT · imp=CPL · nat=TEO,EST · lar=9.5.5.4 · st=ND
+      - **9.5.5.5** Inferência bayesiana aproximada em redes (Laplace, SWAG) · tipo=CNC · dom=INT · imp=CPL · nat=TEO,EST · lar=9.5.5.5 · st=ND
+    - **9.5.6** Programação probabilística: ferramentas · tipo=ORG · st=ND
+      - **9.5.6.1** Stan · tipo=TCN · dom=INT · imp=CPL · nat=PRG,EST · lar=9.5.6.1 · st=ND · mat=CON · ver=NV
+      - **9.5.6.2** PyMC · tipo=TCN · dom=INT · imp=CPL · nat=PRG,EST · lar=9.5.6.2 · st=ND · mat=CON · ver=NV
+      - **9.5.6.3** NumPyro · tipo=TCN · dom=INT · imp=CPL · nat=PRG,EST · lar=9.5.6.3 · st=ND · mat=CON · ver=NV
+      - **9.5.6.4** Pyro · tipo=TCN · dom=INT · imp=CPL · nat=PRG,EST · lar=9.5.6.4 · st=ND · mat=CON · ver=NV
+      - **9.5.6.5** TensorFlow Probability · tipo=TCN · dom=INT · imp=CPL · nat=PRG,EST · lar=9.5.6.5 · st=ND · mat=CON · ver=NV
+      - **9.5.6.6** Turing.jl · tipo=TCN · dom=INT · imp=CPL · nat=PRG,EST · lar=9.5.6.6 · st=ND · mat=CON · ver=NV
+  - **9.6** Métodos de aprendizado não supervisionado · tipo=ORG · st=ND — Agrupamento, redução de dimensionalidade, anomalias e associação.
+    - **9.6.1** Agrupamento · tipo=CNC · dom=INT · imp=FUN · nat=TEO,EST · lar=9.6.1 · st=ND
+      - **9.6.1.1** k-means e k-medoids · tipo=MTD · dom=INT · imp=FUN · nat=TEO,EST · lar=9.6.1.1 · st=ND
+        - **9.6.1.1.1** k-means · tipo=MTD · dom=INT · imp=FUN · nat=TEO,EST · lar=9.6.1.1.1 · st=ND
+        - **9.6.1.1.2** k-medoids · tipo=MTD · dom=INT · imp=FUN · nat=TEO,EST · lar=9.6.1.1.2 · st=ND
+      - **9.6.1.2** Agrupamento hierárquico · tipo=MTD · dom=INT · imp=FUN · nat=TEO,EST · lar=9.6.1.2 · st=ND
+      - **9.6.1.3** DBSCAN e HDBSCAN · tipo=MTD · dom=INT · imp=FUN · nat=TEO,EST · lar=9.6.1.3 · st=ND
+      - **9.6.1.4** Agrupamento espectral · tipo=MTD · dom=INT · imp=FUN · nat=TEO,EST · lar=9.6.1.4 · st=ND
+      - **9.6.1.5** Validação de agrupamentos · tipo=MTD · dom=INT · imp=FUN · nat=TEO,EST · lar=9.6.1.5 · st=ND
+    - **9.6.2** Redução de dimensionalidade e variedades · tipo=CNC · dom=INT · imp=FUN · nat=TEO,EST · lar=9.6.2 · st=ND
+      - **9.6.2.1** Análise de componentes principais (PCA) · tipo=MTD · dom=INT · imp=FUN · nat=TEO,EST · lar=9.6.2.1 · st=ND
+      - **9.6.2.2** Análise de componentes independentes · tipo=MTD · dom=INT · imp=FUN · nat=TEO,EST · lar=9.6.2.2 · st=ND
+      - **9.6.2.3** t-SNE · tipo=MTD · dom=INT · imp=FUN · nat=TEO,EST · lar=9.6.2.3 · st=ND
+      - **9.6.2.4** UMAP · tipo=MTD · dom=INT · imp=FUN · nat=TEO,EST · lar=9.6.2.4 · st=ND
+      - **9.6.2.5** Isomap, LLE e Laplacian eigenmaps · tipo=MTD · dom=INT · imp=FUN · nat=TEO,EST · lar=9.6.2.5 · st=ND
+        - **9.6.2.5.1** Isomap · tipo=MTD · dom=INT · imp=FUN · nat=TEO,EST · lar=9.6.2.5.1 · st=ND
+        - **9.6.2.5.2** Embedding localmente linear (LLE) · tipo=MTD · dom=INT · imp=FUN · nat=TEO,EST · lar=9.6.2.5.2 · st=ND
+        - **9.6.2.5.3** Laplacian eigenmaps · tipo=MTD · dom=INT · imp=FUN · nat=TEO,EST · lar=9.6.2.5.3 · st=ND
+      - **9.6.2.6** Escalonamento multidimensional · tipo=MTD · dom=INT · imp=FUN · nat=TEO,EST · lar=9.6.2.6 · st=ND
+      - **9.6.2.7** Seleção de features por projeção · tipo=MTD · dom=INT · imp=FUN · nat=TEO,EST · lar=9.6.2.7 · st=ND
+      - ↪ [→ 1.7.2.3] Análise topológica de dados (homologia persistente) · relação=VER · motivo=análise topológica de dados em 1.x
+    - **9.6.3** Detecção de anomalias e novidades · tipo=CNC · dom=INT · imp=FUN · nat=TEO,EST · lar=9.6.3 · st=ND
+      - **9.6.3.1** Isolation forest · tipo=MTD · dom=INT · imp=FUN · nat=TEO,EST · lar=9.6.3.1 · st=ND
+      - **9.6.3.2** Local Outlier Factor · tipo=MTD · dom=INT · imp=FUN · nat=TEO,EST · lar=9.6.3.2 · st=ND
+      - **9.6.3.3** One-class e métodos baseados em densidade · tipo=MTD · dom=INT · imp=FUN · nat=TEO,EST · lar=9.6.3.3 · st=ND
+      - **9.6.3.4** Métodos baseados em reconstrução · tipo=MTD · dom=INT · imp=FUN · nat=TEO,EST · lar=9.6.3.4 · st=ND
+    - **9.6.4** Regras de associação e mineração de padrões · tipo=CNC · dom=INT · imp=CPL · nat=TEO,EST · lar=9.6.4 · st=ND
+      - **9.6.4.1** Apriori e FP-Growth · tipo=MTD · dom=INT · imp=CPL · nat=TEO,EST · lar=9.6.4.1 · st=ND
+      - **9.6.4.2** Mineração de sequências · tipo=MTD · dom=INT · imp=CPL · nat=TEO,EST · lar=9.6.4.2 · st=ND
+  - **9.7** Aprendizado supervisionado em prática · tipo=ORG · st=ND — Engenharia de atributos, HPO e AutoML, custo e ferramentas.
+    - **9.7.1** Engenharia de atributos · tipo=CNC · dom=INT · imp=FUN · nat=TEO,EST · lar=9.7.1 · st=ND
+      - **9.7.1.1** Normalização e padronização · tipo=MTD · dom=INT · imp=FUN · nat=TEO,EST · lar=9.7.1.1 · st=ND
+      - **9.7.1.2** Codificação categórica (one-hot, target encoding) · tipo=MTD · dom=INT · imp=FUN · nat=TEO,EST · lar=9.7.1.2 · st=ND
+      - **9.7.1.3** Seleção de atributos (filtro, wrapper, embutida) · tipo=MTD · dom=INT · imp=FUN · nat=TEO,EST · lar=9.7.1.3 · st=ND
+      - **9.7.1.4** Atributos temporais e cíclicos · tipo=MTD · dom=INT · imp=FUN · nat=TEO,EST · lar=9.7.1.4 · st=ND
+      - **9.7.1.5** Tratamento de desbalanceamento de classes · tipo=MTD · dom=INT · imp=FUN · nat=TEO,EST · lar=9.7.1.5 · st=ND
+      - **9.7.1.6** Dados faltantes em ML · tipo=MTD · dom=INT · imp=FUN · nat=TEO,EST · lar=9.7.1.6 · st=ND
+      - ↪ [→ 7.5.3.1] Feast · relação=VER · motivo=plataformas de features em 7.x
+    - **9.7.2** Ajuste de hiperparâmetros e AutoML · tipo=CNC · dom=INT · imp=FUN · nat=TEO,EST · lar=9.7.2 · st=ND
+      - **9.7.2.1** Busca em grade e aleatória · tipo=MTD · dom=INT · imp=FUN · nat=TEO,EST · lar=9.7.2.1 · st=ND
+      - **9.7.2.2** Otimização bayesiana · tipo=MTD · dom=INT · imp=FUN · nat=TEO,EST · lar=9.7.2.2 · st=ND
+      - **9.7.2.3** Hyperband e ASHA · tipo=MTD · dom=INT · imp=FUN · nat=TEO,EST · lar=9.7.2.3 · st=ND
+      - **9.7.2.4** Ligas de agentes e treinamento multiagente baseado em população (PBT) · tipo=MTD · dom=INT · imp=FUN · nat=TEO,EST · lar=9.7.2.4 · st=ND
+      - **9.7.2.5** AutoML e seleção automática de modelos · tipo=MTD · dom=INT · imp=FUN · nat=TEO,EST · lar=9.7.2.5 · st=ND
+      - ↪ [→ 10.3.8.2] Busca de arquitetura neural (NAS) · relação=VER · motivo=busca de arquitetura neural tem lar em 10.x
+    - **9.7.3** Aprendizado sensível a custo · tipo=CNC · dom=INT · imp=CPL · nat=TEO,EST · lar=9.7.3 · st=ND
+      - **9.7.3.1** Custos assimétricos e limiares de decisão · tipo=CNC · dom=INT · imp=CPL · nat=TEO,EST · lar=9.7.3.1 · st=ND
+      - **9.7.3.2** Aprendizado com opção de rejeição (learning to defer) · tipo=CNC · dom=INT · imp=CPL · nat=TEO,EST · lar=9.7.3.2 · st=ND
+    - **9.7.4** Ferramentas de HPO e AutoML · tipo=ORG · st=ND
+      - **9.7.4.1** Optuna · tipo=TCN · dom=INT · imp=CPL · nat=PRG,OPS · lar=9.7.4.1 · st=ND · mat=CON · ver=NV
+      - **9.7.4.2** Hyperopt · tipo=TCN · dom=INT · imp=CPL · nat=PRG,OPS · lar=9.7.4.2 · st=ND · mat=CON · ver=NV
+      - **9.7.4.3** scikit-optimize · tipo=TCN · dom=INT · imp=CPL · nat=PRG,OPS · lar=9.7.4.3 · st=ND · mat=CON · ver=NV
+      - **9.7.4.4** AutoGluon · tipo=TCN · dom=INT · imp=CPL · nat=PRG,OPS · lar=9.7.4.4 · st=ND · mat=CON · ver=NV
+      - **9.7.4.5** H2O AutoML · tipo=TCN · dom=INT · imp=CPL · nat=PRG,OPS · lar=9.7.4.5 · st=ND · mat=CON · ver=NV
+      - **9.7.4.6** FLAML · tipo=TCN · dom=INT · imp=CPL · nat=PRG,OPS · lar=9.7.4.6 · st=ND · mat=CON · ver=NV
+      - **9.7.4.7** Auto-sklearn · tipo=TCN · dom=INT · imp=CPL · nat=PRG,OPS · lar=9.7.4.7 · st=ND · mat=CON · ver=NV
+  - **9.8** Aprendizado com poucos rótulos e adaptação · tipo=ORG · st=ND — Semi-supervisionado, ativo, transferência, meta e contínuo.
+    - **9.8.1** Aprendizado semi-supervisionado · tipo=CNC · dom=INT · imp=CPL · nat=TEO,EST · lar=9.8.1 · st=ND
+      - **9.8.1.1** Self-training e pseudo-rótulos · tipo=MTD · dom=INT · imp=CPL · nat=TEO,EST · lar=9.8.1.1 · st=ND
+      - **9.8.1.2** Regularização de consistência · tipo=MTD · dom=INT · imp=CPL · nat=TEO,EST · lar=9.8.1.2 · st=ND
+      - **9.8.1.3** Co-training · tipo=MTD · dom=INT · imp=CPL · nat=TEO,EST · lar=9.8.1.3 · st=ND
+      - **9.8.1.4** Propagação de rótulos em grafos · tipo=MTD · dom=INT · imp=CPL · nat=TEO,EST · lar=9.8.1.4 · st=ND
+    - **9.8.2** Aprendizado ativo · tipo=CNC · dom=INT · imp=CPL · nat=TEO,EST · lar=9.8.2 · st=ND
+      - **9.8.2.1** Estratégias de consulta (incerteza, diversidade) · tipo=MTD · dom=INT · imp=CPL · nat=TEO,EST · lar=9.8.2.1 · st=ND
+      - **9.8.2.2** Aprendizado ativo com humano no loop · tipo=MTD · dom=INT · imp=CPL · nat=TEO,EST · lar=9.8.2.2 · st=ND
+    - **9.8.3** Transferência e adaptação de domínio · tipo=CNC · dom=INT · imp=CPL · nat=TEO,EST · lar=9.8.3 · st=ND
+      - **9.8.3.1** Transferência de aprendizado e fine-tuning: conceito · tipo=MTD · dom=INT · imp=CPL · nat=TEO,EST · lar=9.8.3.1 · st=ND
+      - **9.8.3.2** Adaptação de domínio · tipo=MTD · dom=INT · imp=CPL · nat=TEO,EST · lar=9.8.3.2 · st=ND
+      - **9.8.3.3** Generalização de domínio · tipo=MTD · dom=INT · imp=CPL · nat=TEO,EST · lar=9.8.3.3 · st=ND
+      - **9.8.3.4** Mudança de covariáveis e de rótulos · tipo=CNC · dom=INT · imp=CPL · nat=TEO,EST · lar=9.8.3.4 · st=ND
+        - **9.8.3.4.1** Mudança de covariáveis · tipo=CNC · dom=INT · imp=CPL · nat=TEO,EST · lar=9.8.3.4.1 · st=ND
+        - **9.8.3.4.2** Mudança de rótulos · tipo=CNC · dom=INT · imp=CPL · nat=TEO,EST · lar=9.8.3.4.2 · st=ND
+      - **9.8.3.5** Adaptação em tempo de teste · tipo=MTD · dom=INT · imp=CPL · nat=TEO,EST · lar=9.8.3.5 · st=ND
+    - **9.8.4** Meta-aprendizado e aprendizado com poucos exemplos · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,EST · lar=9.8.4 · st=ND
+      - **9.8.4.1** MAML e meta-aprendizado baseado em gradiente · tipo=MTD · dom=AVA · imp=CPL · nat=TEO,EST · lar=9.8.4.1 · st=ND
+      - **9.8.4.2** Redes prototípicas e aprendizado por métricas · tipo=MTD · dom=AVA · imp=CPL · nat=TEO,EST · lar=9.8.4.2 · st=ND
+      - **9.8.4.3** Few-shot learning · tipo=MTD · dom=AVA · imp=CPL · nat=TEO,EST · lar=9.8.4.3 · st=ND
+    - **9.8.5** Aprendizado contínuo · tipo=CNC · dom=AVA · imp=ESP · nat=TEO,EST · lar=9.8.5 · st=ND
+      - **9.8.5.1** Esquecimento catastrófico · tipo=CNC · dom=AVA · imp=EME · nat=TEO,EST · lar=9.8.5.1 · st=ND
+      - **9.8.5.2** Regularização (EWC) e replay · tipo=CNC · dom=AVA · imp=EME · nat=TEO,EST · lar=9.8.5.2 · st=ND
+        - **9.8.5.2.1** Regularização (EWC) · tipo=MTD · dom=AVA · imp=EME · nat=TEO,EST · lar=9.8.5.2.1 · st=ND
+        - **9.8.5.2.2** Replay · tipo=MTD · dom=AVA · imp=EME · nat=TEO,EST · lar=9.8.5.2.2 · st=ND
+      - **9.8.5.3** Arquiteturas dinâmicas · tipo=CNC · dom=AVA · imp=EME · nat=TEO,EST · lar=9.8.5.3 · st=ND
+    - **9.8.6** Aprendizado estruturado e multirrótulo · tipo=CNC · dom=INT · imp=CPL · nat=TEO,EST · lar=9.8.6 · st=ND
+      - **9.8.6.1** Classificação multirrótulo e multiclasse · tipo=CNC · dom=INT · imp=CPL · nat=TEO,EST · lar=9.8.6.1 · st=ND
+      - **9.8.6.2** Predição estruturada e CRFs · tipo=CNC · dom=INT · imp=CPL · nat=TEO,EST · lar=9.8.6.2 · st=ND
+      - **9.8.6.3** Aprendizado multiobjetivo · tipo=CNC · dom=INT · imp=CPL · nat=TEO,EST · lar=9.8.6.3 · st=ND
+  - **9.9** Estimação causal com ML · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,EST · lar=9.9 · st=ND — Estimação causal com ML. A teoria de identificação fica em 2.x.
+    - **9.9.1** Double/debiased machine learning · tipo=MTD · dom=AVA · imp=CPL · nat=TEO,EST · lar=9.9.1 · st=ND
+    - **9.9.2** Florestas causais e árvores causais · tipo=MTD · dom=AVA · imp=CPL · nat=TEO,EST · lar=9.9.2 · st=ND
+    - **9.9.3** Meta-aprendizes (S, T, X) · tipo=MTD · dom=AVA · imp=CPL · nat=TEO,EST · lar=9.9.3 · st=ND
+    - **9.9.4** Uplift modeling com ML · tipo=MTD · dom=AVA · imp=CPL · nat=TEO,EST · lar=9.9.4 · st=ND
+    - **9.9.5** Aprendizado de representações causais · tipo=MTD · dom=AVA · imp=CPL · nat=TEO,EST · lar=9.9.5 · st=ND
+    - **9.9.6** Descoberta causal com ML (NOTEARS) · tipo=MTD · dom=FRO · imp=EME · nat=TEO,EST · lar=9.9.6 · st=ND
+    - ↪ [→ 2.6.3.7] Efeitos heterogêneos e uplift · relação=VER · motivo=uplift em 2.x
+  - **9.10** Modelos quânticos de ML · tipo=CNC · dom=FRO · imp=EME · nat=TEO,EST · lar=9.10 · st=ND
+    - **9.10.1** Kernels quânticos · tipo=CNC · dom=FRO · imp=EME · nat=TEO,EST · lar=9.10.1 · st=ND
+    - **9.10.2** Circuitos quânticos variacionais · tipo=CNC · dom=FRO · imp=EME · nat=TEO,EST · lar=9.10.2 · st=ND
+    - **9.10.3** Redes neurais quânticas · tipo=CNC · dom=FRO · imp=EME · nat=TEO,EST · lar=9.10.3 · st=ND
+    - **9.10.4** Barren plateaus · tipo=CNC · dom=FRO · imp=EME · nat=TEO,EST · lar=9.10.4 · st=ND
+
+## 10.0 Deep Learning
+
+- **10.0** Deep Learning · tipo=ORG · st=ND — Redes neurais profundas: treino, arquiteturas, representações, teoria e frameworks. Modelos generativos e LLMs ficam em 12.0 e treino em escala em 21.0.
+  - **10.1** Fundamentos de redes neurais · tipo=ORG · st=ND — Perceptron, ativações, perdas e retropropagação.
+    - **10.1.1** Perceptron, MLPs e funções de ativação · tipo=CNC · dom=BAS · imp=FUN · nat=TEO,PRT · lar=10.1.1 · st=ND
+      - **10.1.1.1** Neurônio artificial e perceptron multicamadas · tipo=CNC · dom=BAS · imp=FUN · nat=TEO,PRT · lar=10.1.1.1 · st=ND
+      - **10.1.1.2** Funções de ativação (ReLU, GELU, SwiGLU, sigmoide, softmax) · tipo=CNC · dom=BAS · imp=FUN · nat=TEO,PRT · lar=10.1.1.2 · st=ND
+        - **10.1.1.2.1** Sigmoide · tipo=CNC · dom=BAS · imp=FUN · nat=TEO,PRT · lar=10.1.1.2.1 · st=ND
+        - **10.1.1.2.2** ReLU · tipo=CNC · dom=BAS · imp=FUN · nat=TEO,PRT · lar=10.1.1.2.2 · st=ND
+        - **10.1.1.2.3** GELU e SwiGLU · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=10.1.1.2.3 · st=ND
+        - **10.1.1.2.4** Softmax · tipo=CNC · dom=BAS · imp=FUN · nat=TEO,PRT · lar=10.1.1.2.4 · st=ND
+      - **10.1.1.3** Teorema da aproximação universal · tipo=CNC · dom=BAS · imp=FUN · nat=TEO,PRT · lar=10.1.1.3 · st=ND
+      - **10.1.1.4** Profundidade versus largura · tipo=CNC · dom=BAS · imp=FUN · nat=TEO,PRT · lar=10.1.1.4 · st=ND
+    - **10.1.2** Funções de perda · tipo=CNC · dom=BAS · imp=FUN · nat=TEO,PRT · lar=10.1.2 · st=ND
+      - **10.1.2.1** Erro quadrático e entropia cruzada · tipo=CNC · dom=BAS · imp=FUN · nat=TEO,PRT · lar=10.1.2.1 · st=ND
+        - **10.1.2.1.1** Erro quadrático médio · tipo=CNC · dom=BAS · imp=FUN · nat=TEO,PRT · lar=10.1.2.1.1 · st=ND
+        - **10.1.2.1.2** Entropia cruzada como função de perda · tipo=CNC · dom=BAS · imp=FUN · nat=TEO,PRT · lar=10.1.2.1.2 · st=ND
+      - **10.1.2.2** Hinge e perdas de margem · tipo=MTD · dom=BAS · imp=FUN · nat=TEO,PRT · lar=10.1.2.2 · st=ND
+      - **10.1.2.3** Perdas robustas (Huber) · tipo=MTD · dom=BAS · imp=FUN · nat=TEO,PRT · lar=10.1.2.3 · st=ND
+      - **10.1.2.4** Perdas contrastivas (InfoNCE, triplet) · tipo=MTD · dom=BAS · imp=FUN · nat=TEO,PRT · lar=10.1.2.4 · st=ND
+      - **10.1.2.5** Label smoothing e focal loss · tipo=MTD · dom=BAS · imp=FUN · nat=TEO,PRT · lar=10.1.2.5 · st=ND
+        - **10.1.2.5.1** Label smoothing · tipo=MTD · dom=BAS · imp=FUN · nat=TEO,PRT · lar=10.1.2.5.1 · st=ND
+        - **10.1.2.5.2** Focal loss · tipo=MTD · dom=BAS · imp=FUN · nat=TEO,PRT · lar=10.1.2.5.2 · st=ND
+      - **10.1.2.6** Perdas para ranking e métricas · tipo=MTD · dom=BAS · imp=FUN · nat=TEO,PRT · lar=10.1.2.6 · st=ND
+      - **10.1.2.7** Perdas probabilísticas e verossimilhança · tipo=MTD · dom=BAS · imp=FUN · nat=TEO,PRT · lar=10.1.2.7 · st=ND
+    - **10.1.3** Retropropagação · tipo=CNC · dom=BAS · imp=FUN · nat=TEO,PRT · lar=10.1.3 · st=ND — Aplicação da diferenciação automática (1.x) ao treino de redes.
+      - **10.1.3.1** Algoritmo de retropropagação · tipo=CNC · dom=INT · imp=FUN · nat=TEO,PRT · lar=10.1.3.1 · st=ND
+      - **10.1.3.2** Gradientes que desaparecem e explodem · tipo=CNC · dom=INT · imp=FUN · nat=TEO,PRT · lar=10.1.3.2 · st=ND
+      - **10.1.3.3** Inicialização de pesos (Xavier, He) · tipo=CNC · dom=INT · imp=FUN · nat=TEO,PRT · lar=10.1.3.3 · st=ND
+      - **10.1.3.4** Normalização (BatchNorm, LayerNorm, RMSNorm, GroupNorm) · tipo=CNC · dom=INT · imp=FUN · nat=TEO,PRT · lar=10.1.3.4 · st=ND
+        - **10.1.3.4.1** Batch normalization · tipo=CNC · dom=INT · imp=FUN · nat=TEO,PRT · lar=10.1.3.4.1 · st=ND
+        - **10.1.3.4.2** Layer normalization · tipo=CNC · dom=INT · imp=FUN · nat=TEO,PRT · lar=10.1.3.4.2 · st=ND
+        - **10.1.3.4.3** RMSNorm · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=10.1.3.4.3 · st=ND
+        - **10.1.3.4.4** Group normalization · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=10.1.3.4.4 · st=ND
+      - **10.1.3.5** Conexões residuais · tipo=CNC · dom=INT · imp=FUN · nat=TEO,PRT · lar=10.1.3.5 · st=ND
+      - **10.1.3.6** Recorte de gradientes · tipo=CNC · dom=INT · imp=FUN · nat=TEO,PRT · lar=10.1.3.6 · st=ND
+      - ↪ [→ 1.2.3.3] Diferenciação automática no modo reverso · relação=VER · motivo=diferenciação automática em 1.x
+  - **10.2** Treinamento de redes profundas · tipo=ORG · st=ND — Otimização, regularização, hiperparâmetros e eficiência de dados em redes profundas.
+    - **10.2.1** Otimização em deep learning · tipo=CNC · dom=INT · imp=FUN · nat=TEO,PRT · lar=10.2.1 · st=ND
+      - **10.2.1.1** SGD com momentum · tipo=MTD · dom=INT · imp=FUN · nat=TEO,PRT · lar=10.2.1.1 · st=ND
+      - **10.2.1.2** Otimizadores de segunda ordem aproximados (Shampoo, SOAP) · tipo=MTD · dom=INT · imp=FUN · nat=TEO,PRT · lar=10.2.1.2 · st=ND
+      - **10.2.1.3** Muon e outros otimizadores ortogonalizados · tipo=MTD · dom=INT · imp=FUN · nat=TEO,PRT · lar=10.2.1.3 · st=ND
+      - **10.2.1.4** Agendamento de taxa de aprendizado (warmup, cosseno, WSD) · tipo=MTD · dom=INT · imp=FUN · nat=TEO,PRT · lar=10.2.1.4 · st=ND
+      - **10.2.1.5** Treino com lotes grandes (LARS, LAMB) · tipo=MTD · dom=INT · imp=FUN · nat=TEO,PRT · lar=10.2.1.5 · st=ND
+      - **10.2.1.6** Acúmulo de gradientes · tipo=MTD · dom=INT · imp=FUN · nat=TEO,PRT · lar=10.2.1.6 · st=ND
+      - **10.2.1.7** Adam e AdamW · tipo=MTD · dom=INT · imp=FUN · nat=TEO,PRT · lar=10.2.1.7 · st=ND
+        - **10.2.1.7.1** Adam e momentos adaptativos · tipo=MTD · dom=INT · imp=FUN · nat=TEO,PRT · lar=10.2.1.7.1 · st=ND
+        - **10.2.1.7.2** AdamW e weight decay desacoplado · tipo=MTD · dom=INT · imp=FUN · nat=TEO,PRT · lar=10.2.1.7.2 · st=ND
+        - **10.2.1.7.3** Correção de viés e epsilon em Adam · tipo=MTD · dom=INT · imp=FUN · nat=TEO,PRT · lar=10.2.1.7.3 · st=ND
+    - **10.2.2** Regularização e generalização prática · tipo=CNC · dom=INT · imp=FUN · nat=TEO,PRT · lar=10.2.2 · st=ND
+      - **10.2.2.1** Weight decay · tipo=MTD · dom=INT · imp=FUN · nat=TEO,PRT · lar=10.2.2.1 · st=ND
+      - **10.2.2.2** Dropout · tipo=MTD · dom=INT · imp=FUN · nat=TEO,PRT · lar=10.2.2.2 · st=ND
+      - **10.2.2.3** Parada antecipada · tipo=MTD · dom=INT · imp=FUN · nat=TEO,PRT · lar=10.2.2.3 · st=ND
+      - **10.2.2.4** Aumento de dados (data augmentation) · tipo=MTD · dom=INT · imp=FUN · nat=TEO,PRT · lar=10.2.2.4 · st=ND
+      - **10.2.2.5** Mixup e CutMix · tipo=MTD · dom=INT · imp=FUN · nat=TEO,PRT · lar=10.2.2.5 · st=ND
+      - **10.2.2.6** Profundidade estocástica · tipo=MTD · dom=INT · imp=FUN · nat=TEO,PRT · lar=10.2.2.6 · st=ND
+      - **10.2.2.7** Sharpness-Aware Minimization (SAM) · tipo=MTD · dom=INT · imp=FUN · nat=TEO,PRT · lar=10.2.2.7 · st=ND
+    - **10.2.3** Hiperparâmetros e dinâmica de treino · tipo=CNC · dom=INT · imp=FUN · nat=TEO,PRT · lar=10.2.3 · st=ND
+      - **10.2.3.1** Escalonamento de batch size e taxa de aprendizado · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,PRT · lar=10.2.3.1 · st=ND
+      - **10.2.3.2** Diagnóstico de curvas de treino · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,PRT · lar=10.2.3.2 · st=ND
+      - **10.2.3.3** Instabilidades e loss spikes · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,PRT · lar=10.2.3.3 · st=ND
+      - **10.2.3.4** Parametrização de máxima atualização (μP) e transferência de hiperparâmetros · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,PRT · lar=10.2.3.4 · st=ND
+    - **10.2.4** Aprendizado eficiente em dados · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=10.2.4 · st=ND
+      - **10.2.4.1** Aprendizado por currículo · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=10.2.4.1 · st=ND
+      - **10.2.4.2** Poda e seleção de dados (coresets) · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=10.2.4.2 · st=ND
+      - **10.2.4.3** Pré-treino versus treino do zero · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=10.2.4.3 · st=ND
+    - ↪ [→ 1.3.4.1] Descida do gradiente estocástica: teoria · relação=VER · motivo=teoria de SGD e adaptativos em 1.x
+  - **10.3** Arquiteturas de redes neurais · tipo=ORG · st=ND — CNNs, RNNs, Transformers, SSMs, GNNs, MoE e arquiteturas eficientes.
+    - **10.3.1** Redes convolucionais · tipo=CNC · dom=INT · imp=FUN · nat=TEO,PRT · lar=10.3.1 · st=ND
+      - **10.3.1.1** Convolução, stride e pooling · tipo=MTD · dom=INT · imp=FUN · nat=TEO,PRT · lar=10.3.1.1 · st=ND
+      - **10.3.1.2** ResNet e redes residuais · tipo=MTD · dom=INT · imp=FUN · nat=TEO,PRT · lar=10.3.1.2 · st=ND
+      - **10.3.1.3** DenseNet e EfficientNet · tipo=MTD · dom=INT · imp=FUN · nat=TEO,PRT · lar=10.3.1.3 · st=ND
+        - **10.3.1.3.1** DenseNet · tipo=MTD · dom=INT · imp=FUN · nat=TEO,PRT · lar=10.3.1.3.1 · st=ND
+        - **10.3.1.3.2** EfficientNet · tipo=MTD · dom=INT · imp=FUN · nat=TEO,PRT · lar=10.3.1.3.2 · st=ND
+      - **10.3.1.4** ConvNeXt · tipo=MTD · dom=INT · imp=FUN · nat=TEO,PRT · lar=10.3.1.4 · st=ND
+      - **10.3.1.5** Convoluções separáveis e dilatadas · tipo=MTD · dom=INT · imp=FUN · nat=TEO,PRT · lar=10.3.1.5 · st=ND
+        - **10.3.1.5.1** Convoluções separáveis em profundidade · tipo=MTD · dom=INT · imp=FUN · nat=TEO,PRT · lar=10.3.1.5.1 · st=ND
+        - **10.3.1.5.2** Convoluções dilatadas · tipo=MTD · dom=INT · imp=FUN · nat=TEO,PRT · lar=10.3.1.5.2 · st=ND
+      - **10.3.1.6** U-Net e arquiteturas codificador-decodificador · tipo=MTD · dom=INT · imp=FUN · nat=TEO,PRT · lar=10.3.1.6 · st=ND
+    - **10.3.2** Redes recorrentes · tipo=CNC · dom=INT · imp=FUN · nat=TEO,PRT · lar=10.3.2 · st=ND
+      - **10.3.2.1** RNNs e retropropagação no tempo · tipo=MTD · dom=INT · imp=CPL · nat=TEO,PRT · lar=10.3.2.1 · st=ND
+      - **10.3.2.2** LSTM e GRU · tipo=MTD · dom=INT · imp=CPL · nat=TEO,PRT · lar=10.3.2.2 · st=ND
+      - **10.3.2.3** Seq2seq e atenção original · tipo=MTD · dom=INT · imp=CPL · nat=TEO,PRT · lar=10.3.2.3 · st=ND
+        - **10.3.2.3.1** Seq2seq · tipo=MTD · dom=INT · imp=CPL · nat=TEO,PRT · lar=10.3.2.3.1 · st=ND
+        - **10.3.2.3.2** Atenção original (Bahdanau) · tipo=MTD · dom=INT · imp=CPL · nat=TEO,PRT · lar=10.3.2.3.2 · st=ND
+      - **10.3.2.4** Redes bidirecionais · tipo=MTD · dom=INT · imp=CPL · nat=TEO,PRT · lar=10.3.2.4 · st=ND
+    - **10.3.3** Transformers · tipo=CNC · dom=INT · imp=FUN · nat=TEO,PRT · lar=10.3.3 · st=ND — Arquitetura Transformer em geral. Especificidades de LLMs ficam em 12.x.
+      - **10.3.3.1** Autoatenção e atenção multi-cabeça · tipo=MTD · dom=INT · imp=FUN · nat=TEO,PRT · lar=10.3.3.1 · st=ND
+      - **10.3.3.2** Codificações posicionais (sinusoidal, RoPE, ALiBi) · tipo=MTD · dom=INT · imp=FUN · nat=TEO,PRT · lar=10.3.3.2 · st=ND
+        - **10.3.3.2.1** Codificação sinusoidal · tipo=MTD · dom=INT · imp=FUN · nat=TEO,PRT · lar=10.3.3.2.1 · st=ND
+        - **10.3.3.2.2** RoPE · tipo=MTD · dom=INT · imp=FUN · nat=TEO,PRT · lar=10.3.3.2.2 · st=ND
+        - **10.3.3.2.3** ALiBi · tipo=MTD · dom=INT · imp=FUN · nat=TEO,PRT · lar=10.3.3.2.3 · st=ND
+      - **10.3.3.3** Variantes encoder, decoder e encoder-decoder · tipo=MTD · dom=INT · imp=FUN · nat=TEO,PRT · lar=10.3.3.3 · st=ND
+      - **10.3.3.4** Blocos feed-forward e normalização pré-LN · tipo=MTD · dom=INT · imp=FUN · nat=TEO,PRT · lar=10.3.3.4 · st=ND
+      - **10.3.3.5** Atenção agrupada (MQA, GQA, MLA) · tipo=MTD · dom=INT · imp=FUN · nat=TEO,PRT · lar=10.3.3.5 · st=ND
+        - **10.3.3.5.1** MQA · tipo=MTD · dom=INT · imp=FUN · nat=TEO,PRT · lar=10.3.3.5.1 · st=ND
+        - **10.3.3.5.2** GQA · tipo=MTD · dom=INT · imp=FUN · nat=TEO,PRT · lar=10.3.3.5.2 · st=ND
+        - **10.3.3.5.3** MLA · tipo=MTD · dom=INT · imp=FUN · nat=TEO,PRT · lar=10.3.3.5.3 · st=ND
+      - **10.3.3.6** Vision Transformers (ViT) · tipo=MTD · dom=INT · imp=FUN · nat=TEO,PRT · lar=10.3.3.6 · st=ND
+      - **10.3.3.7** Arquiteturas para contexto longo · tipo=MTD · dom=INT · imp=FUN · nat=TEO,PRT · lar=10.3.3.7 · st=ND
+      - **10.3.3.8** Atenção eficiente (FlashAttention, atenção linear, janela deslizante) · tipo=MTD · dom=INT · imp=FUN · nat=TEO,PRT · lar=10.3.3.8 · st=ND
+        - **10.3.3.8.1** FlashAttention e atenção ciente de E/S · tipo=MTD · dom=INT · imp=FUN · nat=TEO,PRT · lar=10.3.3.8.1 · st=ND
+        - **10.3.3.8.2** Atenção linear e kernelizada · tipo=MTD · dom=INT · imp=FUN · nat=TEO,PRT · lar=10.3.3.8.2 · st=ND
+        - **10.3.3.8.3** Atenção esparsa e de janela deslizante · tipo=MTD · dom=INT · imp=FUN · nat=TEO,PRT · lar=10.3.3.8.3 · st=ND
+        - **10.3.3.8.4** Atenção em anel para contexto longo (ring attention) · tipo=MTD · dom=INT · imp=FUN · nat=TEO,PRT · lar=10.3.3.8.4 · st=ND
+    - **10.3.4** Modelos de espaço de estados e alternativas à atenção · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,PRT · lar=10.3.4 · st=ND
+      - **10.3.4.1** S4 e modelos de espaço de estados estruturados · tipo=MTD · dom=AVA · imp=EME · nat=TEO,PRT · lar=10.3.4.1 · st=ND
+      - **10.3.4.2** Mamba e seleção dependente da entrada · tipo=MTD · dom=AVA · imp=EME · nat=TEO,PRT · lar=10.3.4.2 · st=ND
+      - **10.3.4.3** RWKV e RetNet · tipo=MTD · dom=AVA · imp=EME · nat=TEO,PRT · lar=10.3.4.3 · st=ND
+        - **10.3.4.3.1** RWKV · tipo=MTD · dom=AVA · imp=EME · nat=TEO,PRT · lar=10.3.4.3.1 · st=ND
+        - **10.3.4.3.2** RetNet · tipo=MTD · dom=AVA · imp=EME · nat=TEO,PRT · lar=10.3.4.3.2 · st=ND
+      - **10.3.4.4** Arquiteturas híbridas · tipo=MTD · dom=AVA · imp=EME · nat=TEO,PRT · lar=10.3.4.4 · st=ND
+    - **10.3.5** Redes neurais em grafos · tipo=CNC · dom=INT · imp=FUN · nat=TEO,PRT · lar=10.3.5 · st=ND — Arquiteturas de GNNs. Tarefas e aplicações em grafos ficam em 16.x.
+      - **10.3.5.1** Passagem de mensagens · tipo=MTD · dom=INT · imp=CPL · nat=TEO,PRT · lar=10.3.5.1 · st=ND
+      - **10.3.5.2** GCN, GAT e GraphSAGE · tipo=MTD · dom=INT · imp=CPL · nat=TEO,PRT · lar=10.3.5.2 · st=ND
+        - **10.3.5.2.1** GCN · tipo=MTD · dom=INT · imp=CPL · nat=TEO,PRT · lar=10.3.5.2.1 · st=ND
+        - **10.3.5.2.2** GAT · tipo=MTD · dom=INT · imp=CPL · nat=TEO,PRT · lar=10.3.5.2.2 · st=ND
+        - **10.3.5.2.3** GraphSAGE · tipo=MTD · dom=INT · imp=CPL · nat=TEO,PRT · lar=10.3.5.2.3 · st=ND
+      - **10.3.5.3** Transformers para grafos · tipo=MTD · dom=INT · imp=CPL · nat=TEO,PRT · lar=10.3.5.3 · st=ND
+      - **10.3.5.4** Expressividade e teste de Weisfeiler–Lehman · tipo=MTD · dom=INT · imp=CPL · nat=TEO,PRT · lar=10.3.5.4 · st=ND
+      - **10.3.5.5** Sobresuavização e oversquashing · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=10.3.5.5 · st=ND
+        - **10.3.5.5.1** Sobresuavização · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=10.3.5.5.1 · st=ND
+        - **10.3.5.5.2** Oversquashing · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=10.3.5.5.2 · st=ND
+    - **10.3.6** Mistura de especialistas (MoE) · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,PRT · lar=10.3.6 · st=ND
+      - **10.3.6.1** Roteamento esparso e gating · tipo=MTD · dom=AVA · imp=CPL · nat=TEO,PRT · lar=10.3.6.1 · st=ND
+      - **10.3.6.2** Balanceamento de carga de especialistas · tipo=MTD · dom=AVA · imp=CPL · nat=TEO,PRT · lar=10.3.6.2 · st=ND
+      - **10.3.6.3** Arquiteturas MoE modernas · tipo=MTD · dom=AVA · imp=CPL · nat=TEO,PRT · lar=10.3.6.3 · st=ND
+    - **10.3.7** Redes com memória e camadas implícitas · tipo=CNC · dom=AVA · imp=ESP · nat=TEO,PRT · lar=10.3.7 · st=ND
+      - **10.3.7.1** Redes de memória e máquinas de Turing neurais · tipo=CNC · dom=AVA · imp=ESP · nat=TEO,PRT · lar=10.3.7.1 · st=ND
+      - **10.3.7.2** Hiper-redes · tipo=CNC · dom=AVA · imp=ESP · nat=TEO,PRT · lar=10.3.7.2 · st=ND
+      - **10.3.7.3** Neural ODEs e camadas implícitas · tipo=CNC · dom=AVA · imp=ESP · nat=TEO,PRT · lar=10.3.7.3 · st=ND
+        - **10.3.7.3.1** Neural ODEs · tipo=CNC · dom=AVA · imp=ESP · nat=TEO,PRT · lar=10.3.7.3.1 · st=ND
+        - **10.3.7.3.2** Camadas implícitas · tipo=CNC · dom=AVA · imp=ESP · nat=TEO,PRT · lar=10.3.7.3.2 · st=ND
+    - **10.3.8** Arquiteturas eficientes e busca de arquitetura · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=10.3.8 · st=ND
+      - **10.3.8.1** Arquiteturas para dispositivos móveis (MobileNet) · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=10.3.8.1 · st=ND
+      - **10.3.8.2** Busca de arquitetura neural (NAS) · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=10.3.8.2 · st=ND
+      - **10.3.8.3** DARTS e NAS diferenciável · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=10.3.8.3 · st=ND
+      - **10.3.8.4** Once-for-all e supernets · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=10.3.8.4 · st=ND
+  - **10.4** Aprendizado de representações · tipo=ORG · st=ND — Autoencoders, auto-supervisão, embeddings e estrutura das representações.
+    - **10.4.1** Autoencoders e codificação · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=10.4.1 · st=ND
+      - **10.4.1.1** Autoencoders, denoising e esparsos · tipo=MTD · dom=INT · imp=CPL · nat=TEO,PRT · lar=10.4.1.1 · st=ND
+        - **10.4.1.1.1** Autoencoders básicos · tipo=MTD · dom=INT · imp=CPL · nat=TEO,PRT · lar=10.4.1.1.1 · st=ND
+        - **10.4.1.1.2** Autoencoders denoising · tipo=MTD · dom=INT · imp=CPL · nat=TEO,PRT · lar=10.4.1.1.2 · st=ND
+        - **10.4.1.1.3** Autoencoders esparsos · tipo=MTD · dom=INT · imp=CPL · nat=TEO,PRT · lar=10.4.1.1.3 · st=ND
+      - **10.4.1.2** Codificação esparsa e dicionários · tipo=MTD · dom=INT · imp=CPL · nat=TEO,PRT · lar=10.4.1.2 · st=ND
+    - **10.4.2** Aprendizado auto-supervisionado · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=10.4.2 · st=ND
+      - **10.4.2.1** Aprendizado contrastivo (SimCLR, MoCo) · tipo=MTD · dom=INT · imp=CPL · nat=TEO,PRT · lar=10.4.2.1 · st=ND
+      - **10.4.2.2** Métodos não contrastivos (BYOL, DINO) · tipo=MTD · dom=INT · imp=CPL · nat=TEO,PRT · lar=10.4.2.2 · st=ND
+      - **10.4.2.3** Pré-treino por mascaramento (MAE, BERT) · tipo=MTD · dom=INT · imp=CPL · nat=TEO,PRT · lar=10.4.2.3 · st=ND
+        - **10.4.2.3.1** Modelagem de linguagem mascarada (BERT) · tipo=MTD · dom=INT · imp=CPL · nat=TEO,PRT · lar=10.4.2.3.1 · st=ND
+        - **10.4.2.3.2** Autoencoders mascarados (MAE) · tipo=MTD · dom=INT · imp=CPL · nat=TEO,PRT · lar=10.4.2.3.2 · st=ND
+      - **10.4.2.4** JEPA e arquiteturas preditivas · tipo=MTD · dom=INT · imp=CPL · nat=TEO,PRT · lar=10.4.2.4 · st=ND
+      - ↪ [→ 10.4.3] Embeddings e aprendizado de métricas · relação=VER · motivo=geometria de embeddings em 10.x
+    - **10.4.3** Embeddings e aprendizado de métricas · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=10.4.3 · st=ND
+      - **10.4.3.1** Espaços de embeddings · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=10.4.3.1 · st=ND
+      - **10.4.3.2** Aprendizado de métricas (triplet, proxy) · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=10.4.3.2 · st=ND
+      - **10.4.3.3** Colapso de representações · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=10.4.3.3 · st=ND
+      - **10.4.3.4** Embeddings Matryoshka e de dimensão adaptativa · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=10.4.3.4 · st=ND
+      - **10.4.3.5** Geometria e anisotropia de embeddings · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=10.4.3.5 · st=ND
+    - **10.4.4** Estrutura das representações · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,PRT · lar=10.4.4 · st=ND
+      - **10.4.4.1** Hipótese da representação linear · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,PRT · lar=10.4.4.1 · st=ND
+      - **10.4.4.2** Desentrelaçamento (disentanglement) · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,PRT · lar=10.4.4.2 · st=ND
+      - **10.4.4.3** Sondagem (probing) de representações · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,PRT · lar=10.4.4.3 · st=ND
+  - **10.5** Aprendizado profundo geométrico · tipo=ORG · st=ND — Simetria, equivariância e redes para conjuntos e nuvens de pontos.
+    - **10.5.1** Simetria e equivariância · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,PRT · lar=10.5.1 · st=ND
+      - **10.5.1.1** Redes equivariantes a grupos · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,PRT · lar=10.5.1.1 · st=ND
+      - **10.5.1.2** Redes steerable · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,PRT · lar=10.5.1.2 · st=ND
+      - **10.5.1.3** Redes equivariantes E(n) · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,PRT · lar=10.5.1.3 · st=ND
+      - **10.5.1.4** Equivariância de gauge · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,PRT · lar=10.5.1.4 · st=ND
+    - **10.5.2** Redes para conjuntos e nuvens de pontos · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=10.5.2 · st=ND
+      - **10.5.2.1** DeepSets · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=10.5.2.1 · st=ND
+      - **10.5.2.2** PointNet e PointNet++ · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=10.5.2.2 · st=ND
+      - **10.5.2.3** Set Transformer · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=10.5.2.3 · st=ND
+  - **10.6** Teoria do aprendizado profundo · tipo=ORG · st=ND — Expressividade, regimes de treino, generalização e leis de escala.
+    - **10.6.1** Expressividade e aproximação · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,PRT · lar=10.6.1 · st=ND
+      - **10.6.1.1** Aproximação universal e separação por profundidade · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,PRT · lar=10.6.1.1 · st=ND
+        - **10.6.1.1.1** Teoremas de aproximação universal (avançado) · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,PRT · lar=10.6.1.1.1 · st=ND
+        - **10.6.1.1.2** Separação por profundidade · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,PRT · lar=10.6.1.1.2 · st=ND
+      - **10.6.1.2** Complexidade de representação · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,PRT · lar=10.6.1.2 · st=ND
+    - **10.6.2** Regimes de treinamento · tipo=CNC · dom=FRO · imp=ESP · nat=TEO,PRT · lar=10.6.2 · st=ND
+      - **10.6.2.1** Neural Tangent Kernel e treino preguiçoso · tipo=CNC · dom=FRO · imp=ESP · nat=TEO,PRT · lar=10.6.2.1 · st=ND
+      - **10.6.2.2** Aprendizado de features e mean-field · tipo=CNC · dom=FRO · imp=ESP · nat=TEO,PRT · lar=10.6.2.2 · st=ND
+      - **10.6.2.3** Limites de largura infinita · tipo=CNC · dom=FRO · imp=ESP · nat=TEO,PRT · lar=10.6.2.3 · st=ND
+      - **10.6.2.4** Dinâmica de borda da estabilidade · tipo=CNC · dom=FRO · imp=ESP · nat=TEO,PRT · lar=10.6.2.4 · st=ND
+    - **10.6.3** Generalização em redes profundas · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,PRT · lar=10.6.3 · st=ND
+      - **10.6.3.1** Regularização implícita · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,PRT · lar=10.6.3.1 · st=ND
+      - **10.6.3.2** Mínimos planos e conectividade de modos · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,PRT · lar=10.6.3.2 · st=ND
+        - **10.6.3.2.1** Mínimos planos · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,PRT · lar=10.6.3.2.1 · st=ND
+        - **10.6.3.2.2** Conectividade de modos · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,PRT · lar=10.6.3.2.2 · st=ND
+      - **10.6.3.3** Hipótese do bilhete de loteria · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,PRT · lar=10.6.3.3 · st=ND
+    - **10.6.4** Leis de escala e fenômenos emergentes · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,PRT · lar=10.6.4 · st=ND
+      - **10.6.4.1** Leis de escala (Kaplan, Chinchilla) · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,PRT · lar=10.6.4.1 · st=ND
+      - **10.6.4.2** Capacidades emergentes e sua medição · tipo=CNC · dom=FRO · imp=EME · nat=TEO,PRT · lar=10.6.4.2 · st=ND
+      - **10.6.4.3** Grokking e transições de fase · tipo=CNC · dom=FRO · imp=EME · nat=TEO,PRT · lar=10.6.4.3 · st=ND
+  - **10.7** Frameworks e bibliotecas de deep learning · tipo=ORG · st=ND — PyTorch, TensorFlow, JAX e demais frameworks como tecnologias.
+    - **10.7.1** PyTorch · tipo=TCN · dom=BAS · imp=FUN · nat=PRG,PRT · lar=10.7.1 · st=ND · mat=CON · ver=2026-11-06
+    - **10.7.2** TensorFlow · tipo=TCN · dom=BAS · imp=CPL · nat=PRG,PRT · lar=10.7.2 · st=ND · mat=CON · ver=NV
+    - **10.7.3** JAX · tipo=TCN · dom=BAS · imp=CPL · nat=PRG,PRT · lar=10.7.3 · st=ND · mat=CON · ver=NV
+    - **10.7.4** Keras · tipo=TCN · dom=INT · imp=CPL · nat=PRG,PRT · lar=10.7.4 · st=ND · mat=CON · ver=NV
+    - **10.7.5** PyTorch Lightning · tipo=TCN · dom=INT · imp=CPL · nat=PRG,PRT · lar=10.7.5 · st=ND · mat=CON · ver=NV
+    - **10.7.6** Flax e Equinox · tipo=TCN · dom=INT · imp=CPL · nat=PRG,PRT · lar=10.7.6 · st=ND · mat=CON · ver=NV
+    - **10.7.7** Optax · tipo=TCN · dom=INT · imp=CPL · nat=PRG,PRT · lar=10.7.7 · st=ND · mat=CON · ver=NV
+    - **10.7.8** Apple MLX · tipo=TCN · dom=INT · imp=CPL · nat=PRG,PRT · lar=10.7.8 · st=ND · mat=EME · ver=NV
+    - **10.7.9** PaddlePaddle · tipo=TCN · dom=INT · imp=ESP · nat=PRG,PRT · lar=10.7.9 · st=ND · mat=CON · ver=NV
+    - **10.7.10** Caffe · tipo=TCN · dom=INT · imp=ESP · nat=PRG,PRT · lar=10.7.10 · st=ND · mat=LEG · ver=NV
+    - **10.7.11** Theano · tipo=TCN · dom=INT · imp=ESP · nat=PRG,PRT · lar=10.7.11 · st=ND · mat=LEG · ver=NV
+    - **10.7.12** Apache MXNet · tipo=TCN · dom=INT · imp=ESP · nat=PRG,PRT · lar=10.7.12 · st=ND · mat=LEG · ver=NV
+    - **10.7.13** CNTK · tipo=TCN · dom=INT · imp=ESP · nat=PRG,PRT · lar=10.7.13 · st=ND · mat=LEG · ver=NV
+    - **10.7.14** Chainer · tipo=TCN · dom=INT · imp=ESP · nat=PRG,PRT · lar=10.7.14 · st=ND · mat=LEG · ver=NV
+
+## 11.0 Aprendizagem por reforço e decisão sequencial
+
+- **11.0** Aprendizagem por reforço e decisão sequencial · tipo=ORG · st=ND — Decisão sequencial, RL, bandits e planejamento aprendido. Planejamento clássico e IA simbólica ficam em 34.0 e controle clássico em 1.x.
+  - **11.1** Processos de decisão de Markov · tipo=CNC · dom=INT · imp=CPL · nat=TEO,MAT · lar=11.1 · st=ND
+    - **11.1.1** MDPs e equações de Bellman · tipo=CNC · dom=INT · imp=CPL · nat=TEO,MAT · lar=11.1.1 · st=ND
+      - **11.1.1.1** Formulação de processos de decisão de Markov (MDP) · tipo=CNC · dom=INT · imp=CPL · nat=TEO,MAT · lar=11.1.1.1 · st=ND
+      - **11.1.1.2** Equações de Bellman · tipo=CNC · dom=INT · imp=CPL · nat=TEO,MAT · lar=11.1.1.2 · st=ND
+    - **11.1.2** Iteração de valor e de política · tipo=CNC · dom=INT · imp=CPL · nat=TEO,MAT · lar=11.1.2 · st=ND
+      - **11.1.2.1** Iteração de valor · tipo=MTD · dom=INT · imp=CPL · nat=TEO,MAT · lar=11.1.2.1 · st=ND
+      - **11.1.2.2** Iteração de política · tipo=MTD · dom=INT · imp=CPL · nat=TEO,MAT · lar=11.1.2.2 · st=ND
+    - **11.1.3** MDPs parcialmente observáveis (POMDP) · tipo=CNC · dom=INT · imp=CPL · nat=TEO,MAT · lar=11.1.3 · st=ND
+    - **11.1.4** Opções e MDPs semi-Markov · tipo=CNC · dom=INT · imp=CPL · nat=TEO,MAT · lar=11.1.4 · st=ND
+    - **11.1.5** Critérios de horizonte e recompensa descontada · tipo=CNC · dom=INT · imp=CPL · nat=TEO,MAT · lar=11.1.5 · st=ND
+  - **11.2** Métodos de valor · tipo=CNC · dom=INT · imp=CPL · nat=TEO,MAT · lar=11.2 · st=ND
+    - **11.2.1** Monte Carlo · tipo=MTD · dom=INT · imp=CPL · nat=TEO,MAT · lar=11.2.1 · st=ND
+    - **11.2.2** Aprendizado por diferença temporal (TD) · tipo=MTD · dom=INT · imp=CPL · nat=TEO,MAT · lar=11.2.2 · st=ND
+    - **11.2.3** SARSA e Q-learning · tipo=MTD · dom=INT · imp=CPL · nat=TEO,MAT · lar=11.2.3 · st=ND
+      - **11.2.3.1** SARSA · tipo=MTD · dom=INT · imp=CPL · nat=TEO,MAT · lar=11.2.3.1 · st=ND
+      - **11.2.3.2** Q-learning · tipo=MTD · dom=INT · imp=CPL · nat=TEO,MAT · lar=11.2.3.2 · st=ND
+    - **11.2.4** Traços de elegibilidade · tipo=MTD · dom=INT · imp=CPL · nat=TEO,MAT · lar=11.2.4 · st=ND
+    - **11.2.5** Aproximação de funções e tríade mortal · tipo=MTD · dom=INT · imp=CPL · nat=TEO,MAT · lar=11.2.5 · st=ND
+  - **11.3** DQN e extensões · tipo=CNC · dom=INT · imp=CPL · nat=TEO,MAT · lar=11.3 · st=ND
+    - **11.3.1** DQN e replay de experiência · tipo=MTD · dom=INT · imp=CPL · nat=TEO,MAT · lar=11.3.1 · st=ND
+    - **11.3.2** Double, Dueling e Rainbow · tipo=MTD · dom=INT · imp=CPL · nat=TEO,MAT · lar=11.3.2 · st=ND
+      - **11.3.2.1** Double DQN · tipo=MTD · dom=INT · imp=CPL · nat=TEO,MAT · lar=11.3.2.1 · st=ND
+      - **11.3.2.2** Dueling DQN · tipo=MTD · dom=INT · imp=CPL · nat=TEO,MAT · lar=11.3.2.2 · st=ND
+      - **11.3.2.3** Rainbow · tipo=MTD · dom=INT · imp=CPL · nat=TEO,MAT · lar=11.3.2.3 · st=ND
+    - **11.3.3** RL distribucional (C51, QR-DQN) · tipo=MTD · dom=INT · imp=CPL · nat=TEO,MAT · lar=11.3.3 · st=ND
+    - **11.3.4** Replay priorizado · tipo=MTD · dom=INT · imp=CPL · nat=TEO,MAT · lar=11.3.4 · st=ND
+  - **11.4** Gradiente de política e atores-críticos · tipo=CNC · dom=INT · imp=CPL · nat=TEO,MAT · lar=11.4 · st=ND
+    - **11.4.1** REINFORCE · tipo=MTD · dom=INT · imp=CPL · nat=TEO,MAT · lar=11.4.1 · st=ND
+    - **11.4.2** Actor-critic e GAE · tipo=MTD · dom=INT · imp=CPL · nat=TEO,MAT · lar=11.4.2 · st=ND
+      - **11.4.2.1** Actor-critic · tipo=MTD · dom=INT · imp=CPL · nat=TEO,MAT · lar=11.4.2.1 · st=ND
+      - **11.4.2.2** Estimativa de vantagem generalizada (GAE) · tipo=MTD · dom=INT · imp=CPL · nat=TEO,MAT · lar=11.4.2.2 · st=ND
+    - **11.4.3** TRPO · tipo=MTD · dom=INT · imp=CPL · nat=TEO,MAT · lar=11.4.3 · st=ND
+    - **11.4.4** PPO · tipo=MTD · dom=INT · imp=CPL · nat=TEO,MAT · lar=11.4.4 · st=ND
+    - **11.4.5** DDPG e TD3 · tipo=MTD · dom=INT · imp=CPL · nat=TEO,MAT · lar=11.4.5 · st=ND
+    - **11.4.6** Soft Actor-Critic (SAC) · tipo=MTD · dom=INT · imp=CPL · nat=TEO,MAT · lar=11.4.6 · st=ND
+  - **11.5** Bandits e exploração · tipo=CNC · dom=INT · imp=CPL · nat=TEO,MAT · lar=11.5 · st=ND
+    - **11.5.1** Bandits multi-armed (UCB, Thompson sampling) · tipo=MTD · dom=INT · imp=CPL · nat=TEO,MAT · lar=11.5.1 · st=ND
+      - **11.5.1.1** UCB · tipo=MTD · dom=INT · imp=CPL · nat=TEO,MAT · lar=11.5.1.1 · st=ND
+      - **11.5.1.2** Thompson sampling · tipo=MTD · dom=INT · imp=CPL · nat=TEO,MAT · lar=11.5.1.2 · st=ND
+    - **11.5.2** Bandits contextuais e lineares · tipo=MTD · dom=INT · imp=CPL · nat=TEO,MAT · lar=11.5.2 · st=ND
+    - **11.5.3** Exploração por curiosidade e contagens · tipo=MTD · dom=INT · imp=CPL · nat=TEO,MAT · lar=11.5.3 · st=ND
+      - **11.5.3.1** Exploração por contagens · tipo=MTD · dom=INT · imp=CPL · nat=TEO,MAT · lar=11.5.3.1 · st=ND
+      - **11.5.3.2** Curiosidade intrínseca · tipo=MTD · dom=INT · imp=CPL · nat=TEO,MAT · lar=11.5.3.2 · st=ND
+    - **11.5.4** Análise de regret em bandits · tipo=MTD · dom=INT · imp=CPL · nat=TEO,MAT · lar=11.5.4 · st=ND
+    - **11.5.5** RL bayesiano · tipo=MTD · dom=INT · imp=CPL · nat=TEO,MAT · lar=11.5.5 · st=ND
+  - **11.6** Modelos de mundo e planejamento · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,MAT · lar=11.6 · st=ND
+    - **11.6.1** Dyna e planejamento com modelos aprendidos · tipo=MTD · dom=AVA · imp=CPL · nat=TEO,MAT · lar=11.6.1 · st=ND
+    - **11.6.2** MuZero e AlphaZero · tipo=MTD · dom=AVA · imp=CPL · nat=TEO,MAT · lar=11.6.2 · st=ND
+      - **11.6.2.1** AlphaZero · tipo=MTD · dom=AVA · imp=CPL · nat=TEO,MAT · lar=11.6.2.1 · st=ND
+      - **11.6.2.2** MuZero · tipo=MTD · dom=AVA · imp=CPL · nat=TEO,MAT · lar=11.6.2.2 · st=ND
+    - **11.6.3** Dreamer e modelos de mundo latentes · tipo=MTD · dom=AVA · imp=CPL · nat=TEO,MAT · lar=11.6.3 · st=ND
+    - **11.6.4** Busca em árvore de Monte Carlo (MCTS) · tipo=MTD · dom=AVA · imp=CPL · nat=TEO,MAT · lar=11.6.4 · st=ND
+    - **11.6.5** Controle preditivo com modelos aprendidos · tipo=MTD · dom=AVA · imp=CPL · nat=TEO,MAT · lar=11.6.5 · st=ND
+  - **11.7** Aprendizado offline · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,MAT · lar=11.7 · st=ND
+    - **11.7.1** RL offline conservador (CQL, IQL) · tipo=MTD · dom=AVA · imp=CPL · nat=TEO,MAT · lar=11.7.1 · st=ND
+    - **11.7.2** Avaliação off-policy (IS, doubly robust) · tipo=MTD · dom=AVA · imp=CPL · nat=TEO,MAT · lar=11.7.2 · st=ND
+    - **11.7.3** Aprendizado contrafactual de políticas · tipo=MTD · dom=AVA · imp=CPL · nat=TEO,MAT · lar=11.7.3 · st=ND
+  - **11.8** Aprendizado por imitação · tipo=CNC · dom=INT · imp=CPL · nat=TEO,MAT · lar=11.8 · st=ND
+    - **11.8.1** Clonagem de comportamento e DAgger · tipo=MTD · dom=INT · imp=CPL · nat=TEO,MAT · lar=11.8.1 · st=ND
+      - **11.8.1.1** Clonagem de comportamento · tipo=MTD · dom=INT · imp=CPL · nat=TEO,MAT · lar=11.8.1.1 · st=ND
+      - **11.8.1.2** DAgger · tipo=MTD · dom=INT · imp=CPL · nat=TEO,MAT · lar=11.8.1.2 · st=ND
+    - **11.8.2** RL inverso · tipo=MTD · dom=INT · imp=CPL · nat=TEO,MAT · lar=11.8.2 · st=ND
+    - **11.8.3** GAIL e imitação adversarial · tipo=MTD · dom=INT · imp=CPL · nat=TEO,MAT · lar=11.8.3 · st=ND
+    - **11.8.4** RL baseado em preferências e modelos de recompensa · tipo=MTD · dom=INT · imp=CPL · nat=TEO,MAT · lar=11.8.4 · st=ND
+  - **11.9** Sistemas multiagente · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,MAT · lar=11.9 · st=ND
+    - **11.9.1** MARL cooperativo e competitivo · tipo=MTD · dom=AVA · imp=CPL · nat=TEO,MAT · lar=11.9.1 · st=ND
+      - **11.9.1.1** MARL cooperativo · tipo=MTD · dom=AVA · imp=CPL · nat=TEO,MAT · lar=11.9.1.1 · st=ND
+      - **11.9.1.2** MARL competitivo · tipo=MTD · dom=AVA · imp=CPL · nat=TEO,MAT · lar=11.9.1.2 · st=ND
+    - **11.9.2** Auto-jogo (self-play) · tipo=MTD · dom=AVA · imp=CPL · nat=TEO,MAT · lar=11.9.2 · st=ND
+    - **11.9.3** Comunicação emergente · tipo=MTD · dom=AVA · imp=CPL · nat=TEO,MAT · lar=11.9.3 · st=ND
+    - **11.9.4** Treinamento baseado em população · tipo=MTD · dom=AVA · imp=CPL · nat=TEO,MAT · lar=11.9.4 · st=ND
+  - **11.10** Estrutura e transferência em RL · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,MAT · lar=11.10 · st=ND
+    - **11.10.1** RL hierárquico e opções · tipo=MTD · dom=AVA · imp=CPL · nat=TEO,MAT · lar=11.10.1 · st=ND
+    - **11.10.2** RL condicionado a objetivos · tipo=MTD · dom=AVA · imp=CPL · nat=TEO,MAT · lar=11.10.2 · st=ND
+    - **11.10.3** Descoberta de habilidades · tipo=MTD · dom=AVA · imp=CPL · nat=TEO,MAT · lar=11.10.3 · st=ND
+    - **11.10.4** Meta-RL · tipo=MTD · dom=AVA · imp=CPL · nat=TEO,MAT · lar=11.10.4 · st=ND
+    - **11.10.5** Currículos de ambientes · tipo=MTD · dom=AVA · imp=CPL · nat=TEO,MAT · lar=11.10.5 · st=ND
+  - **11.11** RL seguro · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,MAT · lar=11.11 · st=ND
+    - **11.11.1** MDPs com restrições (CMDP) · tipo=MTD · dom=AVA · imp=CPL · nat=TEO,MAT · lar=11.11.1 · st=ND
+    - **11.11.2** Exploração segura e shielding · tipo=MTD · dom=AVA · imp=CPL · nat=TEO,MAT · lar=11.11.2 · st=ND
+    - **11.11.3** RL sensível a risco · tipo=MTD · dom=AVA · imp=CPL · nat=TEO,MAT · lar=11.11.3 · st=ND
+  - **11.12** Engenharia e ferramentas de RL · tipo=ORG · st=ND — Recompensas, depuração, RL distribuído, ambientes e bibliotecas.
+    - **11.12.1** Ambientes e desenho de recompensas · tipo=CNC · dom=INT · imp=CPL · nat=TEO,MAT · lar=11.12.1 · st=ND
+      - **11.12.1.1** Desenho e modelagem de recompensas (reward shaping) · tipo=CNC · dom=INT · imp=CPL · nat=TEO,MAT · lar=11.12.1.1 · st=ND
+      - **11.12.1.2** Especificação e hacking de recompensas · tipo=CNC · dom=INT · imp=CPL · nat=TEO,MAT · lar=11.12.1.2 · st=ND
+      - **11.12.1.3** Depuração de agentes de RL · tipo=CNC · dom=INT · imp=CPL · nat=TEO,MAT · lar=11.12.1.3 · st=ND
+      - **11.12.1.4** RL distribuído (IMPALA, Ape-X) · tipo=CNC · dom=INT · imp=CPL · nat=TEO,MAT · lar=11.12.1.4 · st=ND
+    - **11.12.2** Bibliotecas e ambientes de RL · tipo=ORG · st=ND
+      - **11.12.2.1** Gymnasium · tipo=TCN · dom=INT · imp=CPL · nat=PRG,PRT · lar=11.12.2.1 · st=ND · mat=CON · ver=NV
+      - **11.12.2.2** PettingZoo · tipo=TCN · dom=INT · imp=CPL · nat=PRG,PRT · lar=11.12.2.2 · st=ND · mat=CON · ver=NV
+      - **11.12.2.3** Stable-Baselines3 · tipo=TCN · dom=INT · imp=CPL · nat=PRG,PRT · lar=11.12.2.3 · st=ND · mat=CON · ver=NV
+      - **11.12.2.4** CleanRL · tipo=TCN · dom=INT · imp=CPL · nat=PRG,PRT · lar=11.12.2.4 · st=ND · mat=CON · ver=NV
+      - **11.12.2.5** TorchRL · tipo=TCN · dom=INT · imp=CPL · nat=PRG,PRT · lar=11.12.2.5 · st=ND · mat=CON · ver=NV
+      - **11.12.2.6** Brax · tipo=TCN · dom=INT · imp=CPL · nat=PRG,PRT · lar=11.12.2.6 · st=ND · mat=CON · ver=NV
+
+## 12.0 IA generativa e modelos fundacionais
+
+- **12.0** IA generativa e modelos fundacionais · tipo=ORG · st=ND — Modelos generativos, LLMs (arquitetura, pré-treino, pós-treino e alinhamento), modelos multimodais e de geração de mídia. Sistemas baseados em LLMs ficam em 18.0 e inferência em 21.0.
+  - **12.1** Modelos generativos profundos · tipo=ORG · st=ND — VAEs, GANs, flows e difusão: fundamentos e métodos.
+    - **12.1.1** Fundamentos de modelagem generativa · tipo=CNC · dom=INT · imp=CPL · nat=TEO,ARQ · lar=12.1.1 · st=ND
+      - **12.1.1.1** Estimação de densidade e verossimilhança · tipo=CNC · dom=INT · imp=CPL · nat=TEO,ARQ · lar=12.1.1.1 · st=ND
+      - **12.1.1.2** Taxonomia de modelos generativos · tipo=CNC · dom=INT · imp=CPL · nat=TEO,ARQ · lar=12.1.1.2 · st=ND
+      - ↪ [→ 19.2] Métricas · relação=VER · motivo=avaliação de geradores (FID, IS, CLIPScore) tem lar em 19.x
+    - **12.1.2** Autoencoders variacionais e flows · tipo=CNC · dom=INT · imp=CPL · nat=TEO,ARQ · lar=12.1.2 · st=ND
+      - **12.1.2.1** Autoencoder variacional (VAE) e variantes · tipo=MTD · dom=INT · imp=CPL · nat=TEO,ARQ · lar=12.1.2.1 · st=ND
+      - **12.1.2.2** VQ-VAE e quantização vetorial · tipo=MTD · dom=INT · imp=CPL · nat=TEO,ARQ · lar=12.1.2.2 · st=ND
+      - **12.1.2.3** Normalizing flows · tipo=MTD · dom=INT · imp=CPL · nat=TEO,ARQ · lar=12.1.2.3 · st=ND
+      - **12.1.2.4** Modelos autorregressivos para dados contínuos e discretos · tipo=MTD · dom=INT · imp=CPL · nat=TEO,ARQ · lar=12.1.2.4 · st=ND
+      - **12.1.2.5** Modelos baseados em energia (EBM) · tipo=MTD · dom=INT · imp=CPL · nat=TEO,ARQ · lar=12.1.2.5 · st=ND
+    - **12.1.3** Redes generativas adversariais · tipo=CNC · dom=INT · imp=CPL · nat=TEO,ARQ · lar=12.1.3 · st=ND
+      - **12.1.3.1** GAN e função objetivo adversarial · tipo=MTD · dom=INT · imp=CPL · nat=TEO,ARQ · lar=12.1.3.1 · st=ND
+      - **12.1.3.2** Estabilidade (WGAN, regularização espectral) · tipo=MTD · dom=INT · imp=CPL · nat=TEO,ARQ · lar=12.1.3.2 · st=ND
+      - **12.1.3.3** StyleGAN e GANs condicionais · tipo=MTD · dom=INT · imp=CPL · nat=TEO,ARQ · lar=12.1.3.3 · st=ND
+        - **12.1.3.3.1** StyleGAN · tipo=MTD · dom=INT · imp=CPL · nat=TEO,ARQ · lar=12.1.3.3.1 · st=ND
+        - **12.1.3.3.2** GANs condicionais · tipo=MTD · dom=INT · imp=CPL · nat=TEO,ARQ · lar=12.1.3.3.2 · st=ND
+    - **12.1.4** Modelos de difusão e baseados em escore · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,ARQ · lar=12.1.4 · st=ND
+      - **12.1.4.1** Processos de difusão direta e reversa (DDPM) · tipo=MTD · dom=AVA · imp=CPL · nat=TEO,ARQ · lar=12.1.4.1 · st=ND
+      - **12.1.4.2** Modelos baseados em escore e SDEs · tipo=MTD · dom=AVA · imp=CPL · nat=TEO,ARQ · lar=12.1.4.2 · st=ND
+      - **12.1.4.3** Amostragem rápida e solvers (DDIM, DPM-Solver) · tipo=MTD · dom=AVA · imp=CPL · nat=TEO,ARQ · lar=12.1.4.3 · st=ND
+      - **12.1.4.4** Orientação (guidance) e geração condicional · tipo=MTD · dom=AVA · imp=CPL · nat=TEO,ARQ · lar=12.1.4.4 · st=ND
+      - **12.1.4.5** Flow matching e retificação de fluxos · tipo=MTD · dom=AVA · imp=CPL · nat=TEO,ARQ · lar=12.1.4.5 · st=ND
+      - **12.1.4.6** Modelos de consistência e destilação · tipo=MTD · dom=AVA · imp=CPL · nat=TEO,ARQ · lar=12.1.4.6 · st=ND
+        - **12.1.4.6.1** Modelos de consistência · tipo=MTD · dom=AVA · imp=CPL · nat=TEO,ARQ · lar=12.1.4.6.1 · st=ND
+        - **12.1.4.6.2** Destilação de modelos de difusão · tipo=MTD · dom=AVA · imp=CPL · nat=TEO,ARQ · lar=12.1.4.6.2 · st=ND
+      - **12.1.4.7** Difusão discreta e para texto · tipo=MTD · dom=FRO · imp=EME · nat=TEO,ARQ · lar=12.1.4.7 · st=ND
+  - **12.2** Modelos de linguagem de grande escala (LLMs) · tipo=ORG · st=ND — Pré-treino, capacidades, raciocínio, modelos de código e famílias de modelos.
+    - **12.2.1** Pré-treino de LLMs · tipo=CNC · dom=INT · imp=CPL · nat=TEO,ARQ · lar=12.2.1 · st=ND
+      - **12.2.1.1** Objetivos de pré-treino (modelagem causal, mascarada, span) · tipo=CNC · dom=INT · imp=CPL · nat=TEO,ARQ · lar=12.2.1.1 · st=ND
+        - **12.2.1.1.1** Modelagem de linguagem causal · tipo=CNC · dom=INT · imp=CPL · nat=TEO,ARQ · lar=12.2.1.1.1 · st=ND
+        - **12.2.1.1.2** Modelagem de linguagem mascarada · tipo=CNC · dom=INT · imp=CPL · nat=TEO,ARQ · lar=12.2.1.1.2 · st=ND
+        - **12.2.1.1.3** Corrupção de spans · tipo=CNC · dom=INT · imp=CPL · nat=TEO,ARQ · lar=12.2.1.1.3 · st=ND
+      - **12.2.1.2** Arquiteturas decoder-only · tipo=CNC · dom=INT · imp=CPL · nat=TEO,ARQ · lar=12.2.1.2 · st=ND
+      - **12.2.1.3** Estabilidade e escalonamento de treino · tipo=CNC · dom=INT · imp=CPL · nat=TEO,ARQ · lar=12.2.1.3 · st=ND
+      - **12.2.1.4** Treino com contexto longo · tipo=CNC · dom=INT · imp=CPL · nat=TEO,ARQ · lar=12.2.1.4 · st=ND
+      - **12.2.1.5** Raciocínio sobre compute ótimo e razão dados-parâmetros · tipo=CNC · dom=INT · imp=CPL · nat=TEO,ARQ · lar=12.2.1.5 · st=ND
+      - **12.2.1.6** Treino contínuo e adaptação de domínio · tipo=CNC · dom=INT · imp=CPL · nat=TEO,ARQ · lar=12.2.1.6 · st=ND
+      - ↪ [→ 7.6.2] Dados para modelos de fundação · relação=PRE · motivo=dados e mixagem de pré-treino têm lar em 7.x
+    - **12.2.2** Capacidades e comportamento de LLMs · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,ARQ · lar=12.2.2 · st=ND
+      - **12.2.2.1** Aprendizado em contexto e few-shot · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,ARQ · lar=12.2.2.1 · st=ND
+      - **12.2.2.2** Memorização e vazamento de treino · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,ARQ · lar=12.2.2.2 · st=ND
+      - **12.2.2.3** Alucinações e factualidade (mecanismos) · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,ARQ · lar=12.2.2.3 · st=ND
+      - **12.2.2.4** Limitações de raciocínio e generalização · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,ARQ · lar=12.2.2.4 · st=ND
+      - ↪ [→ 10.6.4] Leis de escala e fenômenos emergentes · relação=VER · motivo=capacidades emergentes e leis de escala têm lar em 10.x
+    - **12.2.3** Raciocínio e computação em tempo de teste · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,ARQ · lar=12.2.3 · st=ND
+      - **12.2.3.1** Cadeia de pensamento: fundamentos · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,ARQ · lar=12.2.3.1 · st=ND
+      - **12.2.3.2** Modelos de raciocínio e treino por recompensas verificáveis · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,ARQ · lar=12.2.3.2 · st=ND
+      - **12.2.3.3** Escalonamento de computação em tempo de teste · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,ARQ · lar=12.2.3.3 · st=ND
+      - **12.2.3.4** Busca e auto-consistência · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,ARQ · lar=12.2.3.4 · st=ND
+      - **12.2.3.5** Verificadores e modelos de processo · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,ARQ · lar=12.2.3.5 · st=ND
+        - **12.2.3.5.1** Verificadores · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,ARQ · lar=12.2.3.5.1 · st=ND
+        - **12.2.3.5.2** Modelos de recompensa de processo · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,ARQ · lar=12.2.3.5.2 · st=ND
+    - **12.2.4** Modelos de código e matemática · tipo=CNC · dom=INT · imp=CPL · nat=TEO,ARQ · lar=12.2.4 · st=ND
+      - **12.2.4.1** Pré-treino e avaliação de modelos de código · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,ARQ · lar=12.2.4.1 · st=ND
+      - **12.2.4.2** Geração e reparo de programas · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,ARQ · lar=12.2.4.2 · st=ND
+      - **12.2.4.3** Provas formais e matemática com LLMs · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,ARQ · lar=12.2.4.3 · st=ND
+    - **12.2.5** Famílias e ecossistema de modelos · tipo=CNC · dom=BAS · imp=CPL · nat=TEO,ARQ · lar=12.2.5 · st=ND
+      - **12.2.5.1** Modelos proprietários via API versus modelos de pesos abertos · tipo=CNC · dom=BAS · imp=CPL · nat=TEO,ARQ · lar=12.2.5.1 · st=ND
+      - **12.2.5.2** Licenças de modelos e de pesos · tipo=CNC · dom=BAS · imp=CPL · nat=TEO,ARQ · lar=12.2.5.2 · st=ND
+      - **12.2.5.3** Famílias de modelos e linhagem de versões · tipo=CNC · dom=BAS · imp=CPL · nat=TEO,ARQ · lar=12.2.5.3 · st=ND
+      - **12.2.5.4** Modelos pequenos, especializados e sob medida · tipo=CNC · dom=BAS · imp=CPL · nat=TEO,ARQ · lar=12.2.5.4 · st=ND
+    - ↪ [→ 12.3.2] Alinhamento por preferências · relação=VER · motivo=pós-treino e alinhamento em 12.x
+  - **12.3** Pós-treino e alinhamento de modelos · tipo=ORG · st=ND — SFT, preferências, PEFT e destilação.
+    - **12.3.1** Ajuste supervisionado e por instruções · tipo=CNC · dom=INT · imp=CPL · nat=TEO,ARQ · lar=12.3.1 · st=ND
+      - **12.3.1.1** Ajuste fino supervisionado (SFT) · tipo=MTD · dom=INT · imp=CPL · nat=TEO,ARQ · lar=12.3.1.1 · st=ND
+      - **12.3.1.2** Ajuste por instruções e formatos de conversa · tipo=MTD · dom=INT · imp=CPL · nat=TEO,ARQ · lar=12.3.1.2 · st=ND
+      - **12.3.1.3** Curadoria e síntese de dados de instrução · tipo=MTD · dom=INT · imp=CPL · nat=TEO,ARQ · lar=12.3.1.3 · st=ND
+      - **12.3.1.4** Ajuste fino de domínio · tipo=MTD · dom=INT · imp=CPL · nat=TEO,ARQ · lar=12.3.1.4 · st=ND
+    - **12.3.2** Alinhamento por preferências · tipo=CNC · dom=INT · imp=CPL · nat=TEO,ARQ · lar=12.3.2 · st=ND
+      - **12.3.2.1** DPO e otimização direta de preferências · tipo=MTD · dom=INT · imp=CPL · nat=TEO,ARQ · lar=12.3.2.1 · st=ND
+      - **12.3.2.2** RLAIF e IA constitucional · tipo=MTD · dom=INT · imp=CPL · nat=TEO,ARQ · lar=12.3.2.2 · st=ND
+        - **12.3.2.2.1** RLAIF · tipo=MTD · dom=INT · imp=CPL · nat=TEO,ARQ · lar=12.3.2.2.1 · st=ND
+        - **12.3.2.2.2** IA constitucional · tipo=MTD · dom=INT · imp=CPL · nat=TEO,ARQ · lar=12.3.2.2.2 · st=ND
+      - **12.3.2.3** Otimização por recompensas verificáveis (RLVR, GRPO) · tipo=MTD · dom=INT · imp=CPL · nat=TEO,ARQ · lar=12.3.2.3 · st=ND
+        - **12.3.2.3.1** Recompensas verificáveis (RLVR) · tipo=MTD · dom=INT · imp=CPL · nat=TEO,ARQ · lar=12.3.2.3.1 · st=ND
+        - **12.3.2.3.2** GRPO · tipo=MTD · dom=INT · imp=CPL · nat=TEO,ARQ · lar=12.3.2.3.2 · st=ND
+      - **12.3.2.4** Otimização de política em LLMs (PPO, REINFORCE e variantes) · tipo=MTD · dom=INT · imp=CPL · nat=TEO,ARQ · lar=12.3.2.4 · st=ND
+      - **12.3.2.5** Sobreotimização de recompensa · tipo=MTD · dom=INT · imp=CPL · nat=TEO,ARQ · lar=12.3.2.5 · st=ND
+      - **12.3.2.6** RLHF e modelos de recompensa · tipo=MTD · dom=INT · imp=CPL · nat=TEO,ARQ · lar=12.3.2.6 · st=ND
+        - **12.3.2.6.1** Modelos de recompensa de preferência (Bradley–Terry) · tipo=MTD · dom=INT · imp=CPL · nat=TEO,ARQ · lar=12.3.2.6.1 · st=ND
+        - **12.3.2.6.2** Otimização de política com recompensa aprendida · tipo=MTD · dom=INT · imp=CPL · nat=TEO,ARQ · lar=12.3.2.6.2 · st=ND
+        - **12.3.2.6.3** Coleta e qualidade de preferências humanas · tipo=MTD · dom=INT · imp=CPL · nat=TEO,ARQ · lar=12.3.2.6.3 · st=ND
+    - **12.3.3** Ajuste fino eficiente em parâmetros · tipo=CNC · dom=INT · imp=CPL · nat=TEO,ARQ · lar=12.3.3 · st=ND
+      - **12.3.3.1** LoRA e variantes · tipo=MTD · dom=INT · imp=CPL · nat=TEO,ARQ · lar=12.3.3.1 · st=ND
+      - **12.3.3.2** QLoRA · tipo=MTD · dom=INT · imp=CPL · nat=TEO,ARQ · lar=12.3.3.2 · st=ND
+      - **12.3.3.3** Adaptadores e prefix-tuning · tipo=MTD · dom=INT · imp=CPL · nat=TEO,ARQ · lar=12.3.3.3 · st=ND
+        - **12.3.3.3.1** Adaptadores · tipo=MTD · dom=INT · imp=CPL · nat=TEO,ARQ · lar=12.3.3.3.1 · st=ND
+        - **12.3.3.3.2** Prefix-tuning · tipo=MTD · dom=INT · imp=CPL · nat=TEO,ARQ · lar=12.3.3.3.2 · st=ND
+      - **12.3.3.4** Fusão e interpolação de modelos (model merging) · tipo=MTD · dom=INT · imp=CPL · nat=TEO,ARQ · lar=12.3.3.4 · st=ND
+      - **12.3.3.5** Ajuste de prompts contínuos · tipo=MTD · dom=INT · imp=CPL · nat=TEO,ARQ · lar=12.3.3.5 · st=ND
+    - **12.3.4** Destilação e dados sintéticos para LLMs · tipo=CNC · dom=INT · imp=CPL · nat=TEO,ARQ · lar=12.3.4 · st=ND
+      - **12.3.4.1** Destilação de conhecimento para LLMs · tipo=CNC · dom=INT · imp=CPL · nat=TEO,ARQ · lar=12.3.4.1 · st=ND
+      - **12.3.4.2** Dados sintéticos gerados por modelos · tipo=CNC · dom=INT · imp=CPL · nat=TEO,ARQ · lar=12.3.4.2 · st=ND
+      - **12.3.4.3** Colapso de modelos por treino sintético · tipo=CNC · dom=INT · imp=CPL · nat=TEO,ARQ · lar=12.3.4.3 · st=ND
+  - **12.4** Modelos multimodais · tipo=ORG · st=ND — Visão-linguagem, áudio, vídeo e modelos omni.
+    - **12.4.1** Modelos visão-linguagem · tipo=CNC · dom=INT · imp=CPL · nat=TEO,ARQ · lar=12.4.1 · st=ND
+      - **12.4.1.1** Pré-treino contrastivo imagem-texto (CLIP) · tipo=CNC · dom=INT · imp=CPL · nat=TEO,ARQ · lar=12.4.1.1 · st=ND
+      - **12.4.1.2** Modelos de linguagem visuais (VLMs) · tipo=CNC · dom=INT · imp=CPL · nat=TEO,ARQ · lar=12.4.1.2 · st=ND
+      - **12.4.1.3** Perguntas e respostas visuais e legendagem · tipo=CNC · dom=INT · imp=CPL · nat=TEO,ARQ · lar=12.4.1.3 · st=ND
+        - **12.4.1.3.1** Perguntas e respostas visuais · tipo=CNC · dom=INT · imp=CPL · nat=TEO,ARQ · lar=12.4.1.3.1 · st=ND
+        - **12.4.1.3.2** Legendagem de imagens · tipo=CNC · dom=INT · imp=CPL · nat=TEO,ARQ · lar=12.4.1.3.2 · st=ND
+      - **12.4.1.4** Compreensão de documentos e gráficos · tipo=CNC · dom=INT · imp=CPL · nat=TEO,ARQ · lar=12.4.1.4 · st=ND
+      - **12.4.1.5** Alinhamento entre modalidades · tipo=CNC · dom=INT · imp=CPL · nat=TEO,ARQ · lar=12.4.1.5 · st=ND
+    - **12.4.2** Modelos de áudio, vídeo e omni · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,ARQ · lar=12.4.2 · st=ND
+      - **12.4.2.1** Modelos de linguagem de áudio · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,ARQ · lar=12.4.2.1 · st=ND
+      - **12.4.2.2** Modelos de compreensão de vídeo · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,ARQ · lar=12.4.2.2 · st=ND
+      - **12.4.2.3** Modelos any-to-any e omnimodais · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,ARQ · lar=12.4.2.3 · st=ND
+      - **12.4.2.4** Tokenização de modalidades contínuas · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,ARQ · lar=12.4.2.4 · st=ND
+  - **12.5** Geração de imagem, vídeo, áudio e 3D · tipo=ORG · st=ND — Geração de mídia por modelos generativos.
+    - **12.5.1** Imagem · tipo=CNC · dom=INT · imp=CPL · nat=TEO,ARQ · lar=12.5.1 · st=ND
+      - **12.5.1.1** Texto para imagem com difusão latente · tipo=CNC · dom=INT · imp=CPL · nat=TEO,ARQ · lar=12.5.1.1 · st=ND
+      - **12.5.1.2** Transformers de difusão (DiT) · tipo=CNC · dom=INT · imp=CPL · nat=TEO,ARQ · lar=12.5.1.2 · st=ND
+      - **12.5.1.3** Controle e condicionamento (ControlNet, adaptadores) · tipo=CNC · dom=INT · imp=CPL · nat=TEO,ARQ · lar=12.5.1.3 · st=ND
+      - **12.5.1.4** Edição e restauração de imagens · tipo=CNC · dom=INT · imp=CPL · nat=TEO,ARQ · lar=12.5.1.4 · st=ND
+      - **12.5.1.5** Personalização (DreamBooth, LoRA de imagem) · tipo=CNC · dom=INT · imp=CPL · nat=TEO,ARQ · lar=12.5.1.5 · st=ND
+    - **12.5.2** Vídeo e 3D · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,ARQ · lar=12.5.2 · st=ND
+      - **12.5.2.1** Geração de vídeo com difusão · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,ARQ · lar=12.5.2.1 · st=ND
+      - **12.5.2.2** Geração e reconstrução 3D generativa · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,ARQ · lar=12.5.2.2 · st=ND
+        - **12.5.2.2.1** Geração 3D · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,ARQ · lar=12.5.2.2.1 · st=ND
+        - **12.5.2.2.2** Reconstrução 3D neural · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,ARQ · lar=12.5.2.2.2 · st=ND
+      - ↪ [→ 11.6.3] Dreamer e modelos de mundo latentes · relação=VER · motivo=modelos de mundo têm lar em 11.x
+    - **12.5.3** Áudio e música generativos · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,ARQ · lar=12.5.3 · st=ND
+      - **12.5.3.1** Síntese de áudio neural · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,ARQ · lar=12.5.3.1 · st=ND
+      - **12.5.3.2** Geração de música · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,ARQ · lar=12.5.3.2 · st=ND
+      - ↪ [→ 15.2.1.3] Codecs neurais de áudio · relação=VER · motivo=codecs neurais de áudio têm lar em 15.x
+  - **12.6** Bibliotecas de IA generativa · tipo=ORG · st=ND — Hugging Face e ferramentas de ajuste fino como tecnologias.
+    - **12.6.1** Hugging Face Transformers · tipo=TCN · dom=INT · imp=CPL · nat=PRG,PRT · lar=12.6.1 · st=ND · mat=CON · ver=NV
+    - **12.6.2** Hugging Face Datasets e Tokenizers · tipo=TCN · dom=INT · imp=CPL · nat=PRG,PRT · lar=12.6.2 · st=ND · mat=CON · ver=NV
+    - **12.6.3** Hugging Face PEFT · tipo=TCN · dom=INT · imp=CPL · nat=PRG,PRT · lar=12.6.3 · st=ND · mat=CON · ver=NV
+    - **12.6.4** Hugging Face TRL · tipo=TCN · dom=INT · imp=CPL · nat=PRG,PRT · lar=12.6.4 · st=ND · mat=CON · ver=NV
+    - **12.6.5** Hugging Face Accelerate · tipo=TCN · dom=INT · imp=CPL · nat=PRG,PRT · lar=12.6.5 · st=ND · mat=CON · ver=NV
+    - **12.6.6** Hugging Face Diffusers · tipo=TCN · dom=INT · imp=CPL · nat=PRG,PRT · lar=12.6.6 · st=ND · mat=CON · ver=NV
+    - **12.6.7** Sentence-Transformers · tipo=TCN · dom=INT · imp=CPL · nat=PRG,PRT · lar=12.6.7 · st=ND · mat=CON · ver=NV
+    - **12.6.8** Unsloth · tipo=TCN · dom=INT · imp=CPL · nat=PRG,PRT · lar=12.6.8 · st=ND · mat=EME · ver=NV
+    - **12.6.9** Axolotl · tipo=TCN · dom=INT · imp=CPL · nat=PRG,PRT · lar=12.6.9 · st=ND · mat=EME · ver=NV
+    - **12.6.10** torchtune · tipo=TCN · dom=INT · imp=CPL · nat=PRG,PRT · lar=12.6.10 · st=ND · mat=EME · ver=NV
+    - **12.6.11** LLaMA-Factory · tipo=TCN · dom=INT · imp=CPL · nat=PRG,PRT · lar=12.6.11 · st=ND · mat=EME · ver=NV
+
+## 13.0 Processamento de linguagem natural
+
+- **13.0** Processamento de linguagem natural · tipo=ORG · st=ND — Linguística computacional, representação de texto e tarefas clássicas e modernas de NLP. LLMs ficam em 12.0 e busca em 17.0.
+  - **13.1** Fundamentos linguísticos e de corpora · tipo=ORG · st=ND — Níveis de análise linguística, corpora e anotação.
+    - **13.1.1** Níveis de análise linguística · tipo=CNC · dom=BAS · imp=CPL · nat=TEO,PRT · lar=13.1.1 · st=ND
+      - **13.1.1.1** Fonologia e morfologia · tipo=CNC · dom=BAS · imp=CPL · nat=TEO,PRT · lar=13.1.1.1 · st=ND
+      - **13.1.1.2** Sintaxe e gramáticas · tipo=CNC · dom=BAS · imp=CPL · nat=TEO,PRT · lar=13.1.1.2 · st=ND
+      - **13.1.1.3** Semântica e pragmática · tipo=CNC · dom=BAS · imp=CPL · nat=TEO,PRT · lar=13.1.1.3 · st=ND
+      - **13.1.1.4** Discurso e correferência · tipo=CNC · dom=BAS · imp=CPL · nat=TEO,PRT · lar=13.1.1.4 · st=ND
+    - **13.1.2** Corpora e anotação · tipo=CNC · dom=BAS · imp=CPL · nat=TEO,PRT · lar=13.1.2 · st=ND
+      - **13.1.2.1** Linguística de corpus · tipo=CNC · dom=BAS · imp=CPL · nat=TEO,PRT · lar=13.1.2.1 · st=ND
+      - **13.1.2.2** Esquemas de anotação (Universal Dependencies) · tipo=CNC · dom=BAS · imp=CPL · nat=TEO,PRT · lar=13.1.2.2 · st=ND
+      - **13.1.2.3** Qualidade de anotação e concordância · tipo=CNC · dom=BAS · imp=CPL · nat=TEO,PRT · lar=13.1.2.3 · st=ND
+  - **13.2** Representação de texto · tipo=ORG · st=ND — Tokenização, normalização e embeddings de palavras.
+    - **13.2.1** Tokenização e normalização · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=13.2.1 · st=ND
+      - **13.2.1.1** Normalização Unicode e pré-processamento · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=13.2.1.1 · st=ND
+      - **13.2.1.2** BPE, WordPiece e Unigram · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=13.2.1.2 · st=ND
+        - **13.2.1.2.1** BPE · tipo=MTD · dom=INT · imp=CPL · nat=TEO,PRT · lar=13.2.1.2.1 · st=ND
+        - **13.2.1.2.2** WordPiece · tipo=MTD · dom=INT · imp=CPL · nat=TEO,PRT · lar=13.2.1.2.2 · st=ND
+        - **13.2.1.2.3** Unigram · tipo=MTD · dom=INT · imp=CPL · nat=TEO,PRT · lar=13.2.1.2.3 · st=ND
+      - **13.2.1.3** Tokenização em nível de byte · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=13.2.1.3 · st=ND
+      - **13.2.1.4** Modelos sem tokenizador · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=13.2.1.4 · st=ND
+      - **13.2.1.5** Tokenização para línguas morfologicamente ricas e código · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=13.2.1.5 · st=ND
+        - **13.2.1.5.1** Tokenização para línguas morfologicamente ricas · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=13.2.1.5.1 · st=ND
+        - **13.2.1.5.2** Tokenização de código · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=13.2.1.5.2 · st=ND
+    - **13.2.2** Representações clássicas e embeddings de palavras · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=13.2.2 · st=ND
+      - **13.2.2.1** Bag-of-words e TF-IDF · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=13.2.2.1 · st=ND
+      - **13.2.2.2** word2vec, GloVe e fastText · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=13.2.2.2 · st=ND
+        - **13.2.2.2.1** word2vec · tipo=MTD · dom=INT · imp=CPL · nat=TEO,PRT · lar=13.2.2.2.1 · st=ND
+        - **13.2.2.2.2** GloVe · tipo=MTD · dom=INT · imp=CPL · nat=TEO,PRT · lar=13.2.2.2.2 · st=ND
+        - **13.2.2.2.3** fastText · tipo=MTD · dom=INT · imp=CPL · nat=TEO,PRT · lar=13.2.2.2.3 · st=ND
+      - **13.2.2.3** Embeddings contextuais · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=13.2.2.3 · st=ND
+      - ↪ [→ 17.2.2.1] Embeddings de texto e de documentos · relação=VER · motivo=embeddings de sentenças e documentos têm lar em 17.x
+  - **13.3** Modelos de linguagem · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=13.3 · st=ND
+    - **13.3.1** N-gramas e suavização · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=13.3.1 · st=ND
+    - **13.3.2** Modelos de linguagem neurais · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=13.3.2 · st=ND
+    - **13.3.3** Avaliação por perplexidade · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=13.3.3 · st=ND
+  - **13.4** Tarefas de NLP · tipo=ORG · st=ND — Análise estrutural, classificação, inferência, geração e tradução.
+    - **13.4.1** Análise estrutural e semântica · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=13.4.1 · st=ND
+      - **13.4.1.1** Etiquetagem morfossintática e análise de dependências · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=13.4.1.1 · st=ND
+        - **13.4.1.1.1** Etiquetagem morfossintática (POS) · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=13.4.1.1.1 · st=ND
+        - **13.4.1.1.2** Análise de dependências · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=13.4.1.1.2 · st=ND
+      - **13.4.1.2** Reconhecimento de entidades nomeadas · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=13.4.1.2 · st=ND
+      - **13.4.1.3** Extração de informação e de relações · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=13.4.1.3 · st=ND
+      - **13.4.1.4** Resolução de correferência · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=13.4.1.4 · st=ND
+      - **13.4.1.5** Papéis semânticos e análise semântica · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=13.4.1.5 · st=ND
+      - **13.4.1.6** Text-to-SQL e semantic parsing · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=13.4.1.6 · st=ND
+        - **13.4.1.6.1** Semantic parsing · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=13.4.1.6.1 · st=ND
+        - **13.4.1.6.2** Text-to-SQL · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=13.4.1.6.2 · st=ND
+    - **13.4.2** Classificação e inferência · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=13.4.2 · st=ND
+      - **13.4.2.1** Classificação de texto · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=13.4.2.1 · st=ND
+      - **13.4.2.2** Análise de sentimento · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=13.4.2.2 · st=ND
+      - **13.4.2.3** Inferência em linguagem natural (NLI) · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=13.4.2.3 · st=ND
+      - **13.4.2.4** Detecção de tópicos e agrupamento de documentos · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=13.4.2.4 · st=ND
+    - **13.4.3** Geração e compreensão de linguagem · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=13.4.3 · st=ND
+      - **13.4.3.1** Tradução automática · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=13.4.3.1 · st=ND
+      - **13.4.3.2** Sumarização · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=13.4.3.2 · st=ND
+      - **13.4.3.3** Perguntas e respostas · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=13.4.3.3 · st=ND
+      - **13.4.3.4** Sistemas de diálogo · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=13.4.3.4 · st=ND
+      - **13.4.3.5** Simplificação e paráfrase · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=13.4.3.5 · st=ND
+      - **13.4.3.6** Revisão e correção gramatical · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=13.4.3.6 · st=ND
+  - **13.5** NLP multilíngue e de poucos recursos · tipo=ORG · st=ND — Multilinguismo e processamento de português.
+    - **13.5.1** Multilinguismo · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=13.5.1 · st=ND
+      - **13.5.1.1** Transferência entre línguas · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=13.5.1.1 · st=ND
+      - **13.5.1.2** Modelos multilíngues · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=13.5.1.2 · st=ND
+      - **13.5.1.3** Línguas de poucos recursos · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=13.5.1.3 · st=ND
+      - **13.5.1.4** Dialetos, variação e mudança de código · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=13.5.1.4 · st=ND
+        - **13.5.1.4.1** Dialetos e variação · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=13.5.1.4.1 · st=ND
+        - **13.5.1.4.2** Mudança de código · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=13.5.1.4.2 · st=ND
+    - **13.5.2** Processamento de português · tipo=CNC · dom=BAS · imp=CPL · nat=TEO,PRT · lar=13.5.2 · st=ND
+      - **13.5.2.1** Recursos e corpora do português · tipo=CNC · dom=BAS · imp=CPL · nat=TEO,PRT · lar=13.5.2.1 · st=ND
+      - **13.5.2.2** Variação do português brasileiro · tipo=CNC · dom=BAS · imp=CPL · nat=TEO,PRT · lar=13.5.2.2 · st=ND
+      - **13.5.2.3** Avaliação de modelos em português · tipo=CNC · dom=BAS · imp=CPL · nat=TEO,PRT · lar=13.5.2.3 · st=ND
+  - **13.6** Ferramentas de NLP · tipo=ORG · st=ND — spaCy, NLTK e outras bibliotecas de NLP.
+    - **13.6.1** spaCy · tipo=TCN · dom=BAS · imp=CPL · nat=PRG,PRT · lar=13.6.1 · st=ND · mat=CON · ver=NV
+    - **13.6.2** NLTK · tipo=TCN · dom=BAS · imp=CPL · nat=PRG,PRT · lar=13.6.2 · st=ND · mat=CON · ver=NV
+    - **13.6.3** Gensim · tipo=TCN · dom=BAS · imp=CPL · nat=PRG,PRT · lar=13.6.3 · st=ND · mat=CON · ver=NV
+    - **13.6.4** Stanza · tipo=TCN · dom=BAS · imp=CPL · nat=PRG,PRT · lar=13.6.4 · st=ND · mat=CON · ver=NV
+    - **13.6.5** fastText (biblioteca) · tipo=TCN · dom=BAS · imp=CPL · nat=PRG,PRT · lar=13.6.5 · st=ND · mat=CON · ver=NV
+
+## 14.0 Visão computacional
+
+- **14.0** Visão computacional · tipo=ORG · st=ND — Percepção visual: geometria, tarefas de imagem e vídeo, 3D e modelos de visão. Modelos generativos ficam em 12.0.
+  - **14.1** Fundamentos de imagem e geometria · tipo=ORG · st=ND — Formação de imagens, processamento clássico e geometria multi-vista.
+    - **14.1.1** Formação e processamento de imagens · tipo=CNC · dom=BAS · imp=FUN · nat=TEO,PRT · lar=14.1.1 · st=ND
+      - **14.1.1.1** Câmeras, óptica e modelo pinhole · tipo=CNC · dom=BAS · imp=FUN · nat=TEO,PRT · lar=14.1.1.1 · st=ND
+      - **14.1.1.2** Espaços de cor · tipo=CNC · dom=BAS · imp=FUN · nat=TEO,PRT · lar=14.1.1.2 · st=ND
+      - **14.1.1.3** Filtragem, bordas e morfologia · tipo=CNC · dom=BAS · imp=FUN · nat=TEO,PRT · lar=14.1.1.3 · st=ND
+        - **14.1.1.3.1** Filtragem de imagens · tipo=CNC · dom=BAS · imp=FUN · nat=TEO,PRT · lar=14.1.1.3.1 · st=ND
+        - **14.1.1.3.2** Detecção de bordas · tipo=CNC · dom=BAS · imp=FUN · nat=TEO,PRT · lar=14.1.1.3.2 · st=ND
+        - **14.1.1.3.3** Morfologia matemática · tipo=CNC · dom=BAS · imp=FUN · nat=TEO,PRT · lar=14.1.1.3.3 · st=ND
+      - **14.1.1.4** Histogramas e transformações de intensidade · tipo=CNC · dom=BAS · imp=FUN · nat=TEO,PRT · lar=14.1.1.4 · st=ND
+      - **14.1.1.5** Features clássicas (SIFT, HOG, ORB) · tipo=CNC · dom=BAS · imp=FUN · nat=TEO,PRT · lar=14.1.1.5 · st=ND
+        - **14.1.1.5.1** SIFT · tipo=MTD · dom=BAS · imp=FUN · nat=TEO,PRT · lar=14.1.1.5.1 · st=ND
+        - **14.1.1.5.2** HOG · tipo=MTD · dom=BAS · imp=FUN · nat=TEO,PRT · lar=14.1.1.5.2 · st=ND
+        - **14.1.1.5.3** ORB · tipo=MTD · dom=BAS · imp=FUN · nat=TEO,PRT · lar=14.1.1.5.3 · st=ND
+    - **14.1.2** Geometria multi-vista · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,PRT · lar=14.1.2 · st=ND
+      - **14.1.2.1** Calibração de câmeras e homografias · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,PRT · lar=14.1.2.1 · st=ND
+        - **14.1.2.1.1** Calibração de câmeras · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,PRT · lar=14.1.2.1.1 · st=ND
+        - **14.1.2.1.2** Homografias · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,PRT · lar=14.1.2.1.2 · st=ND
+      - **14.1.2.2** Geometria epipolar e estéreo · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,PRT · lar=14.1.2.2 · st=ND
+      - **14.1.2.3** Estrutura a partir de movimento (SfM) · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,PRT · lar=14.1.2.3 · st=ND
+      - **14.1.2.4** Otimização por bundle adjustment · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,PRT · lar=14.1.2.4 · st=ND
+  - **14.2** Tarefas de visão computacional · tipo=ORG · st=ND — Reconhecimento, análise densa, documentos e inspeção visual.
+    - **14.2.1** Reconhecimento · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=14.2.1 · st=ND
+      - **14.2.1.1** Classificação de imagens · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=14.2.1.1 · st=ND
+      - **14.2.1.2** Segmentação semântica, de instâncias e panóptica · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=14.2.1.2 · st=ND
+        - **14.2.1.2.1** Segmentação semântica · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=14.2.1.2.1 · st=ND
+        - **14.2.1.2.2** Segmentação de instâncias · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=14.2.1.2.2 · st=ND
+        - **14.2.1.2.3** Segmentação panóptica · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=14.2.1.2.3 · st=ND
+      - **14.2.1.3** Segmentação promptável (SAM) · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=14.2.1.3 · st=ND
+      - **14.2.1.4** Estimação de pose · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=14.2.1.4 · st=ND
+      - **14.2.1.5** Reconhecimento facial e biometria · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=14.2.1.5 · st=ND
+      - **14.2.1.6** Re-identificação · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=14.2.1.6 · st=ND
+      - **14.2.1.7** Detecção de objetos (R-CNN, YOLO, DETR) · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=14.2.1.7 · st=ND
+        - **14.2.1.7.1** R-CNN e detectores de duas etapas · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=14.2.1.7.1 · st=ND
+        - **14.2.1.7.2** YOLO e detectores de uma etapa · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=14.2.1.7.2 · st=ND
+        - **14.2.1.7.3** DETR e detectores baseados em Transformers · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=14.2.1.7.3 · st=ND
+        - **14.2.1.7.4** Métricas e pós-processamento de detecção (NMS) · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=14.2.1.7.4 · st=ND
+    - **14.2.2** Análise densa e de movimento · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=14.2.2 · st=ND
+      - **14.2.2.1** Estimação de profundidade · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=14.2.2.1 · st=ND
+      - **14.2.2.2** Fluxo óptico · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=14.2.2.2 · st=ND
+      - **14.2.2.3** Rastreamento de objetos · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=14.2.2.3 · st=ND
+        - **14.2.2.3.1** Rastreamento de objeto único · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=14.2.2.3.1 · st=ND
+        - **14.2.2.3.2** Rastreamento de múltiplos objetos · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=14.2.2.3.2 · st=ND
+      - **14.2.2.4** Reconhecimento de ações em vídeo · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=14.2.2.4 · st=ND
+    - **14.2.3** Documentos e texto em imagens · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=14.2.3 · st=ND
+      - **14.2.3.1** OCR e detecção de texto · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=14.2.3.1 · st=ND
+      - **14.2.3.2** Análise de layout de documentos · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=14.2.3.2 · st=ND
+    - **14.2.4** Inspeção visual e anomalias · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=14.2.4 · st=ND
+      - **14.2.4.1** Detecção de defeitos · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=14.2.4.1 · st=ND
+      - **14.2.4.2** Detecção visual de anomalias sem supervisão · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=14.2.4.2 · st=ND
+  - **14.3** Visão 3D e renderização neural · tipo=ORG · st=ND — Reconstrução 3D, NeRF, splatting, mapeamento e localização visual.
+    - **14.3.1** Reconstrução e representação 3D · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,PRT · lar=14.3.1 · st=ND
+      - **14.3.1.1** Campos de radiância neurais (NeRF) · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,PRT · lar=14.3.1.1 · st=ND
+      - **14.3.1.2** Splatting de gaussianas 3D · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,PRT · lar=14.3.1.2 · st=ND
+      - **14.3.1.3** Nuvens de pontos e malhas · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,PRT · lar=14.3.1.3 · st=ND
+        - **14.3.1.3.1** Nuvens de pontos · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,PRT · lar=14.3.1.3.1 · st=ND
+        - **14.3.1.3.2** Malhas em visão 3D · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,PRT · lar=14.3.1.3.2 · st=ND
+      - **14.3.1.4** Estimação de profundidade monocular 3D · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,PRT · lar=14.3.1.4 · st=ND
+    - **14.3.2** Mapeamento e localização visual · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,PRT · lar=14.3.2 · st=ND
+      - **14.3.2.1** SLAM visual · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,PRT · lar=14.3.2.1 · st=ND
+      - **14.3.2.2** Percepção com LiDAR · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,PRT · lar=14.3.2.2 · st=ND
+      - **14.3.2.3** Fusão de sensores para percepção · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,PRT · lar=14.3.2.3 · st=ND
+  - **14.4** Backbones e pré-treino visual · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,PRT · lar=14.4 · st=ND
+    - **14.4.1** Vision Transformers pré-treinados e DINO · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,PRT · lar=14.4.1 · st=ND
+    - **14.4.2** Pré-treino multimodal para visão · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,PRT · lar=14.4.2 · st=ND
+    - **14.4.3** Adaptação e fine-tuning de backbones · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,PRT · lar=14.4.3 · st=ND
+  - **14.5** Ferramentas de visão computacional · tipo=ORG · st=ND — OpenCV, torchvision e demais bibliotecas de visão.
+    - **14.5.1** OpenCV · tipo=TCN · dom=BAS · imp=FUN · nat=PRG,PRT · lar=14.5.1 · st=ND · mat=CON · ver=NV
+    - **14.5.2** torchvision · tipo=TCN · dom=BAS · imp=FUN · nat=PRG,PRT · lar=14.5.2 · st=ND · mat=CON · ver=NV
+    - **14.5.3** scikit-image · tipo=TCN · dom=BAS · imp=CPL · nat=PRG,PRT · lar=14.5.3 · st=ND · mat=CON · ver=NV
+    - **14.5.4** Pillow · tipo=TCN · dom=BAS · imp=CPL · nat=PRG,PRT · lar=14.5.4 · st=ND · mat=CON · ver=NV
+    - **14.5.5** Albumentations · tipo=TCN · dom=BAS · imp=CPL · nat=PRG,PRT · lar=14.5.5 · st=ND · mat=CON · ver=NV
+    - **14.5.6** Detectron2 · tipo=TCN · dom=BAS · imp=CPL · nat=PRG,PRT · lar=14.5.6 · st=ND · mat=CON · ver=NV
+    - **14.5.7** MMDetection · tipo=TCN · dom=BAS · imp=CPL · nat=PRG,PRT · lar=14.5.7 · st=ND · mat=CON · ver=NV
+    - **14.5.8** Ultralytics YOLO · tipo=TCN · dom=BAS · imp=CPL · nat=PRG,PRT · lar=14.5.8 · st=ND · mat=CON · ver=NV
+    - **14.5.9** Kornia · tipo=TCN · dom=BAS · imp=CPL · nat=PRG,PRT · lar=14.5.9 · st=ND · mat=CON · ver=NV
+    - **14.5.10** Open3D · tipo=TCN · dom=BAS · imp=CPL · nat=PRG,PRT · lar=14.5.10 · st=ND · mat=CON · ver=NV
+    - **14.5.11** COLMAP · tipo=TCN · dom=BAS · imp=CPL · nat=PRG,PRT · lar=14.5.11 · st=ND · mat=CON · ver=NV
+  - **14.6** Computação gráfica e renderização · tipo=ORG · st=ND — Síntese de imagens a partir de modelos 3D; base de renderização diferenciável, simulação e dados sintéticos. Reconstrução 3D a partir de imagens fica em 14.x (visão 3D).
+    - **14.6.1** Fundamentos de computação gráfica · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=14.6.1 · st=ND
+      - **14.6.1.1** Pipeline de rasterização e shaders · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=14.6.1.1 · st=ND
+      - **14.6.1.2** Ray tracing e path tracing · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=14.6.1.2 · st=ND
+      - **14.6.1.3** Modelos de iluminação e materiais físicos (PBR) · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=14.6.1.3 · st=ND
+      - **14.6.1.4** Representações de geometria (malhas, SDFs, voxels) · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=14.6.1.4 · st=ND
+        - **14.6.1.4.1** Malhas como representação de geometria · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=14.6.1.4.1 · st=ND
+        - **14.6.1.4.2** Campos de distância com sinal (SDFs) · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=14.6.1.4.2 · st=ND
+        - **14.6.1.4.3** Voxels · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=14.6.1.4.3 · st=ND
+      - **14.6.1.5** Animação e cinemática gráfica · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=14.6.1.5 · st=ND
+    - **14.6.2** Renderização diferenciável e dados sintéticos · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,PRT · lar=14.6.2 · st=ND
+      - **14.6.2.1** Renderização diferenciável · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,PRT · lar=14.6.2.1 · st=ND
+      - **14.6.2.2** Geração de dados sintéticos por simulação gráfica · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,PRT · lar=14.6.2.2 · st=ND
+      - **14.6.2.3** Randomização de domínio em renderização · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,PRT · lar=14.6.2.3 · st=ND
+    - **14.6.3** Ferramentas de computação gráfica · tipo=ORG · st=ND
+      - **14.6.3.1** Blender · tipo=TCN · dom=INT · imp=CPL · nat=PRG,PRT · lar=14.6.3.1 · st=ND · mat=CON · ver=NV
+      - **14.6.3.2** Unity · tipo=TCN · dom=INT · imp=CPL · nat=PRG,PRT · lar=14.6.3.2 · st=ND · mat=CON · ver=NV
+      - **14.6.3.3** Unreal Engine · tipo=TCN · dom=INT · imp=CPL · nat=PRG,PRT · lar=14.6.3.3 · st=ND · mat=CON · ver=NV
+      - **14.6.3.4** OpenUSD · tipo=TCN · dom=INT · imp=CPL · nat=PRG,PRT · lar=14.6.3.4 · st=ND · mat=CON · ver=NV
+
+## 15.0 Áudio, fala e processamento de sinais
+
+- **15.0** Áudio, fala e processamento de sinais · tipo=ORG · st=ND — Sinais, áudio, fala e música. Fundamentos de Fourier ficam em 1.x.
+  - **15.1** Sinais e sistemas · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=15.1 · st=ND
+    - **15.1.1** Sinais e sistemas discretos · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=15.1.1 · st=ND
+      - **15.1.1.1** Sinais discretos · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=15.1.1.1 · st=ND
+      - **15.1.1.2** Sistemas discretos · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=15.1.1.2 · st=ND
+    - **15.1.2** Filtros FIR e IIR · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=15.1.2 · st=ND
+      - **15.1.2.1** Filtros FIR · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=15.1.2.1 · st=ND
+      - **15.1.2.2** Filtros IIR · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=15.1.2.2 · st=ND
+    - **15.1.3** Transformada de Fourier de curto prazo (STFT) · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=15.1.3 · st=ND
+    - **15.1.4** Processamento estatístico de sinais · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=15.1.4 · st=ND
+    - **15.1.5** Estimação espectral · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=15.1.5 · st=ND
+  - **15.2** Áudio e acústica · tipo=ORG · st=ND — Representações e tarefas de áudio.
+    - **15.2.1** Representações de áudio · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=15.2.1 · st=ND
+      - **15.2.1.1** Espectrogramas e mel-espectrogramas · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=15.2.1.1 · st=ND
+      - **15.2.1.2** MFCC e características acústicas · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=15.2.1.2 · st=ND
+      - **15.2.1.3** Codecs neurais de áudio · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=15.2.1.3 · st=ND
+      - **15.2.1.4** Psicoacústica · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=15.2.1.4 · st=ND
+    - **15.2.2** Tarefas de áudio · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=15.2.2 · st=ND
+      - **15.2.2.1** Classificação de eventos sonoros · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=15.2.2.1 · st=ND
+      - **15.2.2.2** Separação de fontes · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=15.2.2.2 · st=ND
+      - **15.2.2.3** Recuperação de informação musical (MIR) · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=15.2.2.3 · st=ND
+  - **15.3** Reconhecimento e síntese de fala · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=15.3 · st=ND
+    - **15.3.1** Reconhecimento automático de fala (ASR) · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=15.3.1 · st=ND
+      - **15.3.1.1** ASR com CTC · tipo=MTD · dom=INT · imp=CPL · nat=TEO,PRT · lar=15.3.1.1 · st=ND
+      - **15.3.1.2** ASR com RNN-T (transducer) · tipo=MTD · dom=INT · imp=CPL · nat=TEO,PRT · lar=15.3.1.2 · st=ND
+      - **15.3.1.3** ASR baseado em atenção · tipo=MTD · dom=INT · imp=CPL · nat=TEO,PRT · lar=15.3.1.3 · st=ND
+    - **15.3.2** Síntese de fala (TTS) e vocoders neurais · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=15.3.2 · st=ND
+      - **15.3.2.1** Síntese de fala (TTS) · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=15.3.2.1 · st=ND
+      - **15.3.2.2** Vocoders neurais · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=15.3.2.2 · st=ND
+    - **15.3.3** Conversão de voz · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=15.3.3 · st=ND
+    - **15.3.4** Diarização de locutor · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=15.3.4 · st=ND
+    - **15.3.5** Verificação de locutor · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=15.3.5 · st=ND
+    - **15.3.6** Compreensão de linguagem falada · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=15.3.6 · st=ND
+    - **15.3.7** Tradução de fala · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=15.3.7 · st=ND
+  - **15.4** Ferramentas de áudio e fala · tipo=ORG · st=ND — librosa, torchaudio, ESPnet e relacionadas.
+    - **15.4.1** librosa · tipo=TCN · dom=INT · imp=CPL · nat=PRG,PRT · lar=15.4.1 · st=ND · mat=CON · ver=NV
+    - **15.4.2** torchaudio · tipo=TCN · dom=INT · imp=CPL · nat=PRG,PRT · lar=15.4.2 · st=ND · mat=CON · ver=NV
+    - **15.4.3** ESPnet · tipo=TCN · dom=INT · imp=CPL · nat=PRG,PRT · lar=15.4.3 · st=ND · mat=CON · ver=NV
+    - **15.4.4** SpeechBrain · tipo=TCN · dom=INT · imp=CPL · nat=PRG,PRT · lar=15.4.4 · st=ND · mat=CON · ver=NV
+    - **15.4.5** FFmpeg · tipo=TCN · dom=INT · imp=CPL · nat=PRG,PRT · lar=15.4.5 · st=ND · mat=CON · ver=NV
+    - **15.4.6** Kaldi · tipo=TCN · dom=INT · imp=ESP · nat=PRG,PRT · lar=15.4.6 · st=ND · mat=LEG · ver=NV
+
+## 16.0 Séries temporais, grafos, dados tabulares e demais modalidades
+
+- **16.0** Séries temporais, grafos, dados tabulares e demais modalidades · tipo=ORG · st=ND — Aprendizado em dados temporais, relacionais, tabulares e espaciais. Estatística clássica de séries fica em 2.x.
+  - **16.1** Séries temporais e previsão com ML · tipo=ORG · st=ND — Previsão, avaliação temporal e ferramentas.
+    - **16.1.1** Previsão e modelagem temporal · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=16.1.1 · st=ND
+      - **16.1.1.1** Previsão com ML e redes profundas (TCN, Transformers) · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=16.1.1.1 · st=ND
+        - **16.1.1.1.1** Previsão com ML clássico e atributos defasados · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=16.1.1.1.1 · st=ND
+        - **16.1.1.1.2** Previsão com redes profundas · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=16.1.1.1.2 · st=ND
+      - **16.1.1.2** Previsão probabilística · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=16.1.1.2 · st=ND
+      - **16.1.1.3** Previsão hierárquica e de demanda · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=16.1.1.3 · st=ND
+      - **16.1.1.4** Detecção de anomalias em séries · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=16.1.1.4 · st=ND
+      - **16.1.1.5** Modelos de fundação para séries temporais · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=16.1.1.5 · st=ND
+    - **16.1.2** Avaliação temporal · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=16.1.2 · st=ND
+      - **16.1.2.1** Validação walk-forward e backtesting · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=16.1.2.1 · st=ND
+      - **16.1.2.2** Engenharia de atributos temporais · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=16.1.2.2 · st=ND
+      - **16.1.2.3** Vazamento temporal · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=16.1.2.3 · st=ND
+    - **16.1.3** Ferramentas de séries temporais · tipo=ORG · st=ND
+      - **16.1.3.1** Prophet · tipo=TCN · dom=INT · imp=CPL · nat=PRG,PRT · lar=16.1.3.1 · st=ND · mat=CON · ver=NV
+      - **16.1.3.2** statsforecast e NeuralForecast · tipo=TCN · dom=INT · imp=CPL · nat=PRG,PRT · lar=16.1.3.2 · st=ND · mat=CON · ver=NV
+      - **16.1.3.3** sktime · tipo=TCN · dom=INT · imp=CPL · nat=PRG,PRT · lar=16.1.3.3 · st=ND · mat=CON · ver=NV
+      - **16.1.3.4** Darts · tipo=TCN · dom=INT · imp=CPL · nat=PRG,PRT · lar=16.1.3.4 · st=ND · mat=CON · ver=NV
+      - **16.1.3.5** GluonTS · tipo=TCN · dom=INT · imp=CPL · nat=PRG,PRT · lar=16.1.3.5 · st=ND · mat=CON · ver=NV
+      - **16.1.3.6** tsfresh · tipo=TCN · dom=INT · imp=CPL · nat=PRG,PRT · lar=16.1.3.6 · st=ND · mat=CON · ver=NV
+    - ↪ [→ 2.5.5] Séries temporais: abordagem estatística · relação=VER · motivo=séries temporais: abordagem estatística em 2.x
+  - **16.2** Aprendizado em grafos e redes · tipo=ORG · st=ND — Tarefas em grafos, ciência de redes, ferramentas e escalabilidade.
+    - **16.2.1** Tarefas em grafos · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=16.2.1 · st=ND
+      - **16.2.1.1** Classificação de nós, de arestas e de grafos · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=16.2.1.1 · st=ND
+        - **16.2.1.1.1** Classificação de nós · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=16.2.1.1.1 · st=ND
+        - **16.2.1.1.2** Classificação de arestas · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=16.2.1.1.2 · st=ND
+        - **16.2.1.1.3** Classificação de grafos · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=16.2.1.1.3 · st=ND
+      - **16.2.1.2** Predição de links e embeddings de grafos de conhecimento · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=16.2.1.2 · st=ND
+        - **16.2.1.2.1** Predição de links · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=16.2.1.2.1 · st=ND
+        - **16.2.1.2.2** Embeddings de grafos de conhecimento · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=16.2.1.2.2 · st=ND
+      - **16.2.1.3** Detecção de comunidades · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=16.2.1.3 · st=ND
+      - **16.2.1.4** Grafos temporais e dinâmicos · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=16.2.1.4 · st=ND
+      - **16.2.1.5** Geração de grafos · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=16.2.1.5 · st=ND
+      - **16.2.1.6** Modelos de fundação para grafos · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=16.2.1.6 · st=ND
+    - **16.2.2** Ciência de redes · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=16.2.2 · st=ND
+      - **16.2.2.1** Centralidade e estrutura de redes · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=16.2.2.1 · st=ND
+      - **16.2.2.2** Difusão e propagação em redes · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=16.2.2.2 · st=ND
+      - **16.2.2.3** Redes de mundo pequeno e livres de escala · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=16.2.2.3 · st=ND
+    - **16.2.3** Ferramentas de grafos · tipo=ORG · st=ND
+      - **16.2.3.1** PyTorch Geometric · tipo=TCN · dom=INT · imp=CPL · nat=PRG,PRT · lar=16.2.3.1 · st=ND · mat=CON · ver=NV
+      - **16.2.3.2** Deep Graph Library · tipo=TCN · dom=INT · imp=CPL · nat=PRG,PRT · lar=16.2.3.2 · st=ND · mat=CON · ver=NV
+      - **16.2.3.3** NetworkX · tipo=TCN · dom=INT · imp=CPL · nat=PRG,PRT · lar=16.2.3.3 · st=ND · mat=CON · ver=NV
+      - **16.2.3.4** igraph · tipo=TCN · dom=INT · imp=CPL · nat=PRG,PRT · lar=16.2.3.4 · st=ND · mat=CON · ver=NV
+    - **16.2.4** Escalabilidade em grafos · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,PRT · lar=16.2.4 · st=ND
+      - **16.2.4.1** Amostragem de vizinhança · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,PRT · lar=16.2.4.1 · st=ND
+      - **16.2.4.2** Treino em grafos grandes · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,PRT · lar=16.2.4.2 · st=ND
+  - **16.3** Aprendizado em dados tabulares · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=16.3 · st=ND
+    - **16.3.1** GBDTs versus redes em dados tabulares · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=16.3.1 · st=ND
+    - **16.3.2** Arquiteturas profundas para tabulares (FT-Transformer, TabNet) · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=16.3.2 · st=ND
+    - **16.3.3** Modelos de fundação tabulares (TabPFN) · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=16.3.3 · st=ND
+    - **16.3.4** Dados tabulares sintéticos · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=16.3.4 · st=ND
+  - **16.4** Dados geoespaciais · tipo=ORG · st=ND — Fundamentos e ML geoespacial e suas ferramentas.
+    - **16.4.1** Fundamentos geoespaciais · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=16.4.1 · st=ND
+      - **16.4.1.1** Sistemas de referência e projeções · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=16.4.1.1 · st=ND
+      - **16.4.1.2** Formatos vetoriais e raster · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=16.4.1.2 · st=ND
+      - **16.4.1.3** Índices espaciais e grades (H3) · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=16.4.1.3 · st=ND
+    - **16.4.2** ML geoespacial · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=16.4.2 · st=ND
+      - **16.4.2.1** Modelos de sensoriamento remoto · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=16.4.2.1 · st=ND
+      - **16.4.2.2** Trajetórias e mobilidade · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=16.4.2.2 · st=ND
+      - **16.4.2.3** Previsão espaço-temporal · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=16.4.2.3 · st=ND
+    - **16.4.3** Ferramentas geoespaciais · tipo=ORG · st=ND
+      - **16.4.3.1** GDAL · tipo=TCN · dom=INT · imp=CPL · nat=PRG,PRT · lar=16.4.3.1 · st=ND · mat=CON · ver=NV
+      - **16.4.3.2** GeoPandas · tipo=TCN · dom=INT · imp=CPL · nat=PRG,PRT · lar=16.4.3.2 · st=ND · mat=CON · ver=NV
+      - **16.4.3.3** PostGIS · tipo=TCN · dom=INT · imp=CPL · nat=PRG,PRT · lar=16.4.3.3 · st=ND · mat=CON · ver=NV
+      - **16.4.3.4** QGIS · tipo=TCN · dom=INT · imp=CPL · nat=PRG,PRT · lar=16.4.3.4 · st=ND · mat=CON · ver=NV
+      - **16.4.3.5** Google Earth Engine · tipo=TCN · dom=INT · imp=CPL · nat=PRG,PRT · lar=16.4.3.5 · st=ND · mat=CON · ver=NV
+  - **16.5** Sensores e IoT · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=16.5 · st=ND
+    - **16.5.1** Fusão multimodal e de sensores · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=16.5.1 · st=ND
+    - **16.5.2** Dados de eventos e telemetria · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=16.5.2 · st=ND
+    - ↪ [→ 22.5] Plataformas de borda · relação=VER · motivo=inferência na borda: hardware em 22.x
+
+## 17.0 Recuperação de informação, busca, recomendação e ranking
+
+- **17.0** Recuperação de informação, busca, recomendação e ranking · tipo=ORG · st=ND — Busca lexical e neural, busca vetorial, ranking e sistemas de recomendação. RAG fica em 18.0 e bancos vetoriais em 6.0.
+  - **17.1** Fundamentos de recuperação de informação · tipo=ORG · st=ND — Modelos clássicos de IR e avaliação de recuperação.
+    - **17.1.1** Modelos clássicos de IR · tipo=CNC · dom=BAS · imp=FUN · nat=TEO,PRT · lar=17.1.1 · st=ND
+      - **17.1.1.1** Modelos booleano e vetorial · tipo=CNC · dom=BAS · imp=FUN · nat=TEO,PRT · lar=17.1.1.1 · st=ND
+      - **17.1.1.2** BM25 e modelos probabilísticos · tipo=CNC · dom=BAS · imp=FUN · nat=TEO,PRT · lar=17.1.1.2 · st=ND
+      - **17.1.1.3** Modelos de linguagem para IR · tipo=CNC · dom=BAS · imp=FUN · nat=TEO,PRT · lar=17.1.1.3 · st=ND
+      - **17.1.1.4** Índices invertidos e compressão de listas de postagem · tipo=CNC · dom=BAS · imp=FUN · nat=TEO,PRT · lar=17.1.1.4 · st=ND
+      - **17.1.1.5** Processamento de consultas e análise de texto (stemming, stopwords) · tipo=CNC · dom=BAS · imp=FUN · nat=TEO,PRT · lar=17.1.1.5 · st=ND
+        - **17.1.1.5.1** Processamento de consultas em recuperação de informação · tipo=CNC · dom=BAS · imp=FUN · nat=TEO,PRT · lar=17.1.1.5.1 · st=ND
+        - **17.1.1.5.2** Análise de texto para indexação · tipo=CNC · dom=BAS · imp=FUN · nat=TEO,PRT · lar=17.1.1.5.2 · st=ND
+    - **17.1.2** Avaliação de recuperação · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=17.1.2 · st=ND — Coleções de teste e julgamentos. As métricas formais ficam em 19.x.
+      - **17.1.2.1** Coleções de teste e pooling · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=17.1.2.1 · st=ND
+      - **17.1.2.2** Julgamentos de relevância e anotação · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=17.1.2.2 · st=ND
+      - **17.1.2.3** Vieses de cliques e de posição · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=17.1.2.3 · st=ND
+  - **17.2** Recuperação neural e densa · tipo=ORG · st=ND — Recuperadores neurais e embeddings para recuperação.
+    - **17.2.1** Recuperadores neurais · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=17.2.1 · st=ND
+      - **17.2.1.1** Dual encoders e recuperação densa · tipo=MTD · dom=INT · imp=CPL · nat=TEO,PRT · lar=17.2.1.1 · st=ND
+      - **17.2.1.2** Interação tardia (ColBERT) · tipo=MTD · dom=INT · imp=CPL · nat=TEO,PRT · lar=17.2.1.2 · st=ND
+      - **17.2.1.3** Recuperação esparsa aprendida (SPLADE) · tipo=MTD · dom=INT · imp=CPL · nat=TEO,PRT · lar=17.2.1.3 · st=ND
+      - **17.2.1.4** Reranking com cross-encoders · tipo=MTD · dom=INT · imp=CPL · nat=TEO,PRT · lar=17.2.1.4 · st=ND
+      - **17.2.1.5** Reranking e recuperação com LLMs · tipo=MTD · dom=INT · imp=CPL · nat=TEO,PRT · lar=17.2.1.5 · st=ND
+      - **17.2.1.6** Treino com negativos difíceis e destilação · tipo=MTD · dom=INT · imp=CPL · nat=TEO,PRT · lar=17.2.1.6 · st=ND
+        - **17.2.1.6.1** Treino com negativos difíceis · tipo=MTD · dom=INT · imp=CPL · nat=TEO,PRT · lar=17.2.1.6.1 · st=ND
+        - **17.2.1.6.2** Destilação para recuperadores · tipo=MTD · dom=INT · imp=CPL · nat=TEO,PRT · lar=17.2.1.6.2 · st=ND
+      - **17.2.1.7** Recuperação generativa · tipo=MTD · dom=FRO · imp=EME · nat=TEO,PRT · lar=17.2.1.7 · st=ND
+    - **17.2.2** Embeddings para recuperação · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=17.2.2 · st=ND
+      - **17.2.2.1** Embeddings de texto e de documentos · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=17.2.2.1 · st=ND
+      - **17.2.2.2** Embeddings multimodais e multilíngues · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=17.2.2.2 · st=ND
+        - **17.2.2.2.1** Embeddings multimodais · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=17.2.2.2.1 · st=ND
+        - **17.2.2.2.2** Embeddings multilíngues · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=17.2.2.2.2 · st=ND
+      - **17.2.2.3** Avaliação de embeddings · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=17.2.2.3 · st=ND
+      - **17.2.2.4** Recuperação de documentos longos · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=17.2.2.4 · st=ND
+  - **17.3** Índices e algoritmos de ANN · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=17.3 · st=ND
+    - **17.3.1** Grafos navegáveis (HNSW) · tipo=MTD · dom=INT · imp=CPL · nat=TEO,PRT · lar=17.3.1 · st=ND
+    - **17.3.2** Índices invertidos de quantização (IVF) · tipo=MTD · dom=INT · imp=CPL · nat=TEO,PRT · lar=17.3.2 · st=ND
+    - **17.3.3** Quantização de produto (PQ, OPQ) · tipo=MTD · dom=INT · imp=CPL · nat=TEO,PRT · lar=17.3.3 · st=ND
+    - **17.3.4** Busca em disco e híbrida · tipo=MTD · dom=INT · imp=CPL · nat=TEO,PRT · lar=17.3.4 · st=ND
+    - **17.3.5** Busca filtrada e com atributos · tipo=MTD · dom=INT · imp=CPL · nat=TEO,PRT · lar=17.3.5 · st=ND
+    - **17.3.6** Benchmarks de vizinhos aproximados · tipo=MTD · dom=INT · imp=CPL · nat=TEO,PRT · lar=17.3.6 · st=ND
+  - **17.4** Métodos de ranking · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=17.4 · st=ND
+    - **17.4.1** Abordagens pointwise, pairwise e listwise · tipo=MTD · dom=INT · imp=CPL · nat=TEO,PRT · lar=17.4.1 · st=ND
+      - **17.4.1.1** Ranking pointwise · tipo=MTD · dom=INT · imp=CPL · nat=TEO,PRT · lar=17.4.1.1 · st=ND
+      - **17.4.1.2** Ranking pairwise · tipo=MTD · dom=INT · imp=CPL · nat=TEO,PRT · lar=17.4.1.2 · st=ND
+      - **17.4.1.3** Ranking listwise · tipo=MTD · dom=INT · imp=CPL · nat=TEO,PRT · lar=17.4.1.3 · st=ND
+    - **17.4.2** LambdaMART e GBDTs para ranking · tipo=MTD · dom=INT · imp=CPL · nat=TEO,PRT · lar=17.4.2 · st=ND
+    - **17.4.3** Ranking neural · tipo=MTD · dom=INT · imp=CPL · nat=TEO,PRT · lar=17.4.3 · st=ND
+    - **17.4.4** Aprendizado de ranking contrafactual e não enviesado · tipo=MTD · dom=INT · imp=CPL · nat=TEO,PRT · lar=17.4.4 · st=ND
+    - **17.4.5** Ranking multiestágio (recuperação e ranqueamento) · tipo=MTD · dom=INT · imp=CPL · nat=TEO,PRT · lar=17.4.5 · st=ND
+    - **17.4.6** Diversidade e novidade em ranking · tipo=MTD · dom=INT · imp=CPL · nat=TEO,PRT · lar=17.4.6 · st=ND
+  - **17.5** Sistemas de recomendação · tipo=ORG · st=ND — Filtragem colaborativa, modelos profundos, exploração e feedback.
+    - **17.5.1** Fundamentos de recomendação · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=17.5.1 · st=ND
+      - **17.5.1.1** Filtragem colaborativa e fatoração de matrizes · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=17.5.1.1 · st=ND
+        - **17.5.1.1.1** Filtragem colaborativa por vizinhança · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=17.5.1.1.1 · st=ND
+        - **17.5.1.1.2** Fatoração de matrizes para recomendação · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=17.5.1.1.2 · st=ND
+      - **17.5.1.2** Recomendação baseada em conteúdo · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=17.5.1.2 · st=ND
+      - **17.5.1.3** Sistemas híbridos · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=17.5.1.3 · st=ND
+      - **17.5.1.4** Partida a frio (cold start) · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=17.5.1.4 · st=ND
+      - **17.5.1.5** Feedback implícito e explícito · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=17.5.1.5 · st=ND
+      - **17.5.1.6** Modelagem de usuário e de item · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=17.5.1.6 · st=ND
+    - **17.5.2** Modelos profundos de recomendação · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=17.5.2 · st=ND
+      - **17.5.2.1** Arquiteturas de duas torres · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,PRT · lar=17.5.2.1 · st=ND
+      - **17.5.2.2** Modelos de interação de features (DLRM, DCN, DeepFM) · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,PRT · lar=17.5.2.2 · st=ND
+        - **17.5.2.2.1** DLRM · tipo=MTD · dom=AVA · imp=CPL · nat=TEO,PRT · lar=17.5.2.2.1 · st=ND
+        - **17.5.2.2.2** DCN · tipo=MTD · dom=AVA · imp=CPL · nat=TEO,PRT · lar=17.5.2.2.2 · st=ND
+        - **17.5.2.2.3** DeepFM · tipo=MTD · dom=AVA · imp=CPL · nat=TEO,PRT · lar=17.5.2.2.3 · st=ND
+      - **17.5.2.3** Recomendação sequencial e baseada em sessões · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,PRT · lar=17.5.2.3 · st=ND
+      - **17.5.2.4** Recomendação com grafos (LightGCN) · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,PRT · lar=17.5.2.4 · st=ND
+      - **17.5.2.5** Tabelas de embeddings em larga escala · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,PRT · lar=17.5.2.5 · st=ND
+      - **17.5.2.6** Recomendação generativa · tipo=CNC · dom=FRO · imp=EME · nat=TEO,PRT · lar=17.5.2.6 · st=ND
+    - **17.5.3** Exploração, múltiplos objetivos e feedback · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,PRT · lar=17.5.3 · st=ND
+      - **17.5.3.1** Exploração em recomendação com bandits · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,PRT · lar=17.5.3.1 · st=ND
+      - **17.5.3.2** Otimização multiobjetivo em recomendação · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,PRT · lar=17.5.3.2 · st=ND
+      - **17.5.3.3** Laços de feedback e bolhas de filtro · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,PRT · lar=17.5.3.3 · st=ND
+      - **17.5.3.4** Recomendação explicável · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,PRT · lar=17.5.3.4 · st=ND
+    - ↪ [→ 11.5] Bandits e exploração · relação=VER · motivo=exploração em recomendação usa bandits (11.x)
+  - **17.6** Busca em produção · tipo=ORG · st=ND — Arquitetura de busca, compreensão de consultas e ferramentas.
+    - **17.6.1** Arquitetura e compreensão de consultas · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=17.6.1 · st=ND
+      - **17.6.1.1** Arquitetura de sistemas de busca (indexação, shards, serving) · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=17.6.1.1 · st=ND
+      - **17.6.1.2** Compreensão de consultas (correção, intenção, reescrita) · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=17.6.1.2 · st=ND
+        - **17.6.1.2.1** Correção de consultas · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=17.6.1.2.1 · st=ND
+        - **17.6.1.2.2** Intenção de consulta · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=17.6.1.2.2 · st=ND
+        - **17.6.1.2.3** Reescrita de consultas · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=17.6.1.2.3 · st=ND
+      - **17.6.1.3** Personalização de busca · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=17.6.1.3 · st=ND
+      - **17.6.1.4** Modelos de cliques · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=17.6.1.4 · st=ND
+      - **17.6.1.5** Busca conversacional · tipo=CNC · dom=INT · imp=CPL · nat=TEO,PRT · lar=17.6.1.5 · st=ND
+    - **17.6.2** Ferramentas de busca · tipo=ORG · st=ND
+      - **17.6.2.1** Apache Lucene · tipo=TCN · dom=INT · imp=CPL · nat=ENG,PRT · lar=17.6.2.1 · st=ND · mat=CON · ver=NV
+      - **17.6.2.2** Apache Solr · tipo=TCN · dom=INT · imp=CPL · nat=ENG,PRT · lar=17.6.2.2 · st=ND · mat=CON · ver=NV
+      - **17.6.2.3** Typesense · tipo=TCN · dom=INT · imp=CPL · nat=ENG,PRT · lar=17.6.2.3 · st=ND · mat=CON · ver=NV
+      - **17.6.2.4** Meilisearch · tipo=TCN · dom=INT · imp=CPL · nat=ENG,PRT · lar=17.6.2.4 · st=ND · mat=CON · ver=NV
+      - **17.6.2.5** Pyserini e Anserini · tipo=TCN · dom=INT · imp=CPL · nat=ENG,PRT · lar=17.6.2.5 · st=ND · mat=CON · ver=NV
+  - **17.7** Anúncios e predição de cliques · tipo=CNC · dom=INT · imp=ESP · nat=TEO,PRT · lar=17.7 · st=ND
+    - **17.7.1** Predição de CTR e conversão · tipo=CNC · dom=INT · imp=ESP · nat=TEO,PRT · lar=17.7.1 · st=ND
+    - **17.7.2** Leilões e lances · tipo=CNC · dom=INT · imp=ESP · nat=TEO,PRT · lar=17.7.2 · st=ND
+    - **17.7.3** Atribuição e pacing de orçamento · tipo=CNC · dom=INT · imp=ESP · nat=TEO,PRT · lar=17.7.3 · st=ND
+
+## 18.0 Sistemas baseados em LLMs: prompting, RAG, agentes e ferramentas
+
+- **18.0** Sistemas baseados em LLMs: prompting, RAG, agentes e ferramentas · tipo=ORG · st=ND — Engenharia de aplicações construídas sobre LLMs. Treino e alinhamento dos modelos ficam em 12.0 e operação em 20.0.
+  - **18.1** Engenharia de prompts e de contexto · tipo=ORG · st=ND — Técnicas de prompting e engenharia de contexto.
+    - **18.1.1** Técnicas de prompting · tipo=CNC · dom=BAS · imp=FUN · nat=ENG,ARQ · lar=18.1.1 · st=ND
+      - **18.1.1.1** Instruções, few-shot e exemplos · tipo=MTD · dom=BAS · imp=FUN · nat=ENG,ARQ · lar=18.1.1.1 · st=ND
+        - **18.1.1.1.1** Instruções e zero-shot · tipo=MTD · dom=BAS · imp=FUN · nat=ENG,ARQ · lar=18.1.1.1.1 · st=ND
+        - **18.1.1.1.2** Few-shot e exemplos em contexto · tipo=MTD · dom=BAS · imp=FUN · nat=ENG,ARQ · lar=18.1.1.1.2 · st=ND
+      - **18.1.1.2** Autoconsistência e prompting por decomposição · tipo=MTD · dom=BAS · imp=FUN · nat=ENG,ARQ · lar=18.1.1.2 · st=ND
+        - **18.1.1.2.1** Autoconsistência · tipo=MTD · dom=BAS · imp=FUN · nat=ENG,ARQ · lar=18.1.1.2.1 · st=ND
+        - **18.1.1.2.2** Prompting por decomposição · tipo=MTD · dom=BAS · imp=FUN · nat=ENG,ARQ · lar=18.1.1.2.2 · st=ND
+      - **18.1.1.3** Prompting estruturado (JSON, XML) e saídas estruturadas · tipo=MTD · dom=BAS · imp=FUN · nat=ENG,ARQ · lar=18.1.1.3 · st=ND
+      - **18.1.1.4** Decodificação restrita por gramática · tipo=MTD · dom=BAS · imp=FUN · nat=ENG,ARQ · lar=18.1.1.4 · st=ND
+      - **18.1.1.5** Otimização automática de prompts (DSPy, APE) · tipo=MTD · dom=BAS · imp=FUN · nat=ENG,ARQ · lar=18.1.1.5 · st=ND
+      - **18.1.1.6** Cadeia de pensamento, ReAct e árvores de pensamento · tipo=CNC · dom=BAS · imp=FUN · nat=ENG,ARQ · lar=18.1.1.6 · st=ND
+        - **18.1.1.6.1** Cadeia de pensamento (CoT) · tipo=MTD · dom=BAS · imp=FUN · nat=ENG,ARQ · lar=18.1.1.6.1 · st=ND
+        - **18.1.1.6.2** ReAct · tipo=MTD · dom=BAS · imp=FUN · nat=ENG,ARQ · lar=18.1.1.6.2 · st=ND
+        - **18.1.1.6.3** Árvores e grafos de pensamento · tipo=MTD · dom=BAS · imp=FUN · nat=ENG,ARQ · lar=18.1.1.6.3 · st=ND
+    - **18.1.2** Engenharia de contexto · tipo=CNC · dom=INT · imp=CPL · nat=ENG,ARQ · lar=18.1.2 · st=ND
+      - **18.1.2.1** Seleção e ordenação de contexto · tipo=CNC · dom=INT · imp=CPL · nat=ENG,ARQ · lar=18.1.2.1 · st=ND
+      - **18.1.2.2** Compressão e resumo de contexto · tipo=CNC · dom=INT · imp=CPL · nat=ENG,ARQ · lar=18.1.2.2 · st=ND
+      - **18.1.2.3** Janelas de contexto e limites · tipo=CNC · dom=INT · imp=CPL · nat=ENG,ARQ · lar=18.1.2.3 · st=ND
+      - **18.1.2.4** Memória e estado conversacional · tipo=CNC · dom=INT · imp=CPL · nat=ENG,ARQ · lar=18.1.2.4 · st=ND
+      - **18.1.2.5** Prompts de sistema e templates versionados · tipo=CNC · dom=INT · imp=CPL · nat=ENG,ARQ · lar=18.1.2.5 · st=ND
+  - **18.2** Geração aumentada por recuperação (RAG) · tipo=ORG · st=ND — Arquitetura de RAG e RAG avançado.
+    - **18.2.1** Arquitetura de RAG · tipo=CNC · dom=INT · imp=CPL · nat=ENG,ARQ · lar=18.2.1 · st=ND
+      - **18.2.1.1** Ingestão de documentos e chunking · tipo=CNC · dom=INT · imp=CPL · nat=ENG,ARQ · lar=18.2.1.1 · st=ND
+        - **18.2.1.1.1** Ingestão de documentos · tipo=CNC · dom=INT · imp=CPL · nat=ENG,ARQ · lar=18.2.1.1.1 · st=ND
+        - **18.2.1.1.2** Estratégias de chunking · tipo=CNC · dom=INT · imp=CPL · nat=ENG,ARQ · lar=18.2.1.1.2 · st=ND
+      - **18.2.1.2** Parsing de PDFs e documentos complexos · tipo=CNC · dom=INT · imp=CPL · nat=ENG,ARQ · lar=18.2.1.2 · st=ND
+      - **18.2.1.3** Recuperação híbrida e reranking em RAG · tipo=CNC · dom=INT · imp=CPL · nat=ENG,ARQ · lar=18.2.1.3 · st=ND
+        - **18.2.1.3.1** Recuperação híbrida em RAG · tipo=CNC · dom=INT · imp=CPL · nat=ENG,ARQ · lar=18.2.1.3.1 · st=ND
+        - **18.2.1.3.2** Reranking em RAG · tipo=CNC · dom=INT · imp=CPL · nat=ENG,ARQ · lar=18.2.1.3.2 · st=ND
+      - **18.2.1.4** Transformação e roteamento de consultas · tipo=CNC · dom=INT · imp=CPL · nat=ENG,ARQ · lar=18.2.1.4 · st=ND
+      - **18.2.1.5** Citação e grounding de respostas · tipo=CNC · dom=INT · imp=CPL · nat=ENG,ARQ · lar=18.2.1.5 · st=ND
+      - **18.2.1.6** Atualização e invalidação de índices · tipo=CNC · dom=INT · imp=CPL · nat=ENG,ARQ · lar=18.2.1.6 · st=ND
+      - **18.2.1.7** RAG multimodal · tipo=CNC · dom=INT · imp=CPL · nat=ENG,ARQ · lar=18.2.1.7 · st=ND
+    - **18.2.2** RAG avançado · tipo=CNC · dom=AVA · imp=CPL · nat=ENG,ARQ · lar=18.2.2 · st=ND
+      - **18.2.2.1** GraphRAG e RAG sobre grafos de conhecimento · tipo=CNC · dom=AVA · imp=CPL · nat=ENG,ARQ · lar=18.2.2.1 · st=ND
+      - **18.2.2.2** RAG agêntico e iterativo · tipo=CNC · dom=AVA · imp=CPL · nat=ENG,ARQ · lar=18.2.2.2 · st=ND
+      - **18.2.2.3** Self-RAG e verificação de recuperação · tipo=CNC · dom=AVA · imp=CPL · nat=ENG,ARQ · lar=18.2.2.3 · st=ND
+      - **18.2.2.4** Limites e modos de falha de RAG · tipo=CNC · dom=AVA · imp=CPL · nat=ENG,ARQ · lar=18.2.2.4 · st=ND
+    - ↪ [→ 17.3] Índices e algoritmos de ANN · relação=PRE · motivo=busca vetorial em 17.x
+    - ↪ [→ 6.3.4] Bancos vetoriais e extensões vetoriais · relação=VER · motivo=bancos vetoriais em 6.x
+  - **18.3** Ferramentas e protocolos de agentes · tipo=ORG · st=ND — Uso de ferramentas por LLMs e protocolos como MCP.
+    - **18.3.1** Uso de ferramentas · tipo=CNC · dom=INT · imp=CPL · nat=ENG,ARQ · lar=18.3.1 · st=ND
+      - **18.3.1.1** Chamada de funções e esquemas de ferramentas · tipo=CNC · dom=INT · imp=CPL · nat=ENG,ARQ · lar=18.3.1.1 · st=ND
+      - **18.3.1.2** Execução de código em sandbox · tipo=CNC · dom=INT · imp=CPL · nat=ENG,ARQ · lar=18.3.1.2 · st=ND
+      - **18.3.1.3** Navegação e busca na web por modelos · tipo=CNC · dom=INT · imp=CPL · nat=ENG,ARQ · lar=18.3.1.3 · st=ND
+      - **18.3.1.4** Uso de computador e agentes de GUI · tipo=CNC · dom=INT · imp=CPL · nat=ENG,ARQ · lar=18.3.1.4 · st=ND
+      - **18.3.1.5** Seleção e composição de ferramentas · tipo=CNC · dom=INT · imp=CPL · nat=ENG,ARQ · lar=18.3.1.5 · st=ND
+      - **18.3.1.6** Tratamento de erros e retentativas · tipo=CNC · dom=INT · imp=CPL · nat=ENG,ARQ · lar=18.3.1.6 · st=ND
+    - **18.3.2** Protocolos para agentes · tipo=ORG · st=ND
+      - **18.3.2.1** Model Context Protocol (MCP) · tipo=TCN · dom=INT · imp=CPL · nat=ARQ,ENG · lar=18.3.2.1 · st=ND · mat=CON · ver=2026-11-06
+      - **18.3.2.2** Agent2Agent (A2A) · tipo=TCN · dom=INT · imp=CPL · nat=ARQ,ENG · lar=18.3.2.2 · st=ND · mat=EME · ver=NV
+      - **18.3.2.3** AGENTS.md e convenções de instruções de agentes · tipo=TCN · dom=INT · imp=CPL · nat=ARQ,ENG · lar=18.3.2.3 · st=ND · mat=EME · ver=NV
+  - **18.4** Agentes baseados em LLMs · tipo=ORG · st=ND — Arquiteturas, agentes especializados e controle de agentes.
+    - **18.4.1** Arquiteturas e padrões de agentes · tipo=CNC · dom=INT · imp=CPL · nat=ENG,ARQ · lar=18.4.1 · st=ND
+      - **18.4.1.1** Laço de agente (observar, planejar, agir) · tipo=CNC · dom=INT · imp=CPL · nat=ENG,ARQ · lar=18.4.1.1 · st=ND
+      - **18.4.1.2** Plan-and-execute e reflexão · tipo=CNC · dom=INT · imp=CPL · nat=ENG,ARQ · lar=18.4.1.2 · st=ND
+      - **18.4.1.3** Memória de curto e longo prazo para agentes · tipo=CNC · dom=INT · imp=CPL · nat=ENG,ARQ · lar=18.4.1.3 · st=ND
+      - **18.4.1.4** Decomposição de tarefas e planejamento · tipo=CNC · dom=INT · imp=CPL · nat=ENG,ARQ · lar=18.4.1.4 · st=ND
+      - **18.4.1.5** Sistemas multiagente e orquestração · tipo=CNC · dom=INT · imp=CPL · nat=ENG,ARQ · lar=18.4.1.5 · st=ND
+      - **18.4.1.6** Agentes de longa duração e execução assíncrona · tipo=CNC · dom=INT · imp=CPL · nat=ENG,ARQ · lar=18.4.1.6 · st=ND
+      - **18.4.1.7** Humano no loop e aprovação de ações · tipo=CNC · dom=INT · imp=CPL · nat=ENG,ARQ · lar=18.4.1.7 · st=ND
+    - **18.4.2** Agentes especializados · tipo=CNC · dom=INT · imp=CPL · nat=ENG,ARQ · lar=18.4.2 · st=ND
+      - **18.4.2.1** Agentes de código e de engenharia de software · tipo=CNC · dom=INT · imp=CPL · nat=ENG,ARQ · lar=18.4.2.1 · st=ND
+      - **18.4.2.2** Agentes de pesquisa e análise de dados · tipo=CNC · dom=INT · imp=CPL · nat=ENG,ARQ · lar=18.4.2.2 · st=ND
+      - **18.4.2.3** Agentes de atendimento e de voz · tipo=CNC · dom=INT · imp=CPL · nat=ENG,ARQ · lar=18.4.2.3 · st=ND
+      - **18.4.2.4** Agentes de uso de computador · tipo=CNC · dom=INT · imp=CPL · nat=ENG,ARQ · lar=18.4.2.4 · st=ND
+    - **18.4.3** Segurança e controle de agentes · tipo=CNC · dom=INT · imp=CPL · nat=ENG,ARQ · lar=18.4.3 · st=ND — Aspectos de engenharia. Ameaças e defesas ficam em 26.x.
+      - **18.4.3.1** Permissões, escopo e privilégio mínimo · tipo=CNC · dom=INT · imp=CPL · nat=ENG,ARQ · lar=18.4.3.1 · st=ND
+      - **18.4.3.2** Sandboxing de execução · tipo=CNC · dom=INT · imp=CPL · nat=ENG,ARQ · lar=18.4.3.2 · st=ND
+      - **18.4.3.3** Limites de autonomia e de custo · tipo=CNC · dom=INT · imp=CPL · nat=ENG,ARQ · lar=18.4.3.3 · st=ND
+      - **18.4.3.4** Rastreabilidade de ações · tipo=CNC · dom=INT · imp=CPL · nat=ENG,ARQ · lar=18.4.3.4 · st=ND
+    - ↪ [→ 26.2] Segurança de LLMs e agentes · relação=VER · motivo=segurança de LLMs em 26.x
+  - **18.5** Padrões de aplicações · tipo=CNC · dom=BAS · imp=CPL · nat=ENG,ARQ · lar=18.5 · st=ND
+    - **18.5.1** Assistentes conversacionais e copilotos · tipo=CNC · dom=BAS · imp=CPL · nat=ENG,ARQ · lar=18.5.1 · st=ND
+    - **18.5.2** Extração e classificação com LLMs · tipo=CNC · dom=BAS · imp=CPL · nat=ENG,ARQ · lar=18.5.2 · st=ND
+    - **18.5.3** Geração de conteúdo e tradução · tipo=CNC · dom=BAS · imp=CPL · nat=ENG,ARQ · lar=18.5.3 · st=ND
+    - **18.5.4** Text-to-SQL e analítica conversacional · tipo=CNC · dom=BAS · imp=CPL · nat=ENG,ARQ · lar=18.5.4 · st=ND
+    - **18.5.5** Fluxos de trabalho versus agentes · tipo=CNC · dom=BAS · imp=CPL · nat=ENG,ARQ · lar=18.5.5 · st=ND
+  - **18.6** Frameworks e SDKs para aplicações LLM · tipo=ORG · st=ND — LangChain, LlamaIndex e SDKs e APIs de provedores.
+    - **18.6.1** LangChain · tipo=TCN · dom=INT · imp=CPL · nat=PRG,ENG · lar=18.6.1 · st=ND · mat=EME · ver=NV
+    - **18.6.2** LangGraph · tipo=TCN · dom=INT · imp=CPL · nat=PRG,ENG · lar=18.6.2 · st=ND · mat=EME · ver=NV
+    - **18.6.3** LlamaIndex · tipo=TCN · dom=INT · imp=CPL · nat=PRG,ENG · lar=18.6.3 · st=ND · mat=EME · ver=NV
+    - **18.6.4** DSPy · tipo=TCN · dom=INT · imp=CPL · nat=PRG,ENG · lar=18.6.4 · st=ND · mat=EME · ver=NV
+    - **18.6.5** Haystack · tipo=TCN · dom=INT · imp=CPL · nat=PRG,ENG · lar=18.6.5 · st=ND · mat=EME · ver=NV
+    - **18.6.6** Semantic Kernel · tipo=TCN · dom=INT · imp=CPL · nat=PRG,ENG · lar=18.6.6 · st=ND · mat=EME · ver=NV
+    - **18.6.7** AutoGen · tipo=TCN · dom=INT · imp=CPL · nat=PRG,ENG · lar=18.6.7 · st=ND · mat=EME · ver=NV
+    - **18.6.8** CrewAI · tipo=TCN · dom=INT · imp=CPL · nat=PRG,ENG · lar=18.6.8 · st=ND · mat=EME · ver=NV
+    - **18.6.9** Pydantic AI · tipo=TCN · dom=INT · imp=CPL · nat=PRG,ENG · lar=18.6.9 · st=ND · mat=EME · ver=NV
+    - **18.6.10** Instructor · tipo=TCN · dom=INT · imp=CPL · nat=PRG,ENG · lar=18.6.10 · st=ND · mat=EME · ver=NV
+    - **18.6.11** Outlines · tipo=TCN · dom=INT · imp=CPL · nat=PRG,ENG · lar=18.6.11 · st=ND · mat=EME · ver=NV
+    - **18.6.12** LiteLLM · tipo=TCN · dom=INT · imp=CPL · nat=PRG,ENG · lar=18.6.12 · st=ND · mat=EME · ver=NV
+    - **18.6.13** OpenAI Agents SDK · tipo=TCN · dom=INT · imp=CPL · nat=PRG,ENG · lar=18.6.13 · st=ND · mat=EME · ver=NV
+    - **18.6.14** Claude Agent SDK · tipo=TCN · dom=INT · imp=CPL · nat=PRG,ENG · lar=18.6.14 · st=ND · mat=EME · ver=NV
+    - **18.6.15** Google Agent Development Kit · tipo=TCN · dom=INT · imp=CPL · nat=PRG,ENG · lar=18.6.15 · st=ND · mat=EME · ver=NV
+    - **18.6.16** API da OpenAI · tipo=TCN · dom=INT · imp=CPL · nat=PRG,ENG · lar=18.6.16 · st=ND · mat=CON · ver=NV
+    - **18.6.17** API da Anthropic · tipo=TCN · dom=INT · imp=CPL · nat=PRG,ENG · lar=18.6.17 · st=ND · mat=CON · ver=NV
+    - **18.6.18** API do Gemini · tipo=TCN · dom=INT · imp=CPL · nat=PRG,ENG · lar=18.6.18 · st=ND · mat=CON · ver=NV
+    - **18.6.19** API de modelos da Mistral · tipo=TCN · dom=INT · imp=CPL · nat=PRG,ENG · lar=18.6.19 · st=ND · mat=CON · ver=NV
+
+## 19.0 Avaliação, experimentação e medição de sistemas de ML
+
+- **19.0** Avaliação, experimentação e medição de sistemas de ML · tipo=ORG · st=ND — Métricas, protocolos de avaliação, benchmarks, experimentação online e diagnóstico de erros.
+  - **19.1** Fundamentos de avaliação · tipo=ORG · st=ND — Protocolos de avaliação e rigor estatístico em ML.
+    - **19.1.1** Protocolos de avaliação · tipo=CNC · dom=BAS · imp=FUN · nat=EST,PRT · lar=19.1.1 · st=ND
+      - **19.1.1.1** Holdout, treino-validação-teste · tipo=MTD · dom=BAS · imp=FUN · nat=EST,PRT · lar=19.1.1.1 · st=ND
+      - **19.1.1.2** Validação cruzada · tipo=MTD · dom=BAS · imp=FUN · nat=EST,PRT · lar=19.1.1.2 · st=ND
+      - **19.1.1.3** Validação cruzada aninhada · tipo=MTD · dom=BAS · imp=FUN · nat=EST,PRT · lar=19.1.1.3 · st=ND
+      - **19.1.1.4** Divisões temporais, agrupadas e estratificadas · tipo=MTD · dom=BAS · imp=FUN · nat=EST,PRT · lar=19.1.1.4 · st=ND
+        - **19.1.1.4.1** Divisões temporais · tipo=MTD · dom=BAS · imp=FUN · nat=EST,PRT · lar=19.1.1.4.1 · st=ND
+        - **19.1.1.4.2** Divisões agrupadas · tipo=MTD · dom=BAS · imp=FUN · nat=EST,PRT · lar=19.1.1.4.2 · st=ND
+        - **19.1.1.4.3** Divisões estratificadas · tipo=MTD · dom=BAS · imp=FUN · nat=EST,PRT · lar=19.1.1.4.3 · st=ND
+      - **19.1.1.5** Baselines e estudos de ablação · tipo=MTD · dom=BAS · imp=FUN · nat=EST,PRT · lar=19.1.1.5 · st=ND
+        - **19.1.1.5.1** Baselines · tipo=MTD · dom=BAS · imp=FUN · nat=EST,PRT · lar=19.1.1.5.1 · st=ND
+        - **19.1.1.5.2** Estudos de ablação · tipo=MTD · dom=BAS · imp=FUN · nat=EST,PRT · lar=19.1.1.5.2 · st=ND
+      - **19.1.1.6** Bootstrap para intervalos de confiança de métricas · tipo=MTD · dom=BAS · imp=FUN · nat=EST,PRT · lar=19.1.1.6 · st=ND
+    - **19.1.2** Rigor estatístico em ML · tipo=CNC · dom=INT · imp=FUN · nat=EST,PRT · lar=19.1.2 · st=ND
+      - **19.1.2.1** Variância entre sementes e execuções · tipo=CNC · dom=INT · imp=FUN · nat=EST,PRT · lar=19.1.2.1 · st=ND
+      - **19.1.2.2** Testes de significância entre modelos (McNemar, testes pareados) · tipo=CNC · dom=INT · imp=FUN · nat=EST,PRT · lar=19.1.2.2 · st=ND
+      - **19.1.2.3** Comparações múltiplas entre algoritmos · tipo=CNC · dom=INT · imp=FUN · nat=EST,PRT · lar=19.1.2.3 · st=ND
+      - **19.1.2.4** Tamanho de amostra de avaliação · tipo=CNC · dom=INT · imp=FUN · nat=EST,PRT · lar=19.1.2.4 · st=ND
+    - ↪ [→ 8.1.1.5] Detecção de vazamento de dados (data leakage) · relação=VER · motivo=detecção de vazamento de dados em 8.x
+  - **19.2** Métricas · tipo=ORG · st=ND — Métricas de predição, ranking, visão, séries, geração e decisão.
+    - **19.2.1** Classificação e regressão · tipo=CNC · dom=BAS · imp=FUN · nat=EST,PRT · lar=19.2.1 · st=ND
+      - **19.2.1.1** Acurácia, precisão, revocação e F1 · tipo=CNC · dom=BAS · imp=FUN · nat=EST,PRT · lar=19.2.1.1 · st=ND
+      - **19.2.1.2** ROC, AUC e curvas precisão-revocação · tipo=CNC · dom=BAS · imp=FUN · nat=EST,PRT · lar=19.2.1.2 · st=ND
+      - **19.2.1.3** MCC, log loss e Brier score · tipo=CNC · dom=BAS · imp=FUN · nat=EST,PRT · lar=19.2.1.3 · st=ND
+      - **19.2.1.4** Calibração (ECE) · tipo=CNC · dom=BAS · imp=FUN · nat=EST,PRT · lar=19.2.1.4 · st=ND
+      - **19.2.1.5** MAE, RMSE, R² e quantile loss · tipo=CNC · dom=BAS · imp=FUN · nat=EST,PRT · lar=19.2.1.5 · st=ND
+      - **19.2.1.6** Métricas multiclasse, multirrótulo e desbalanceadas · tipo=CNC · dom=BAS · imp=FUN · nat=EST,PRT · lar=19.2.1.6 · st=ND
+        - **19.2.1.6.1** Métricas multiclasse · tipo=CNC · dom=BAS · imp=FUN · nat=EST,PRT · lar=19.2.1.6.1 · st=ND
+        - **19.2.1.6.2** Métricas multirrótulo · tipo=CNC · dom=BAS · imp=FUN · nat=EST,PRT · lar=19.2.1.6.2 · st=ND
+        - **19.2.1.6.3** Métricas para dados desbalanceados · tipo=CNC · dom=BAS · imp=FUN · nat=EST,PRT · lar=19.2.1.6.3 · st=ND
+    - **19.2.2** Ranking e recuperação · tipo=CNC · dom=INT · imp=FUN · nat=EST,PRT · lar=19.2.2 · st=ND
+      - **19.2.2.1** nDCG, MAP e MRR · tipo=CNC · dom=INT · imp=FUN · nat=EST,PRT · lar=19.2.2.1 · st=ND
+        - **19.2.2.1.1** nDCG · tipo=CNC · dom=INT · imp=FUN · nat=EST,PRT · lar=19.2.2.1.1 · st=ND
+        - **19.2.2.1.2** MAP · tipo=CNC · dom=INT · imp=FUN · nat=EST,PRT · lar=19.2.2.1.2 · st=ND
+        - **19.2.2.1.3** MRR · tipo=CNC · dom=INT · imp=FUN · nat=EST,PRT · lar=19.2.2.1.3 · st=ND
+      - **19.2.2.2** Recall@k e precisão@k · tipo=CNC · dom=INT · imp=FUN · nat=EST,PRT · lar=19.2.2.2 · st=ND
+      - **19.2.2.3** Métricas de diversidade e cobertura · tipo=CNC · dom=INT · imp=FUN · nat=EST,PRT · lar=19.2.2.3 · st=ND
+    - **19.2.3** Visão, séries e geração · tipo=CNC · dom=INT · imp=FUN · nat=EST,PRT · lar=19.2.3 · st=ND
+      - **19.2.3.1** mAP, IoU e Dice · tipo=CNC · dom=INT · imp=FUN · nat=EST,PRT · lar=19.2.3.1 · st=ND
+        - **19.2.3.1.1** IoU e Dice · tipo=CNC · dom=INT · imp=FUN · nat=EST,PRT · lar=19.2.3.1.1 · st=ND
+        - **19.2.3.1.2** mAP para detecção · tipo=CNC · dom=INT · imp=FUN · nat=EST,PRT · lar=19.2.3.1.2 · st=ND
+      - **19.2.3.2** MASE, sMAPE e CRPS · tipo=CNC · dom=INT · imp=FUN · nat=EST,PRT · lar=19.2.3.2 · st=ND
+        - **19.2.3.2.1** MASE e sMAPE · tipo=CNC · dom=INT · imp=FUN · nat=EST,PRT · lar=19.2.3.2.1 · st=ND
+        - **19.2.3.2.2** CRPS · tipo=CNC · dom=INT · imp=FUN · nat=EST,PRT · lar=19.2.3.2.2 · st=ND
+      - **19.2.3.3** BLEU, ROUGE, BERTScore e COMET · tipo=CNC · dom=INT · imp=FUN · nat=EST,PRT · lar=19.2.3.3 · st=ND
+        - **19.2.3.3.1** Métricas por n-gramas (BLEU, ROUGE) · tipo=CNC · dom=INT · imp=FUN · nat=EST,PRT · lar=19.2.3.3.1 · st=ND
+        - **19.2.3.3.2** Métricas aprendidas (BERTScore, COMET) · tipo=CNC · dom=INT · imp=FUN · nat=EST,PRT · lar=19.2.3.3.2 · st=ND
+      - **19.2.3.4** FID, Inception Score e CLIPScore · tipo=CNC · dom=INT · imp=FUN · nat=EST,PRT · lar=19.2.3.4 · st=ND
+        - **19.2.3.4.1** FID e Inception Score · tipo=CNC · dom=INT · imp=FUN · nat=EST,PRT · lar=19.2.3.4.1 · st=ND
+        - **19.2.3.4.2** CLIPScore · tipo=CNC · dom=INT · imp=FUN · nat=EST,PRT · lar=19.2.3.4.2 · st=ND
+      - **19.2.3.5** Métricas de qualidade de fala e áudio · tipo=CNC · dom=INT · imp=FUN · nat=EST,PRT · lar=19.2.3.5 · st=ND
+    - **19.2.4** Decisão e utilidade · tipo=CNC · dom=INT · imp=CPL · nat=EST,PRT · lar=19.2.4 · st=ND
+      - **19.2.4.1** Custo esperado e curvas de decisão · tipo=CNC · dom=INT · imp=CPL · nat=EST,PRT · lar=19.2.4.1 · st=ND
+      - **19.2.4.2** Métricas de negócio e proxies · tipo=CNC · dom=INT · imp=CPL · nat=EST,PRT · lar=19.2.4.2 · st=ND
+      - **19.2.4.3** Métricas de incerteza (NLL, CRPS) · tipo=CNC · dom=INT · imp=CPL · nat=EST,PRT · lar=19.2.4.3 · st=ND
+  - **19.3** Avaliação de LLMs e sistemas generativos · tipo=ORG · st=ND — Benchmarks, juízes, avaliação de RAG e de agentes.
+    - **19.3.1** Benchmarks e protocolos · tipo=CNC · dom=INT · imp=CPL · nat=EST,PRT · lar=19.3.1 · st=ND
+      - **19.3.1.1** Benchmarks de conhecimento, raciocínio e código · tipo=CNC · dom=INT · imp=CPL · nat=EST,PRT · lar=19.3.1.1 · st=ND
+        - **19.3.1.1.1** Benchmarks de conhecimento · tipo=CNC · dom=INT · imp=CPL · nat=EST,PRT · lar=19.3.1.1.1 · st=ND
+        - **19.3.1.1.2** Benchmarks de raciocínio · tipo=CNC · dom=INT · imp=CPL · nat=EST,PRT · lar=19.3.1.1.2 · st=ND
+        - **19.3.1.1.3** Benchmarks de código · tipo=CNC · dom=INT · imp=CPL · nat=EST,PRT · lar=19.3.1.1.3 · st=ND
+      - **19.3.1.2** Contaminação e saturação de benchmarks · tipo=CNC · dom=INT · imp=CPL · nat=EST,PRT · lar=19.3.1.2 · st=ND
+        - **19.3.1.2.1** Contaminação de benchmarks · tipo=CNC · dom=INT · imp=CPL · nat=EST,PRT · lar=19.3.1.2.1 · st=ND
+        - **19.3.1.2.2** Saturação de benchmarks · tipo=CNC · dom=INT · imp=CPL · nat=EST,PRT · lar=19.3.1.2.2 · st=ND
+      - **19.3.1.3** Construção e validade de benchmarks · tipo=CNC · dom=INT · imp=CPL · nat=EST,PRT · lar=19.3.1.3 · st=ND
+      - **19.3.1.4** Avaliação humana e comparações pareadas (arena) · tipo=CNC · dom=INT · imp=CPL · nat=EST,PRT · lar=19.3.1.4 · st=ND
+        - **19.3.1.4.1** Avaliação humana · tipo=CNC · dom=INT · imp=CPL · nat=EST,PRT · lar=19.3.1.4.1 · st=ND
+        - **19.3.1.4.2** Comparações pareadas e ranking de modelos · tipo=CNC · dom=INT · imp=CPL · nat=EST,PRT · lar=19.3.1.4.2 · st=ND
+      - **19.3.1.5** LLM como juiz · tipo=CNC · dom=INT · imp=CPL · nat=EST,PRT · lar=19.3.1.5 · st=ND
+      - **19.3.1.6** Avaliações em produção (golden sets, regressão) · tipo=CNC · dom=INT · imp=CPL · nat=EST,PRT · lar=19.3.1.6 · st=ND
+    - **19.3.2** Avaliação de sistemas compostos · tipo=CNC · dom=INT · imp=CPL · nat=EST,PRT · lar=19.3.2 · st=ND
+      - **19.3.2.1** Avaliação de RAG (fidelidade, relevância de contexto) · tipo=CNC · dom=INT · imp=CPL · nat=EST,PRT · lar=19.3.2.1 · st=ND
+      - **19.3.2.2** Avaliação de agentes em tarefas longas · tipo=CNC · dom=INT · imp=CPL · nat=EST,PRT · lar=19.3.2.2 · st=ND
+      - **19.3.2.3** Avaliações de capacidades perigosas · tipo=CNC · dom=INT · imp=CPL · nat=EST,PRT · lar=19.3.2.3 · st=ND
+      - ↪ [→ 26.2.2.1] Red teaming de modelos e de agentes · relação=VER · motivo=red teaming tem lar em 26.x
+    - ↪ [→ 2.5.9.1] Teoria de resposta ao item (IRT) · relação=VER · motivo=IRT para benchmarks em 2.x
+  - **19.4** Experimentação online · tipo=ORG · st=ND — Testes A/B, variância, sequencial, interferência e plataformas.
+    - **19.4.1** Testes A/B e variantes · tipo=CNC · dom=INT · imp=CPL · nat=EST,PRT · lar=19.4.1 · st=ND
+      - **19.4.1.1** Testes A/B e métricas de guarda · tipo=CNC · dom=INT · imp=CPL · nat=EST,PRT · lar=19.4.1.1 · st=ND
+      - **19.4.1.2** Redução de variância em experimentos (CUPED) · tipo=CNC · dom=INT · imp=CPL · nat=EST,PRT · lar=19.4.1.2 · st=ND
+      - **19.4.1.3** Testes sequenciais e peeking · tipo=CNC · dom=INT · imp=CPL · nat=EST,PRT · lar=19.4.1.3 · st=ND
+      - **19.4.1.4** Interferência e experimentos em redes e mercados · tipo=CNC · dom=INT · imp=CPL · nat=EST,PRT · lar=19.4.1.4 · st=ND
+      - **19.4.1.5** Switchback e experimentos de série temporal · tipo=CNC · dom=INT · imp=CPL · nat=EST,PRT · lar=19.4.1.5 · st=ND
+      - **19.4.1.6** Interleaving em ranking · tipo=CNC · dom=INT · imp=CPL · nat=EST,PRT · lar=19.4.1.6 · st=ND
+      - **19.4.1.7** Efeitos de longo prazo e holdouts · tipo=CNC · dom=INT · imp=CPL · nat=EST,PRT · lar=19.4.1.7 · st=ND
+    - **19.4.2** Plataformas de experimentação · tipo=ORG · st=ND
+      - **19.4.2.1** Statsig · tipo=TCN · dom=INT · imp=CPL · nat=NEG,PRT · lar=19.4.2.1 · st=ND · mat=CON · ver=NV
+      - **19.4.2.2** GrowthBook · tipo=TCN · dom=INT · imp=CPL · nat=NEG,PRT · lar=19.4.2.2 · st=ND · mat=CON · ver=NV
+      - **19.4.2.3** Optimizely · tipo=TCN · dom=INT · imp=CPL · nat=NEG,PRT · lar=19.4.2.3 · st=ND · mat=CON · ver=NV
+      - **19.4.2.4** Eppo · tipo=TCN · dom=INT · imp=CPL · nat=NEG,PRT · lar=19.4.2.4 · st=ND · mat=CON · ver=NV
+    - ↪ [→ 2.6.1] Planejamento de experimentos (DoE) · relação=PRE · motivo=fundamentos de DoE em 2.x
+    - ↪ [→ 11.5] Bandits e exploração · relação=VER · motivo=experimentos adaptativos com bandits
+  - **19.5** Análise de erros · tipo=CNC · dom=INT · imp=CPL · nat=EST,PRT · lar=19.5 · st=ND
+    - **19.5.1** Análise por fatias e descoberta de fatias · tipo=MTD · dom=INT · imp=CPL · nat=EST,PRT · lar=19.5.1 · st=ND
+    - **19.5.2** Análise de confusão e erro · tipo=MTD · dom=INT · imp=CPL · nat=EST,PRT · lar=19.5.2 · st=ND
+    - **19.5.3** Curvas de aprendizado · tipo=MTD · dom=INT · imp=CPL · nat=EST,PRT · lar=19.5.3 · st=ND
+    - **19.5.4** Depuração de dados e erros de rótulo · tipo=MTD · dom=INT · imp=CPL · nat=EST,PRT · lar=19.5.4 · st=ND
+    - **19.5.5** Atribuição de dados e funções de influência · tipo=MTD · dom=INT · imp=CPL · nat=EST,PRT · lar=19.5.5 · st=ND
+  - **19.6** Rigor e reprodutibilidade em ML · tipo=CNC · dom=INT · imp=CPL · nat=EST,PRT · lar=19.6 · st=ND
+    - **19.6.1** Controle de sementes e determinismo · tipo=CNC · dom=INT · imp=CPL · nat=EST,PRT · lar=19.6.1 · st=ND
+    - **19.6.2** Comparações justas e orçamento de hiperparâmetros · tipo=CNC · dom=INT · imp=CPL · nat=EST,PRT · lar=19.6.2 · st=ND
+    - **19.6.3** Auditorias de vazamento · tipo=CNC · dom=INT · imp=CPL · nat=EST,PRT · lar=19.6.3 · st=ND
+    - **19.6.4** Relato de experimentos · tipo=CNC · dom=INT · imp=CPL · nat=EST,PRT · lar=19.6.4 · st=ND
+  - **19.7** Ferramentas de avaliação · tipo=ORG · st=ND — Bibliotecas de avaliação de LLMs e de modelos.
+    - **19.7.1** lm-evaluation-harness · tipo=TCN · dom=INT · imp=CPL · nat=PRG,PRT · lar=19.7.1 · st=ND · mat=EME · ver=NV
+    - **19.7.2** Stanford HELM · tipo=TCN · dom=INT · imp=CPL · nat=PRG,PRT · lar=19.7.2 · st=ND · mat=EME · ver=NV
+    - **19.7.3** Inspect · tipo=TCN · dom=INT · imp=CPL · nat=PRG,PRT · lar=19.7.3 · st=ND · mat=EME · ver=NV
+    - **19.7.4** RAGAS · tipo=TCN · dom=INT · imp=CPL · nat=PRG,PRT · lar=19.7.4 · st=ND · mat=EME · ver=NV
+    - **19.7.5** DeepEval · tipo=TCN · dom=INT · imp=CPL · nat=PRG,PRT · lar=19.7.5 · st=ND · mat=EME · ver=NV
+    - **19.7.6** promptfoo · tipo=TCN · dom=INT · imp=CPL · nat=PRG,PRT · lar=19.7.6 · st=ND · mat=EME · ver=NV
+    - **19.7.7** TruLens · tipo=TCN · dom=INT · imp=CPL · nat=PRG,PRT · lar=19.7.7 · st=ND · mat=EME · ver=NV
+    - **19.7.8** torchmetrics · tipo=TCN · dom=INT · imp=CPL · nat=PRG,PRT · lar=19.7.8 · st=ND · mat=CON · ver=NV
+    - **19.7.9** cleanlab · tipo=TCN · dom=INT · imp=CPL · nat=PRG,PRT · lar=19.7.9 · st=ND · mat=CON · ver=NV
+
+## 20.0 MLOps, LLMOps e operação de sistemas de ML
+
+- **20.0** MLOps, LLMOps e operação de sistemas de ML · tipo=ORG · st=ND — Ciclo de vida operacional: rastreamento, pipelines, serving, monitoramento, LLMOps, custos e plataformas.
+  - **20.1** Ciclo de vida de ML · tipo=CNC · dom=BAS · imp=FUN · nat=OPS,ENG · lar=20.1 · st=ND
+    - **20.1.1** Etapas do ciclo de vida e CRISP-DM · tipo=CNC · dom=BAS · imp=FUN · nat=OPS,ENG · lar=20.1.1 · st=ND
+    - **20.1.2** Níveis de maturidade de MLOps · tipo=CNC · dom=BAS · imp=FUN · nat=OPS,ENG · lar=20.1.2 · st=ND
+    - **20.1.3** Dívida técnica em sistemas de ML · tipo=CNC · dom=BAS · imp=FUN · nat=OPS,ENG · lar=20.1.3 · st=ND
+    - **20.1.4** Requisitos de produção e ML Test Score · tipo=CNC · dom=BAS · imp=FUN · nat=OPS,ENG · lar=20.1.4 · st=ND
+      - **20.1.4.1** Requisitos de produção para ML · tipo=CNC · dom=BAS · imp=FUN · nat=OPS,ENG · lar=20.1.4.1 · st=ND
+      - **20.1.4.2** ML Test Score · tipo=CNC · dom=BAS · imp=FUN · nat=OPS,ENG · lar=20.1.4.2 · st=ND
+    - **20.1.5** Papéis e interfaces entre equipes · tipo=CNC · dom=BAS · imp=FUN · nat=OPS,ENG · lar=20.1.5 · st=ND
+    - ↪ [→ 5.6.2] Testes para sistemas de ML · relação=VER · motivo=testes de ML em 5.x
+  - **20.2** Rastreamento e gestão de artefatos · tipo=ORG · st=ND — Experimentos, registro de modelos e suas ferramentas.
+    - **20.2.1** Experimentos e modelos · tipo=CNC · dom=INT · imp=FUN · nat=OPS,ENG · lar=20.2.1 · st=ND
+      - **20.2.1.1** Rastreamento de experimentos · tipo=CNC · dom=INT · imp=FUN · nat=OPS,ENG · lar=20.2.1.1 · st=ND
+      - **20.2.1.2** Registro de modelos e estágios · tipo=CNC · dom=INT · imp=FUN · nat=OPS,ENG · lar=20.2.1.2 · st=ND
+      - **20.2.1.3** Metadados e linhagem de modelos · tipo=CNC · dom=INT · imp=FUN · nat=OPS,ENG · lar=20.2.1.3 · st=ND
+      - **20.2.1.4** Gestão de artefatos de treino · tipo=CNC · dom=INT · imp=FUN · nat=OPS,ENG · lar=20.2.1.4 · st=ND
+    - **20.2.2** Ferramentas de rastreamento de experimentos e modelos · tipo=ORG · st=ND
+      - **20.2.2.1** MLflow · tipo=TCN · dom=INT · imp=FUN · nat=OPS,PRT · lar=20.2.2.1 · st=ND · mat=CON · ver=NV
+      - **20.2.2.2** Weights & Biases · tipo=TCN · dom=INT · imp=FUN · nat=OPS,PRT · lar=20.2.2.2 · st=ND · mat=CON · ver=NV
+      - **20.2.2.3** TensorBoard · tipo=TCN · dom=INT · imp=FUN · nat=OPS,PRT · lar=20.2.2.3 · st=ND · mat=CON · ver=NV
+      - **20.2.2.4** Neptune · tipo=TCN · dom=INT · imp=FUN · nat=OPS,PRT · lar=20.2.2.4 · st=ND · mat=CON · ver=NV
+      - **20.2.2.5** Comet · tipo=TCN · dom=INT · imp=FUN · nat=OPS,PRT · lar=20.2.2.5 · st=ND · mat=CON · ver=NV
+      - **20.2.2.6** ClearML · tipo=TCN · dom=INT · imp=FUN · nat=OPS,PRT · lar=20.2.2.6 · st=ND · mat=CON · ver=NV
+      - **20.2.2.7** Aim · tipo=TCN · dom=INT · imp=FUN · nat=OPS,PRT · lar=20.2.2.7 · st=ND · mat=CON · ver=NV
+      - **20.2.2.8** Hugging Face Hub · tipo=TCN · dom=INT · imp=FUN · nat=OPS,PRT · lar=20.2.2.8 · st=ND · mat=CON · ver=NV
+    - ↪ [→ 7.4.4.7] DVC · relação=VER · motivo=versionamento de dados em 7.x
+  - **20.3** Pipelines e orquestração de ML · tipo=ORG · st=ND — Pipelines de treino, treino contínuo e ferramentas de ML.
+    - **20.3.1** Pipelines de treino e CT · tipo=CNC · dom=INT · imp=CPL · nat=OPS,ENG · lar=20.3.1 · st=ND
+      - **20.3.1.1** Pipelines de treino reprodutíveis · tipo=CNC · dom=INT · imp=CPL · nat=OPS,ENG · lar=20.3.1.1 · st=ND
+      - **20.3.1.2** Treino contínuo e gatilhos de retreino · tipo=CNC · dom=INT · imp=CPL · nat=OPS,ENG · lar=20.3.1.2 · st=ND
+      - **20.3.1.3** Promoção e gates de aprovação de modelos · tipo=CNC · dom=INT · imp=CPL · nat=OPS,ENG · lar=20.3.1.3 · st=ND
+      - **20.3.1.4** CI/CD aplicado a ML · tipo=CNC · dom=INT · imp=CPL · nat=OPS,ENG · lar=20.3.1.4 · st=ND
+    - **20.3.2** Ferramentas de pipelines de ML · tipo=ORG · st=ND
+      - **20.3.2.1** Kubeflow e Kubeflow Pipelines · tipo=TCN · dom=INT · imp=CPL · nat=OPS,ENG · lar=20.3.2.1 · st=ND · mat=CON · ver=NV
+      - **20.3.2.2** Metaflow · tipo=TCN · dom=INT · imp=CPL · nat=OPS,ENG · lar=20.3.2.2 · st=ND · mat=CON · ver=NV
+      - **20.3.2.3** ZenML · tipo=TCN · dom=INT · imp=CPL · nat=OPS,ENG · lar=20.3.2.3 · st=ND · mat=CON · ver=NV
+      - **20.3.2.4** Flyte · tipo=TCN · dom=INT · imp=CPL · nat=OPS,ENG · lar=20.3.2.4 · st=ND · mat=CON · ver=NV
+      - **20.3.2.5** Kedro · tipo=TCN · dom=INT · imp=CPL · nat=OPS,ENG · lar=20.3.2.5 · st=ND · mat=CON · ver=NV
+    - ↪ [→ 7.3.2] Ferramentas de orquestração · relação=VER · motivo=orquestradores gerais em 7.x
+  - **20.4** Serving e implantação de modelos · tipo=ORG · st=ND — Padrões de serving e servidores de modelos.
+    - **20.4.1** Padrões de serving · tipo=CNC · dom=INT · imp=FUN · nat=OPS,ENG · lar=20.4.1 · st=ND
+      - **20.4.1.1** Inferência em lote, online e em streaming · tipo=CNC · dom=INT · imp=FUN · nat=OPS,ENG · lar=20.4.1.1 · st=ND
+        - **20.4.1.1.1** Inferência em lote · tipo=CNC · dom=INT · imp=FUN · nat=OPS,ENG · lar=20.4.1.1.1 · st=ND
+        - **20.4.1.1.2** Inferência online · tipo=CNC · dom=INT · imp=FUN · nat=OPS,ENG · lar=20.4.1.1.2 · st=ND
+        - **20.4.1.1.3** Inferência em streaming · tipo=CNC · dom=INT · imp=FUN · nat=OPS,ENG · lar=20.4.1.1.3 · st=ND
+      - **20.4.1.2** APIs de modelos (REST, gRPC) · tipo=CNC · dom=INT · imp=FUN · nat=OPS,ENG · lar=20.4.1.2 · st=ND
+      - **20.4.1.3** Autoscaling e escalabilidade de endpoints · tipo=CNC · dom=INT · imp=FUN · nat=OPS,ENG · lar=20.4.1.3 · st=ND
+      - **20.4.1.4** Latência, throughput e SLAs de inferência · tipo=CNC · dom=INT · imp=FUN · nat=OPS,ENG · lar=20.4.1.4 · st=ND
+      - **20.4.1.5** Gateways e roteamento de modelos · tipo=CNC · dom=INT · imp=FUN · nat=OPS,ENG · lar=20.4.1.5 · st=ND
+    - **20.4.2** Servidores de modelos · tipo=ORG · st=ND
+      - **20.4.2.1** NVIDIA Triton Inference Server · tipo=TCN · dom=INT · imp=CPL · nat=OPS,PRT · lar=20.4.2.1 · st=ND · mat=CON · ver=NV
+      - **20.4.2.2** KServe · tipo=TCN · dom=INT · imp=CPL · nat=OPS,PRT · lar=20.4.2.2 · st=ND · mat=CON · ver=NV
+      - **20.4.2.3** Seldon Core · tipo=TCN · dom=INT · imp=CPL · nat=OPS,PRT · lar=20.4.2.3 · st=ND · mat=CON · ver=NV
+      - **20.4.2.4** BentoML · tipo=TCN · dom=INT · imp=CPL · nat=OPS,PRT · lar=20.4.2.4 · st=ND · mat=CON · ver=NV
+      - **20.4.2.5** TensorFlow Serving · tipo=TCN · dom=INT · imp=CPL · nat=OPS,PRT · lar=20.4.2.5 · st=ND · mat=CON · ver=NV
+      - **20.4.2.6** TorchServe · tipo=TCN · dom=INT · imp=FUN · nat=OPS,PRT · lar=20.4.2.6 · st=ND · mat=LEG · ver=NV
+    - ↪ [→ 24.3.2.1] Kubernetes · relação=VER · motivo=orquestração em 24.x
+    - ↪ [→ 5.4.1.3] Estratégias de implantação (blue-green, canary) · relação=VER · motivo=estratégias de implantação (blue-green, canary) têm lar em 5.x
+  - **20.5** Monitoramento e manutenção · tipo=ORG · st=ND — Drift, desempenho em produção, retreino e ferramentas.
+    - **20.5.1** Monitoramento de modelos · tipo=CNC · dom=INT · imp=FUN · nat=OPS,ENG · lar=20.5.1 · st=ND
+      - **20.5.1.1** Monitoramento de desempenho com rótulos atrasados · tipo=CNC · dom=INT · imp=FUN · nat=OPS,ENG · lar=20.5.1.1 · st=ND
+      - **20.5.1.2** Qualidade de predições em produção · tipo=CNC · dom=INT · imp=FUN · nat=OPS,ENG · lar=20.5.1.2 · st=ND
+      - **20.5.1.3** Alertas e degradação · tipo=CNC · dom=INT · imp=FUN · nat=OPS,ENG · lar=20.5.1.3 · st=ND
+      - **20.5.1.4** Retreino e rollback · tipo=CNC · dom=INT · imp=FUN · nat=OPS,ENG · lar=20.5.1.4 · st=ND
+      - **20.5.1.5** Laços de feedback · tipo=CNC · dom=INT · imp=FUN · nat=OPS,ENG · lar=20.5.1.5 · st=ND
+      - **20.5.1.6** Drift de dados e de conceito · tipo=CNC · dom=INT · imp=FUN · nat=OPS,ENG · lar=20.5.1.6 · st=ND
+        - **20.5.1.6.1** Mudança de covariáveis em produção · tipo=CNC · dom=INT · imp=FUN · nat=OPS,ENG · lar=20.5.1.6.1 · st=ND
+        - **20.5.1.6.2** Mudança de conceito (concept drift) · tipo=CNC · dom=INT · imp=FUN · nat=OPS,ENG · lar=20.5.1.6.2 · st=ND
+        - **20.5.1.6.3** Mudança da distribuição de rótulos · tipo=CNC · dom=INT · imp=FUN · nat=OPS,ENG · lar=20.5.1.6.3 · st=ND
+        - **20.5.1.6.4** Detecção de drift (KS, PSI, MMD) · tipo=CNC · dom=INT · imp=FUN · nat=OPS,ENG · lar=20.5.1.6.4 · st=ND
+          - **20.5.1.6.4.1** Detecção univariada de drift (KS, PSI) · tipo=MTD · dom=INT · imp=FUN · nat=OPS,ENG · lar=20.5.1.6.4.1 · st=ND
+          - **20.5.1.6.4.2** Detecção multivariada de drift (MMD) · tipo=MTD · dom=INT · imp=FUN · nat=OPS,ENG · lar=20.5.1.6.4.2 · st=ND
+    - **20.5.2** Ferramentas de monitoramento de ML · tipo=ORG · st=ND
+      - **20.5.2.1** Evidently · tipo=TCN · dom=INT · imp=CPL · nat=OPS,PRT · lar=20.5.2.1 · st=ND · mat=CON · ver=NV
+      - **20.5.2.2** whylogs e WhyLabs · tipo=TCN · dom=INT · imp=CPL · nat=OPS,PRT · lar=20.5.2.2 · st=ND · mat=CON · ver=NV
+      - **20.5.2.3** NannyML · tipo=TCN · dom=INT · imp=CPL · nat=OPS,PRT · lar=20.5.2.3 · st=ND · mat=CON · ver=NV
+      - **20.5.2.4** Arize · tipo=TCN · dom=INT · imp=CPL · nat=OPS,PRT · lar=20.5.2.4 · st=ND · mat=CON · ver=NV
+      - **20.5.2.5** Fiddler · tipo=TCN · dom=INT · imp=CPL · nat=OPS,PRT · lar=20.5.2.5 · st=ND · mat=CON · ver=NV
+    - ↪ [→ 5.7.1.2] Instrumentação com OpenTelemetry · relação=VER · motivo=observabilidade geral em 5.x
+  - **20.6** LLMOps · tipo=ORG · st=ND — Operação de aplicações LLM: versionamento, tracing, roteamento e custo.
+    - **20.6.1** Operação de aplicações LLM · tipo=CNC · dom=INT · imp=CPL · nat=OPS,ENG · lar=20.6.1 · st=ND
+      - **20.6.1.1** Versionamento de prompts e de modelos de provedores · tipo=CNC · dom=INT · imp=CPL · nat=OPS,ENG · lar=20.6.1.1 · st=ND
+        - **20.6.1.1.1** Versionamento de prompts · tipo=CNC · dom=INT · imp=CPL · nat=OPS,ENG · lar=20.6.1.1.1 · st=ND
+        - **20.6.1.1.2** Versionamento de modelos de provedores · tipo=CNC · dom=INT · imp=CPL · nat=OPS,ENG · lar=20.6.1.1.2 · st=ND
+      - **20.6.1.2** Observabilidade e tracing de aplicações LLM · tipo=CNC · dom=INT · imp=CPL · nat=OPS,ENG · lar=20.6.1.2 · st=ND
+      - **20.6.1.3** Roteamento, fallback e cascatas de modelos · tipo=CNC · dom=INT · imp=CPL · nat=OPS,ENG · lar=20.6.1.3 · st=ND
+      - **20.6.1.4** Caching de prompts e semântico · tipo=CNC · dom=INT · imp=CPL · nat=OPS,ENG · lar=20.6.1.4 · st=ND
+        - **20.6.1.4.1** Cache de prompts e de prefixos · tipo=CNC · dom=INT · imp=CPL · nat=OPS,ENG · lar=20.6.1.4.1 · st=ND
+        - **20.6.1.4.2** Cache semântico · tipo=CNC · dom=INT · imp=CPL · nat=OPS,ENG · lar=20.6.1.4.2 · st=ND
+      - **20.6.1.5** Controle de custo por token · tipo=CNC · dom=INT · imp=CPL · nat=OPS,ENG · lar=20.6.1.5 · st=ND
+      - **20.6.1.6** Avaliação contínua e regressão em atualizações de modelo · tipo=CNC · dom=INT · imp=CPL · nat=OPS,ENG · lar=20.6.1.6 · st=ND
+      - **20.6.1.7** Ciclo de melhoria com dados de produção · tipo=CNC · dom=INT · imp=CPL · nat=OPS,ENG · lar=20.6.1.7 · st=ND
+    - **20.6.2** Ferramentas de LLMOps · tipo=ORG · st=ND
+      - **20.6.2.1** LangSmith · tipo=TCN · dom=INT · imp=CPL · nat=OPS,PRT · lar=20.6.2.1 · st=ND · mat=EME · ver=NV
+      - **20.6.2.2** Langfuse · tipo=TCN · dom=INT · imp=CPL · nat=OPS,PRT · lar=20.6.2.2 · st=ND · mat=EME · ver=NV
+      - **20.6.2.3** Arize Phoenix · tipo=TCN · dom=INT · imp=CPL · nat=OPS,PRT · lar=20.6.2.3 · st=ND · mat=EME · ver=NV
+      - **20.6.2.4** Helicone · tipo=TCN · dom=INT · imp=CPL · nat=OPS,PRT · lar=20.6.2.4 · st=ND · mat=EME · ver=NV
+      - **20.6.2.5** OpenLLMetry · tipo=TCN · dom=INT · imp=CPL · nat=OPS,PRT · lar=20.6.2.5 · st=ND · mat=EME · ver=NV
+  - **20.7** Custo e eficiência · tipo=CNC · dom=INT · imp=CPL · nat=OPS,ENG · lar=20.7 · st=ND
+    - **20.7.1** Custo de treino e de inferência · tipo=CNC · dom=INT · imp=CPL · nat=OPS,ENG · lar=20.7.1 · st=ND
+      - **20.7.1.1** Custo de treino · tipo=CNC · dom=INT · imp=CPL · nat=OPS,ENG · lar=20.7.1.1 · st=ND
+      - **20.7.1.2** Custo de inferência · tipo=CNC · dom=INT · imp=CPL · nat=OPS,ENG · lar=20.7.1.2 · st=ND
+    - **20.7.2** Utilização de GPU e eficiência de cluster · tipo=CNC · dom=INT · imp=CPL · nat=OPS,ENG · lar=20.7.2 · st=ND
+    - **20.7.3** Instâncias spot e reservadas · tipo=CNC · dom=INT · imp=CPL · nat=OPS,ENG · lar=20.7.3 · st=ND
+    - **20.7.4** Alocação e chargeback de custos · tipo=CNC · dom=INT · imp=CPL · nat=OPS,ENG · lar=20.7.4 · st=ND
+    - ↪ [→ 22.3.6] Pegada energética e de carbono de datacenters · relação=VER · motivo=pegada energética de infraestrutura tem lar em 22.x
+    - ↪ [→ 27.5.2.4] Impacto ambiental de IA (Green AI) · relação=VER · motivo=impacto ambiental de IA tem lar em 27.x
+  - **20.8** Plataformas de ML · tipo=ORG · st=ND — Engenharia de plataforma de ML e ferramentas.
+    - **20.8.1** Engenharia de plataforma de ML · tipo=CNC · dom=INT · imp=CPL · nat=OPS,ENG · lar=20.8.1 · st=ND
+      - **20.8.1.1** Arquitetura de plataformas internas de ML · tipo=CNC · dom=INT · imp=CPL · nat=OPS,ENG · lar=20.8.1.1 · st=ND
+      - **20.8.1.2** Self-service e abstrações para cientistas · tipo=CNC · dom=INT · imp=CPL · nat=OPS,ENG · lar=20.8.1.2 · st=ND
+      - **20.8.1.3** Multi-tenancy e quotas · tipo=CNC · dom=INT · imp=CPL · nat=OPS,ENG · lar=20.8.1.3 · st=ND
+      - **20.8.1.4** Ambientes de notebooks compartilhados · tipo=CNC · dom=INT · imp=CPL · nat=OPS,ENG · lar=20.8.1.4 · st=ND
+    - **20.8.2** JupyterHub · tipo=TCN · dom=INT · imp=CPL · nat=OPS,ARQ · lar=20.8.2 · st=ND · mat=CON · ver=NV
+
+## 21.0 Treinamento em escala e engenharia de inferência
+
+- **21.0** Treinamento em escala e engenharia de inferência · tipo=ORG · st=ND — Paralelismo, treino distribuído, compressão, compiladores e serving de LLMs. Hardware fica em 22.0 e sistemas distribuídos gerais em 23.0.
+  - **21.1** Treinamento distribuído · tipo=ORG · st=ND — Paralelismo, comunicação, robustez e frameworks de treino em escala.
+    - **21.1.1** Estratégias de paralelismo · tipo=CNC · dom=AVA · imp=CPL · nat=ENG,CMP · lar=21.1.1 · st=ND
+      - **21.1.1.1** Paralelismo de dados (DDP) · tipo=MTD · dom=AVA · imp=CPL · nat=ENG,CMP · lar=21.1.1.1 · st=ND
+      - **21.1.1.2** Paralelismo de tensores · tipo=MTD · dom=AVA · imp=CPL · nat=ENG,CMP · lar=21.1.1.2 · st=ND
+      - **21.1.1.3** Paralelismo de pipeline · tipo=MTD · dom=AVA · imp=CPL · nat=ENG,CMP · lar=21.1.1.3 · st=ND
+      - **21.1.1.4** Paralelismo de especialistas (MoE) · tipo=MTD · dom=AVA · imp=CPL · nat=ENG,CMP · lar=21.1.1.4 · st=ND
+      - **21.1.1.5** Paralelismo de sequência e de contexto · tipo=MTD · dom=AVA · imp=CPL · nat=ENG,CMP · lar=21.1.1.5 · st=ND
+        - **21.1.1.5.1** Paralelismo de sequência · tipo=MTD · dom=AVA · imp=CPL · nat=ENG,CMP · lar=21.1.1.5.1 · st=ND
+        - **21.1.1.5.2** Paralelismo de contexto · tipo=MTD · dom=AVA · imp=CPL · nat=ENG,CMP · lar=21.1.1.5.2 · st=ND
+      - **21.1.1.6** Paralelismo 3D e 4D · tipo=MTD · dom=AVA · imp=CPL · nat=ENG,CMP · lar=21.1.1.6 · st=ND
+      - **21.1.1.7** FSDP e ZeRO · tipo=MTD · dom=AVA · imp=CPL · nat=ENG,CMP · lar=21.1.1.7 · st=ND
+        - **21.1.1.7.1** ZeRO: estágios 1, 2 e 3 · tipo=MTD · dom=AVA · imp=CPL · nat=ENG,CMP · lar=21.1.1.7.1 · st=ND
+        - **21.1.1.7.2** FSDP e particionamento de parâmetros · tipo=MTD · dom=AVA · imp=CPL · nat=ENG,CMP · lar=21.1.1.7.2 · st=ND
+        - **21.1.1.7.3** Offload para CPU e NVMe · tipo=MTD · dom=AVA · imp=CPL · nat=ENG,CMP · lar=21.1.1.7.3 · st=ND
+    - **21.1.2** Comunicação e desempenho · tipo=CNC · dom=AVA · imp=CPL · nat=ENG,CMP · lar=21.1.2 · st=ND
+      - **21.1.2.1** Comunicação coletiva (all-reduce, all-gather) · tipo=CNC · dom=AVA · imp=CPL · nat=ENG,CMP · lar=21.1.2.1 · st=ND
+      - **21.1.2.2** Sobreposição de comunicação e computação · tipo=CNC · dom=AVA · imp=CPL · nat=ENG,CMP · lar=21.1.2.2 · st=ND
+      - **21.1.2.3** Utilização do modelo de FLOPs (MFU) · tipo=CNC · dom=AVA · imp=CPL · nat=ENG,CMP · lar=21.1.2.3 · st=ND
+      - **21.1.2.4** Perfilamento de treino distribuído · tipo=CNC · dom=AVA · imp=CPL · nat=ENG,CMP · lar=21.1.2.4 · st=ND
+    - **21.1.3** Robustez e dados em escala · tipo=CNC · dom=AVA · imp=CPL · nat=ENG,CMP · lar=21.1.3 · st=ND
+      - **21.1.3.1** Checkpointing particionado e assíncrono · tipo=CNC · dom=AVA · imp=CPL · nat=ENG,CMP · lar=21.1.3.1 · st=ND
+        - **21.1.3.1.1** Checkpointing particionado · tipo=CNC · dom=AVA · imp=CPL · nat=ENG,CMP · lar=21.1.3.1.1 · st=ND
+        - **21.1.3.1.2** Checkpointing assíncrono · tipo=CNC · dom=AVA · imp=CPL · nat=ENG,CMP · lar=21.1.3.1.2 · st=ND
+      - **21.1.3.2** Tolerância a falhas e treino elástico · tipo=CNC · dom=AVA · imp=CPL · nat=ENG,CMP · lar=21.1.3.2 · st=ND
+        - **21.1.3.2.1** Tolerância a falhas em treino · tipo=CNC · dom=AVA · imp=CPL · nat=ENG,CMP · lar=21.1.3.2.1 · st=ND
+        - **21.1.3.2.2** Treino elástico · tipo=CNC · dom=AVA · imp=CPL · nat=ENG,CMP · lar=21.1.3.2.2 · st=ND
+      - **21.1.3.3** Carregamento de dados em streaming · tipo=CNC · dom=AVA · imp=CPL · nat=ENG,CMP · lar=21.1.3.3 · st=ND
+      - **21.1.3.4** Treino de RL em escala (rollouts e learners assíncronos) · tipo=CNC · dom=AVA · imp=CPL · nat=ENG,CMP · lar=21.1.3.4 · st=ND
+    - **21.1.4** Frameworks de treino em escala · tipo=ORG · st=ND
+      - **21.1.4.1** DeepSpeed · tipo=TCN · dom=AVA · imp=CPL · nat=ENG,CMP · lar=21.1.4.1 · st=ND · mat=EME · ver=NV
+      - **21.1.4.2** Megatron-LM · tipo=TCN · dom=AVA · imp=CPL · nat=ENG,CMP · lar=21.1.4.2 · st=ND · mat=EME · ver=NV
+      - **21.1.4.3** TorchTitan · tipo=TCN · dom=AVA · imp=CPL · nat=ENG,CMP · lar=21.1.4.3 · st=ND · mat=EME · ver=NV
+      - **21.1.4.4** NVIDIA NeMo Framework · tipo=TCN · dom=AVA · imp=CPL · nat=ENG,CMP · lar=21.1.4.4 · st=ND · mat=EME · ver=NV
+      - **21.1.4.5** MaxText · tipo=TCN · dom=AVA · imp=CPL · nat=ENG,CMP · lar=21.1.4.5 · st=ND · mat=EME · ver=NV
+      - **21.1.4.6** Colossal-AI · tipo=TCN · dom=AVA · imp=CPL · nat=ENG,CMP · lar=21.1.4.6 · st=ND · mat=EME · ver=NV
+      - **21.1.4.7** Horovod · tipo=TCN · dom=AVA · imp=CPL · nat=ENG,CMP · lar=21.1.4.7 · st=ND · mat=LEG · ver=NV
+      - **21.1.4.8** NCCL · tipo=TCN · dom=AVA · imp=CPL · nat=ENG,CMP · lar=21.1.4.8 · st=ND · mat=CON · ver=NV
+    - ↪ [→ 22.2.2.1] Slurm · relação=VER · motivo=agendamento HPC em 22.x
+  - **21.2** Compressão e otimização de modelos · tipo=ORG · st=ND — Quantização, poda, esparsidade, destilação e ferramentas.
+    - **21.2.1** Quantização · tipo=CNC · dom=INT · imp=CPL · nat=ENG,CMP · lar=21.2.1 · st=ND
+      - **21.2.1.1** Quantização pós-treino (PTQ) · tipo=MTD · dom=INT · imp=CPL · nat=ENG,CMP · lar=21.2.1.1 · st=ND
+      - **21.2.1.2** Treino com consciência de quantização (QAT) · tipo=MTD · dom=INT · imp=CPL · nat=ENG,CMP · lar=21.2.1.2 · st=ND
+      - **21.2.1.3** Quantização de pesos de LLMs (GPTQ, AWQ) · tipo=MTD · dom=INT · imp=CPL · nat=ENG,CMP · lar=21.2.1.3 · st=ND
+      - **21.2.1.4** Quantização de ativações e de KV cache · tipo=MTD · dom=INT · imp=CPL · nat=ENG,CMP · lar=21.2.1.4 · st=ND
+        - **21.2.1.4.1** Quantização de ativações · tipo=MTD · dom=INT · imp=CPL · nat=ENG,CMP · lar=21.2.1.4.1 · st=ND
+        - **21.2.1.4.2** Quantização de KV cache · tipo=MTD · dom=INT · imp=CPL · nat=ENG,CMP · lar=21.2.1.4.2 · st=ND
+      - ↪ [→ 1.4.1.4] Formatos numéricos de baixa precisão (FP16, BF16, FP8, FP4, INT8, microscaling) · relação=VER · motivo=formatos FP8 e FP4 têm lar em 1.x
+    - **21.2.2** Poda, esparsidade e destilação · tipo=CNC · dom=INT · imp=CPL · nat=ENG,CMP · lar=21.2.2 · st=ND
+      - **21.2.2.1** Poda estruturada e não estruturada · tipo=MTD · dom=INT · imp=CPL · nat=ENG,CMP · lar=21.2.2.1 · st=ND
+      - **21.2.2.2** Esparsidade 2:4 e hardware · tipo=MTD · dom=INT · imp=CPL · nat=ENG,CMP · lar=21.2.2.2 · st=ND
+      - **21.2.2.3** Destilação de conhecimento · tipo=MTD · dom=INT · imp=CPL · nat=ENG,CMP · lar=21.2.2.3 · st=ND
+      - **21.2.2.4** Aproximação de baixo posto e compartilhamento de pesos · tipo=MTD · dom=INT · imp=CPL · nat=ENG,CMP · lar=21.2.2.4 · st=ND
+        - **21.2.2.4.1** Aproximação de baixo posto · tipo=MTD · dom=INT · imp=CPL · nat=ENG,CMP · lar=21.2.2.4.1 · st=ND
+        - **21.2.2.4.2** Compartilhamento de pesos · tipo=MTD · dom=INT · imp=CPL · nat=ENG,CMP · lar=21.2.2.4.2 · st=ND
+      - **21.2.2.5** Computação adaptativa e early exit · tipo=MTD · dom=INT · imp=CPL · nat=ENG,CMP · lar=21.2.2.5 · st=ND
+    - **21.2.3** Ferramentas de compressão · tipo=ORG · st=ND
+      - **21.2.3.1** torchao · tipo=TCN · dom=INT · imp=CPL · nat=ENG,PRT · lar=21.2.3.1 · st=ND · mat=EME · ver=NV
+      - **21.2.3.2** bitsandbytes · tipo=TCN · dom=INT · imp=CPL · nat=ENG,PRT · lar=21.2.3.2 · st=ND · mat=EME · ver=NV
+      - **21.2.3.3** llm-compressor · tipo=TCN · dom=INT · imp=CPL · nat=ENG,PRT · lar=21.2.3.3 · st=ND · mat=EME · ver=NV
+      - **21.2.3.4** NVIDIA Model Optimizer · tipo=TCN · dom=INT · imp=CPL · nat=ENG,PRT · lar=21.2.3.4 · st=ND · mat=EME · ver=NV
+      - **21.2.3.5** Intel Neural Compressor · tipo=TCN · dom=INT · imp=CPL · nat=ENG,PRT · lar=21.2.3.5 · st=ND · mat=EME · ver=NV
+      - **21.2.3.6** Hugging Face Optimum · tipo=TCN · dom=INT · imp=CPL · nat=ENG,PRT · lar=21.2.3.6 · st=ND · mat=EME · ver=NV
+    - ↪ [→ 1.4.1.4] Formatos numéricos de baixa precisão (FP16, BF16, FP8, FP4, INT8, microscaling) · relação=PRE · motivo=formatos numéricos em 1.x
+  - **21.3** Compiladores e runtimes de ML · tipo=ORG · st=ND — Compilação de grafos e runtimes de inferência.
+    - **21.3.1** Compilação de grafos de modelos · tipo=CNC · dom=AVA · imp=CPL · nat=ENG,CMP · lar=21.3.1 · st=ND
+      - **21.3.1.1** Grafos computacionais e representações intermediárias · tipo=CNC · dom=AVA · imp=CPL · nat=ENG,CMP · lar=21.3.1.1 · st=ND
+      - **21.3.1.2** Fusão de operadores e tiling · tipo=CNC · dom=AVA · imp=CPL · nat=ENG,CMP · lar=21.3.1.2 · st=ND
+        - **21.3.1.2.1** Fusão de operadores · tipo=MTD · dom=AVA · imp=CPL · nat=ENG,CMP · lar=21.3.1.2.1 · st=ND
+        - **21.3.1.2.2** Tiling e escalonamento de laços · tipo=MTD · dom=AVA · imp=CPL · nat=ENG,CMP · lar=21.3.1.2.2 · st=ND
+      - **21.3.1.3** Geração de código para aceleradores · tipo=CNC · dom=AVA · imp=CPL · nat=ENG,CMP · lar=21.3.1.3 · st=ND
+      - **21.3.1.4** Autotuning de kernels · tipo=CNC · dom=AVA · imp=CPL · nat=ENG,CMP · lar=21.3.1.4 · st=ND
+    - **21.3.2** Compiladores e runtimes · tipo=ORG · st=ND
+      - **21.3.2.1** torch.compile e TorchInductor · tipo=TCN · dom=INT · imp=CPL · nat=ENG,PRT · lar=21.3.2.1 · st=ND · mat=CON · ver=NV
+      - **21.3.2.2** XLA · tipo=TCN · dom=INT · imp=CPL · nat=ENG,PRT · lar=21.3.2.2 · st=ND · mat=CON · ver=NV
+      - **21.3.2.3** Apache TVM · tipo=TCN · dom=INT · imp=CPL · nat=ENG,PRT · lar=21.3.2.3 · st=ND · mat=CON · ver=NV
+      - **21.3.2.4** TensorRT · tipo=TCN · dom=INT · imp=CPL · nat=ENG,PRT · lar=21.3.2.4 · st=ND · mat=CON · ver=NV
+      - **21.3.2.5** ONNX Runtime · tipo=TCN · dom=INT · imp=CPL · nat=ENG,PRT · lar=21.3.2.5 · st=ND · mat=CON · ver=NV
+      - **21.3.2.6** OpenVINO · tipo=TCN · dom=INT · imp=CPL · nat=ENG,PRT · lar=21.3.2.6 · st=ND · mat=CON · ver=NV
+      - **21.3.2.7** Core ML · tipo=TCN · dom=INT · imp=CPL · nat=ENG,PRT · lar=21.3.2.7 · st=ND · mat=CON · ver=NV
+      - **21.3.2.8** LiteRT (TensorFlow Lite) · tipo=TCN · dom=INT · imp=CPL · nat=ENG,PRT · lar=21.3.2.8 · st=ND · mat=CON · ver=NV
+      - **21.3.2.9** ExecuTorch · tipo=TCN · dom=INT · imp=CPL · nat=ENG,PRT · lar=21.3.2.9 · st=ND · mat=CON · ver=NV
+      - **21.3.2.10** IREE · tipo=TCN · dom=INT · imp=CPL · nat=ENG,PRT · lar=21.3.2.10 · st=ND · mat=CON · ver=NV
+      - **21.3.2.11** ONNX (padrão de formato) · tipo=TCN · dom=INT · imp=CPL · nat=ENG,PRT · lar=21.3.2.11 · st=ND · mat=CON · ver=NV
+    - ↪ [→ 4.1.3.5] Representações intermediárias (LLVM IR, MLIR) · relação=VER · motivo=MLIR em 4.x
+  - **21.4** Inferência de LLMs · tipo=ORG · st=ND — Mecânica de inferência, desempenho e motores de inferência.
+    - **21.4.1** Mecânica da inferência · tipo=CNC · dom=INT · imp=CPL · nat=ENG,CMP · lar=21.4.1 · st=ND
+      - **21.4.1.1** Fases de prefill e decode · tipo=CNC · dom=INT · imp=CPL · nat=ENG,CMP · lar=21.4.1.1 · st=ND
+      - **21.4.1.2** Batching contínuo · tipo=CNC · dom=INT · imp=CPL · nat=ENG,CMP · lar=21.4.1.2 · st=ND
+      - **21.4.1.3** Decodificação especulativa · tipo=CNC · dom=INT · imp=CPL · nat=ENG,CMP · lar=21.4.1.3 · st=ND
+      - **21.4.1.4** Estratégias de decodificação (guloso, beam, amostragem, nucleus) · tipo=CNC · dom=INT · imp=CPL · nat=ENG,CMP · lar=21.4.1.4 · st=ND
+        - **21.4.1.4.1** Decodificação determinística (guloso, beam) · tipo=MTD · dom=INT · imp=CPL · nat=ENG,CMP · lar=21.4.1.4.1 · st=ND
+        - **21.4.1.4.2** Decodificação por amostragem · tipo=MTD · dom=INT · imp=CPL · nat=ENG,CMP · lar=21.4.1.4.2 · st=ND
+      - **21.4.1.5** Cache de prefixo e prefill em blocos · tipo=CNC · dom=INT · imp=CPL · nat=ENG,CMP · lar=21.4.1.5 · st=ND
+        - **21.4.1.5.1** Cache de prefixo · tipo=MTD · dom=INT · imp=CPL · nat=ENG,CMP · lar=21.4.1.5.1 · st=ND
+        - **21.4.1.5.2** Prefill em blocos · tipo=MTD · dom=INT · imp=CPL · nat=ENG,CMP · lar=21.4.1.5.2 · st=ND
+      - **21.4.1.6** Prefill e decode desagregados · tipo=CNC · dom=INT · imp=CPL · nat=ENG,CMP · lar=21.4.1.6 · st=ND
+      - **21.4.1.7** Serving de MoE e contexto longo · tipo=CNC · dom=INT · imp=CPL · nat=ENG,CMP · lar=21.4.1.7 · st=ND
+        - **21.4.1.7.1** Serving de MoE · tipo=CNC · dom=INT · imp=CPL · nat=ENG,CMP · lar=21.4.1.7.1 · st=ND
+        - **21.4.1.7.2** Serving de contexto longo · tipo=CNC · dom=INT · imp=CPL · nat=ENG,CMP · lar=21.4.1.7.2 · st=ND
+      - **21.4.1.8** Serving de múltiplos LoRAs · tipo=CNC · dom=INT · imp=CPL · nat=ENG,CMP · lar=21.4.1.8 · st=ND
+      - **21.4.1.9** KV cache e PagedAttention · tipo=MTD · dom=INT · imp=CPL · nat=ENG,CMP · lar=21.4.1.9 · st=ND
+        - **21.4.1.9.1** KV cache e custo de memória · tipo=MTD · dom=INT · imp=CPL · nat=ENG,CMP · lar=21.4.1.9.1 · st=ND
+        - **21.4.1.9.2** PagedAttention e gerenciamento paginado · tipo=MTD · dom=INT · imp=CPL · nat=ENG,CMP · lar=21.4.1.9.2 · st=ND
+        - **21.4.1.9.3** Compressão e despejo de KV cache · tipo=MTD · dom=INT · imp=CPL · nat=ENG,CMP · lar=21.4.1.9.3 · st=ND
+    - **21.4.2** Desempenho e custo de inferência · tipo=CNC · dom=INT · imp=CPL · nat=ENG,CMP · lar=21.4.2 · st=ND
+      - **21.4.2.1** TTFT, TPOT e latência de cauda · tipo=CNC · dom=INT · imp=CPL · nat=ENG,CMP · lar=21.4.2.1 · st=ND
+      - **21.4.2.2** Throughput versus latência · tipo=CNC · dom=INT · imp=CPL · nat=ENG,CMP · lar=21.4.2.2 · st=ND
+      - **21.4.2.3** Custo por token · tipo=CNC · dom=INT · imp=CPL · nat=ENG,CMP · lar=21.4.2.3 · st=ND
+      - **21.4.2.4** Dimensionamento de capacidade de inferência · tipo=CNC · dom=INT · imp=CPL · nat=ENG,CMP · lar=21.4.2.4 · st=ND
+    - **21.4.3** Motores de inferência · tipo=ORG · st=ND
+      - **21.4.3.1** vLLM · tipo=TCN · dom=INT · imp=CPL · nat=ENG,OPS · lar=21.4.3.1 · st=ND · mat=CON · ver=NV
+      - **21.4.3.2** SGLang · tipo=TCN · dom=INT · imp=CPL · nat=ENG,OPS · lar=21.4.3.2 · st=ND · mat=CON · ver=NV
+      - **21.4.3.3** TensorRT-LLM · tipo=TCN · dom=INT · imp=CPL · nat=ENG,OPS · lar=21.4.3.3 · st=ND · mat=CON · ver=NV
+      - **21.4.3.4** llama.cpp · tipo=TCN · dom=INT · imp=CPL · nat=ENG,OPS · lar=21.4.3.4 · st=ND · mat=CON · ver=NV
+      - **21.4.3.5** Hugging Face Text Generation Inference · tipo=TCN · dom=INT · imp=CPL · nat=ENG,OPS · lar=21.4.3.5 · st=ND · mat=CON · ver=NV
+      - **21.4.3.6** Ollama · tipo=TCN · dom=INT · imp=CPL · nat=ENG,OPS · lar=21.4.3.6 · st=ND · mat=EME · ver=NV
+      - **21.4.3.7** LMDeploy · tipo=TCN · dom=INT · imp=CPL · nat=ENG,OPS · lar=21.4.3.7 · st=ND · mat=EME · ver=NV
+      - **21.4.3.8** NVIDIA Dynamo · tipo=TCN · dom=INT · imp=CPL · nat=ENG,OPS · lar=21.4.3.8 · st=ND · mat=EME · ver=NV
+      - **21.4.3.9** llm-d · tipo=TCN · dom=INT · imp=CPL · nat=ENG,OPS · lar=21.4.3.9 · st=ND · mat=EME · ver=NV
+      - **21.4.3.10** MLC LLM · tipo=TCN · dom=INT · imp=CPL · nat=ENG,OPS · lar=21.4.3.10 · st=ND · mat=EME · ver=NV
+    - ↪ [→ 10.3.3.5] Atenção agrupada (MQA, GQA, MLA) · relação=VER · motivo=MQA, GQA e MLA reduzem o KV cache; lar da atenção agrupada em 10.x
+  - **21.5** Desempenho de kernels e GPUs · tipo=ORG · st=ND — Otimização de operadores e bibliotecas de desempenho.
+    - **21.5.1** Otimização de operadores · tipo=CNC · dom=AVA · imp=CPL · nat=ENG,CMP · lar=21.5.1 · st=ND
+      - **21.5.1.1** GEMM e atenção como kernels · tipo=CNC · dom=AVA · imp=CPL · nat=ENG,CMP · lar=21.5.1.1 · st=ND
+      - **21.5.1.2** Largura de banda de memória e tiling · tipo=CNC · dom=AVA · imp=CPL · nat=ENG,CMP · lar=21.5.1.2 · st=ND
+      - **21.5.1.3** Fusão de kernels · tipo=CNC · dom=AVA · imp=CPL · nat=ENG,CMP · lar=21.5.1.3 · st=ND
+      - **21.5.1.4** Perfilamento de GPU · tipo=CNC · dom=AVA · imp=CPL · nat=ENG,CMP · lar=21.5.1.4 · st=ND
+    - **21.5.2** Bibliotecas de desempenho · tipo=ORG · st=ND
+      - **21.5.2.1** cuDNN · tipo=TCN · dom=AVA · imp=CPL · nat=CMP,ENG · lar=21.5.2.1 · st=ND · mat=CON · ver=NV
+      - **21.5.2.2** Bibliotecas NVIDIA de álgebra linear em GPU · tipo=ORG · st=ND — Bibliotecas da NVIDIA para álgebra linear densa e solvers em GPU; cada biblioteca é um nó TCN.
+        - **21.5.2.2.1** cuBLAS · tipo=TCN · dom=AVA · imp=CPL · nat=CMP,ENG · lar=21.5.2.2.1 · st=ND · mat=CON · ver=NV
+        - **21.5.2.2.2** cuSOLVER · tipo=TCN · dom=AVA · imp=CPL · nat=CMP,ENG · lar=21.5.2.2.2 · st=ND · mat=CON · ver=NV
+      - **21.5.2.3** NVIDIA Transformer Engine · tipo=TCN · dom=AVA · imp=CPL · nat=CMP,ENG · lar=21.5.2.3 · st=ND · mat=CON · ver=NV
+      - **21.5.2.4** FlashAttention (biblioteca) · tipo=TCN · dom=AVA · imp=CPL · nat=CMP,ENG · lar=21.5.2.4 · st=ND · mat=CON · ver=NV
+      - **21.5.2.5** Ferramentas NVIDIA de perfilamento de GPU · tipo=ORG · st=ND — Ferramentas da NVIDIA para perfilamento em nível de sistema e de kernel; cada ferramenta é um nó TCN.
+        - **21.5.2.5.1** NVIDIA Nsight Systems · tipo=TCN · dom=AVA · imp=CPL · nat=CMP,ENG · lar=21.5.2.5.1 · st=ND · mat=CON · ver=NV
+        - **21.5.2.5.2** NVIDIA Nsight Compute · tipo=TCN · dom=AVA · imp=CPL · nat=CMP,ENG · lar=21.5.2.5.2 · st=ND · mat=CON · ver=NV
+
+## 22.0 Hardware, aceleradores e computação de alto desempenho
+
+- **22.0** Hardware, aceleradores e computação de alto desempenho · tipo=ORG · st=ND — Arquitetura de aceleradores, interconexões, clusters, HPC e infraestrutura física de IA. Programação de GPU fica em 4.x.
+  - **22.1** Arquitetura de aceleradores · tipo=ORG · st=ND — GPUs, TPUs, interconexões e famílias de aceleradores.
+    - **22.1.1** Fundamentos de GPUs e aceleradores · tipo=CNC · dom=INT · imp=CPL · nat=CMP,OPS · lar=22.1.1 · st=ND
+      - **22.1.1.1** Multiprocessadores, tensor cores e unidades de matriz · tipo=CNC · dom=INT · imp=CPL · nat=CMP,OPS · lar=22.1.1.1 · st=ND
+        - **22.1.1.1.1** Multiprocessadores e execução SIMT · tipo=CNC · dom=INT · imp=CPL · nat=CMP,OPS · lar=22.1.1.1.1 · st=ND
+        - **22.1.1.1.2** Tensor cores e unidades de matriz · tipo=CNC · dom=INT · imp=CPL · nat=CMP,OPS · lar=22.1.1.1.2 · st=ND
+      - **22.1.1.2** Hierarquia de memória (HBM, caches, memória compartilhada) · tipo=CNC · dom=INT · imp=CPL · nat=CMP,OPS · lar=22.1.1.2 · st=ND
+      - **22.1.1.3** Arrays sistólicos e dataflow · tipo=CNC · dom=INT · imp=CPL · nat=CMP,OPS · lar=22.1.1.3 · st=ND
+      - **22.1.1.4** Suporte a esparsidade e a formatos de baixa precisão em hardware · tipo=CNC · dom=INT · imp=CPL · nat=CMP,OPS · lar=22.1.1.4 · st=ND
+        - **22.1.1.4.1** Suporte a esparsidade em hardware · tipo=CNC · dom=INT · imp=CPL · nat=CMP,OPS · lar=22.1.1.4.1 · st=ND
+        - **22.1.1.4.2** Suporte a formatos de baixa precisão em hardware · tipo=CNC · dom=INT · imp=CPL · nat=CMP,OPS · lar=22.1.1.4.2 · st=ND
+      - **22.1.1.5** Limites de desempenho (roofline em aceleradores) · tipo=CNC · dom=INT · imp=CPL · nat=CMP,OPS · lar=22.1.1.5 · st=ND
+      - **22.1.1.6** Consumo de energia e térmica · tipo=CNC · dom=INT · imp=CPL · nat=CMP,OPS · lar=22.1.1.6 · st=ND
+    - **22.1.2** Interconexões e memória · tipo=CNC · dom=AVA · imp=CPL · nat=CMP,OPS · lar=22.1.2 · st=ND
+      - **22.1.2.1** NVLink e NVSwitch · tipo=CNC · dom=AVA · imp=CPL · nat=CMP,OPS · lar=22.1.2.1 · st=ND
+      - **22.1.2.2** Infinity Fabric e ICI · tipo=CNC · dom=AVA · imp=CPL · nat=CMP,OPS · lar=22.1.2.2 · st=ND
+      - **22.1.2.3** PCIe e CXL · tipo=CNC · dom=AVA · imp=CPL · nat=CMP,OPS · lar=22.1.2.3 · st=ND
+      - **22.1.2.4** Ethernet e InfiniBand para IA · tipo=CNC · dom=AVA · imp=CPL · nat=CMP,OPS · lar=22.1.2.4 · st=ND
+      - **22.1.2.5** Topologias de escala (scale-up e scale-out) · tipo=CNC · dom=AVA · imp=CPL · nat=CMP,OPS · lar=22.1.2.5 · st=ND
+    - **22.1.3** Famílias de aceleradores · tipo=ORG · st=ND
+      - **22.1.3.1** GPUs de data center da NVIDIA (Hopper, Blackwell) · tipo=TCN · dom=INT · imp=CPL · nat=CMP,OPS · lar=22.1.3.1 · st=ND · mat=CON · ver=NV
+      - **22.1.3.2** NVIDIA Rubin · tipo=TCN · dom=INT · imp=CPL · nat=CMP,OPS · lar=22.1.3.2 · st=ND · mat=EME · ver=NV
+      - **22.1.3.3** AMD Instinct · tipo=TCN · dom=INT · imp=CPL · nat=CMP,OPS · lar=22.1.3.3 · st=ND · mat=CON · ver=NV
+      - **22.1.3.4** Google TPU · tipo=TCN · dom=INT · imp=CPL · nat=CMP,OPS · lar=22.1.3.4 · st=ND · mat=CON · ver=NV
+      - **22.1.3.5** Aceleradores de IA da AWS · tipo=ORG · st=ND — Aceleradores projetados pela AWS para treino e inferência; cada família é um nó TCN.
+        - **22.1.3.5.1** AWS Trainium · tipo=TCN · dom=INT · imp=CPL · nat=CMP,OPS · lar=22.1.3.5.1 · st=ND · mat=CON · ver=NV
+        - **22.1.3.5.2** AWS Inferentia · tipo=TCN · dom=INT · imp=CPL · nat=CMP,OPS · lar=22.1.3.5.2 · st=ND · mat=CON · ver=NV
+      - **22.1.3.6** Intel Gaudi · tipo=TCN · dom=INT · imp=ESP · nat=CMP,OPS · lar=22.1.3.6 · st=ND · mat=EME · ver=NV
+      - **22.1.3.7** Cerebras · tipo=TCN · dom=INT · imp=ESP · nat=CMP,OPS · lar=22.1.3.7 · st=ND · mat=EME · ver=NV
+      - **22.1.3.8** Groq · tipo=TCN · dom=INT · imp=ESP · nat=CMP,OPS · lar=22.1.3.8 · st=ND · mat=EME · ver=NV
+      - **22.1.3.9** SambaNova · tipo=TCN · dom=INT · imp=ESP · nat=CMP,OPS · lar=22.1.3.9 · st=ND · mat=EME · ver=NV
+      - **22.1.3.10** Apple Silicon (GPU e Neural Engine) · tipo=TCN · dom=INT · imp=CPL · nat=CMP,OPS · lar=22.1.3.10 · st=ND · mat=CON · ver=NV
+      - **22.1.3.11** NPUs móveis (Qualcomm, MediaTek) · tipo=TCN · dom=INT · imp=CPL · nat=CMP,OPS · lar=22.1.3.11 · st=ND · mat=CON · ver=NV
+      - **22.1.3.12** NVIDIA Jetson · tipo=TCN · dom=INT · imp=CPL · nat=CMP,OPS · lar=22.1.3.12 · st=ND · mat=CON · ver=NV
+      - **22.1.3.13** FPGAs para inferência · tipo=TCN · dom=INT · imp=ESP · nat=CMP,OPS · lar=22.1.3.13 · st=ND · mat=CON · ver=NV
+    - ↪ [→ 1.4.1.4] Formatos numéricos de baixa precisão (FP16, BF16, FP8, FP4, INT8, microscaling) · relação=VER · motivo=formatos de baixa precisão em 1.x
+  - **22.2** Computação de alto desempenho (HPC) · tipo=ORG · st=ND — Clusters, agendamento e ferramentas de HPC.
+    - **22.2.1** Clusters e agendamento · tipo=CNC · dom=AVA · imp=CPL · nat=CMP,OPS · lar=22.2.1 · st=ND
+      - **22.2.1.1** Arquitetura de clusters e supercomputadores · tipo=CNC · dom=AVA · imp=CPL · nat=CMP,OPS · lar=22.2.1.1 · st=ND
+      - **22.2.1.2** Escalonadores de jobs e filas · tipo=CNC · dom=AVA · imp=CPL · nat=CMP,OPS · lar=22.2.1.2 · st=ND
+      - **22.2.1.3** Benchmarks (LINPACK, MLPerf) · tipo=CNC · dom=AVA · imp=CPL · nat=CMP,OPS · lar=22.2.1.3 · st=ND
+        - **22.2.1.3.1** Benchmarks HPC (LINPACK) · tipo=CNC · dom=AVA · imp=CPL · nat=CMP,OPS · lar=22.2.1.3.1 · st=ND
+        - **22.2.1.3.2** Benchmarks de ML para sistemas (MLPerf) · tipo=CNC · dom=AVA · imp=CPL · nat=CMP,OPS · lar=22.2.1.3.2 · st=ND
+      - **22.2.1.4** Eficiência energética e Green500 · tipo=CNC · dom=AVA · imp=CPL · nat=CMP,OPS · lar=22.2.1.4 · st=ND
+    - **22.2.2** Ferramentas de HPC · tipo=ORG · st=ND
+      - **22.2.2.1** Slurm · tipo=TCN · dom=AVA · imp=CPL · nat=OPS,PRT · lar=22.2.2.1 · st=ND · mat=CON · ver=NV
+      - **22.2.2.2** Spack · tipo=TCN · dom=AVA · imp=CPL · nat=OPS,PRT · lar=22.2.2.2 · st=ND · mat=CON · ver=NV
+      - **22.2.2.3** Apptainer (Singularity) · tipo=TCN · dom=AVA · imp=CPL · nat=OPS,PRT · lar=22.2.2.3 · st=ND · mat=CON · ver=NV
+      - **22.2.2.4** Lmod · tipo=TCN · dom=AVA · imp=CPL · nat=OPS,PRT · lar=22.2.2.4 · st=ND · mat=CON · ver=NV
+    - ↪ [→ 6.4.3.3] Sistemas de arquivos paralelos (Lustre, GPFS) · relação=VER · motivo=sistemas de arquivos paralelos têm lar em 6.x
+  - **22.3** Infraestrutura física · tipo=CNC · dom=AVA · imp=CPL · nat=CMP,OPS · lar=22.3 · st=ND
+    - **22.3.1** Energia e densidade de racks · tipo=CNC · dom=AVA · imp=CPL · nat=CMP,OPS · lar=22.3.1 · st=ND
+    - **22.3.2** Refrigeração líquida · tipo=CNC · dom=AVA · imp=CPL · nat=CMP,OPS · lar=22.3.2 · st=ND
+    - **22.3.3** Projeto de clusters de GPU (SuperPOD) · tipo=CNC · dom=AVA · imp=CPL · nat=CMP,OPS · lar=22.3.3 · st=ND
+    - **22.3.4** Confiabilidade, ECC e falhas de GPU · tipo=CNC · dom=AVA · imp=CPL · nat=CMP,OPS · lar=22.3.4 · st=ND
+    - **22.3.5** Custo total de propriedade (TCO) · tipo=CNC · dom=AVA · imp=CPL · nat=CMP,OPS · lar=22.3.5 · st=ND
+    - **22.3.6** Pegada energética e de carbono de datacenters · tipo=CNC · dom=AVA · imp=CPL · nat=CMP,OPS · lar=22.3.6 · st=ND
+  - **22.4** Software de sistema para aceleradores · tipo=ORG · st=ND — Drivers, runtimes, virtualização de GPU e toolkits.
+    - **22.4.1** Pilhas de software · tipo=CNC · dom=INT · imp=CPL · nat=CMP,OPS · lar=22.4.1 · st=ND
+      - **22.4.1.1** Drivers, runtimes e toolkits · tipo=CNC · dom=INT · imp=CPL · nat=CMP,OPS · lar=22.4.1.1 · st=ND
+      - **22.4.1.2** Contêineres com GPU e device plugins · tipo=CNC · dom=INT · imp=CPL · nat=CMP,OPS · lar=22.4.1.2 · st=ND
+        - **22.4.1.2.1** Contêineres com GPU · tipo=CNC · dom=INT · imp=CPL · nat=CMP,OPS · lar=22.4.1.2.1 · st=ND
+        - **22.4.1.2.2** Device plugins de GPU · tipo=CNC · dom=INT · imp=CPL · nat=CMP,OPS · lar=22.4.1.2.2 · st=ND
+      - **22.4.1.3** Virtualização e particionamento de GPU (MIG, MPS, vGPU) · tipo=CNC · dom=INT · imp=CPL · nat=CMP,OPS · lar=22.4.1.3 · st=ND
+        - **22.4.1.3.1** Particionamento por hardware (MIG) · tipo=CNC · dom=INT · imp=CPL · nat=CMP,OPS · lar=22.4.1.3.1 · st=ND
+        - **22.4.1.3.2** Compartilhamento de GPU por processos (MPS) · tipo=CNC · dom=INT · imp=CPL · nat=CMP,OPS · lar=22.4.1.3.2 · st=ND
+        - **22.4.1.3.3** Virtualização de GPU (vGPU) · tipo=CNC · dom=INT · imp=CPL · nat=CMP,OPS · lar=22.4.1.3.3 · st=ND
+      - **22.4.1.4** Monitoramento de GPUs · tipo=CNC · dom=INT · imp=CPL · nat=CMP,OPS · lar=22.4.1.4 · st=ND
+    - **22.4.2** Toolkits e runtimes · tipo=ORG · st=ND
+      - **22.4.2.1** CUDA Toolkit · tipo=TCN · dom=INT · imp=CPL · nat=OPS,PRG · lar=22.4.2.1 · st=ND · mat=CON · ver=NV
+      - **22.4.2.2** ROCm · tipo=TCN · dom=INT · imp=CPL · nat=OPS,PRG · lar=22.4.2.2 · st=ND · mat=CON · ver=NV
+      - **22.4.2.3** oneAPI · tipo=TCN · dom=INT · imp=CPL · nat=OPS,PRG · lar=22.4.2.3 · st=ND · mat=CON · ver=NV
+      - **22.4.2.4** NVIDIA Container Toolkit · tipo=TCN · dom=INT · imp=CPL · nat=OPS,PRG · lar=22.4.2.4 · st=ND · mat=CON · ver=NV
+      - **22.4.2.5** NVIDIA DCGM · tipo=TCN · dom=INT · imp=CPL · nat=OPS,PRG · lar=22.4.2.5 · st=ND · mat=CON · ver=NV
+  - **22.5** Plataformas de borda · tipo=CNC · dom=INT · imp=CPL · nat=CMP,OPS · lar=22.5 · st=ND
+    - **22.5.1** Microcontroladores e TinyML · tipo=CNC · dom=INT · imp=CPL · nat=CMP,OPS · lar=22.5.1 · st=ND
+    - **22.5.2** Computadores de placa única · tipo=CNC · dom=INT · imp=CPL · nat=CMP,OPS · lar=22.5.2 · st=ND
+    - **22.5.3** SoCs móveis e NPUs · tipo=CNC · dom=INT · imp=CPL · nat=CMP,OPS · lar=22.5.3 · st=ND
+    - **22.5.4** Restrições de energia e térmica em borda · tipo=CNC · dom=INT · imp=CPL · nat=CMP,OPS · lar=22.5.4 · st=ND
+
+## 23.0 Sistemas distribuídos, concorrência e computação paralela
+
+- **23.0** Sistemas distribuídos, concorrência e computação paralela · tipo=ORG · st=ND — Fundamentos de sistemas distribuídos, concorrência, sistemas de larga escala e middleware.
+  - **23.1** Fundamentos de sistemas distribuídos · tipo=ORG · st=ND — Tempo, consenso, consistência e particionamento.
+    - **23.1.1** Modelos, tempo e ordenação · tipo=CNC · dom=INT · imp=CPL · nat=CMP,ENG · lar=23.1.1 · st=ND
+      - **23.1.1.1** Modelos de falhas e sincronia · tipo=CNC · dom=INT · imp=CPL · nat=CMP,ENG · lar=23.1.1.1 · st=ND
+        - **23.1.1.1.1** Modelos de falhas · tipo=CNC · dom=INT · imp=CPL · nat=CMP,ENG · lar=23.1.1.1.1 · st=ND
+        - **23.1.1.1.2** Modelos de sincronia · tipo=CNC · dom=INT · imp=CPL · nat=CMP,ENG · lar=23.1.1.1.2 · st=ND
+      - **23.1.1.2** Relógios lógicos e vetoriais · tipo=CNC · dom=INT · imp=CPL · nat=CMP,ENG · lar=23.1.1.2 · st=ND
+      - **23.1.1.3** Ordenação causal e total · tipo=CNC · dom=INT · imp=CPL · nat=CMP,ENG · lar=23.1.1.3 · st=ND
+      - **23.1.1.4** Detectores de falhas · tipo=CNC · dom=INT · imp=CPL · nat=CMP,ENG · lar=23.1.1.4 · st=ND
+    - **23.1.2** Consenso e replicação · tipo=CNC · dom=AVA · imp=CPL · nat=CMP,ENG · lar=23.1.2 · st=ND
+      - **23.1.2.1** Paxos e Raft · tipo=CNC · dom=AVA · imp=CPL · nat=CMP,ENG · lar=23.1.2.1 · st=ND
+        - **23.1.2.1.1** Paxos · tipo=CNC · dom=AVA · imp=CPL · nat=CMP,ENG · lar=23.1.2.1.1 · st=ND
+        - **23.1.2.1.2** Raft · tipo=CNC · dom=AVA · imp=CPL · nat=CMP,ENG · lar=23.1.2.1.2 · st=ND
+      - **23.1.2.2** Replicação de máquina de estados · tipo=CNC · dom=AVA · imp=CPL · nat=CMP,ENG · lar=23.1.2.2 · st=ND
+      - **23.1.2.3** Quóruns e replicação primário-backup · tipo=CNC · dom=AVA · imp=CPL · nat=CMP,ENG · lar=23.1.2.3 · st=ND
+        - **23.1.2.3.1** Quóruns · tipo=CNC · dom=AVA · imp=CPL · nat=CMP,ENG · lar=23.1.2.3.1 · st=ND
+        - **23.1.2.3.2** Replicação primário-backup · tipo=CNC · dom=AVA · imp=CPL · nat=CMP,ENG · lar=23.1.2.3.2 · st=ND
+      - **23.1.2.4** Tolerância a falhas bizantinas · tipo=CNC · dom=AVA · imp=CPL · nat=CMP,ENG · lar=23.1.2.4 · st=ND
+    - **23.1.3** Consistência · tipo=CNC · dom=INT · imp=CPL · nat=CMP,ENG · lar=23.1.3 · st=ND
+      - **23.1.3.1** Linearizabilidade e consistência sequencial · tipo=CNC · dom=INT · imp=CPL · nat=CMP,ENG · lar=23.1.3.1 · st=ND
+        - **23.1.3.1.1** Linearizabilidade · tipo=CNC · dom=INT · imp=CPL · nat=CMP,ENG · lar=23.1.3.1.1 · st=ND
+        - **23.1.3.1.2** Consistência sequencial · tipo=CNC · dom=INT · imp=CPL · nat=CMP,ENG · lar=23.1.3.1.2 · st=ND
+      - **23.1.3.2** Consistência causal e eventual · tipo=CNC · dom=INT · imp=CPL · nat=CMP,ENG · lar=23.1.3.2 · st=ND
+        - **23.1.3.2.1** Consistência causal · tipo=CNC · dom=INT · imp=CPL · nat=CMP,ENG · lar=23.1.3.2.1 · st=ND
+        - **23.1.3.2.2** Consistência eventual · tipo=CNC · dom=INT · imp=CPL · nat=CMP,ENG · lar=23.1.3.2.2 · st=ND
+      - **23.1.3.3** Compromissos de consistência e disponibilidade · tipo=CNC · dom=INT · imp=CPL · nat=CMP,ENG · lar=23.1.3.3 · st=ND
+    - **23.1.4** Particionamento e disseminação · tipo=CNC · dom=INT · imp=CPL · nat=CMP,ENG · lar=23.1.4 · st=ND
+      - **23.1.4.1** Hashing consistente · tipo=CNC · dom=INT · imp=CPL · nat=CMP,ENG · lar=23.1.4.1 · st=ND
+      - **23.1.4.2** Protocolos gossip · tipo=CNC · dom=INT · imp=CPL · nat=CMP,ENG · lar=23.1.4.2 · st=ND
+      - **23.1.4.3** Descoberta de serviços e membership · tipo=CNC · dom=INT · imp=CPL · nat=CMP,ENG · lar=23.1.4.3 · st=ND
+  - **23.2** Modelos de concorrência · tipo=CNC · dom=INT · imp=CPL · nat=CMP,ENG · lar=23.2 · st=ND
+    - **23.2.1** Modelos de memória · tipo=CNC · dom=INT · imp=CPL · nat=CMP,ENG · lar=23.2.1 · st=ND
+    - **23.2.2** Locks, lock-free e wait-free · tipo=CNC · dom=INT · imp=CPL · nat=CMP,ENG · lar=23.2.2 · st=ND
+      - **23.2.2.1** Exclusão mútua e locks · tipo=CNC · dom=INT · imp=CPL · nat=CMP,ENG · lar=23.2.2.1 · st=ND
+      - **23.2.2.2** Algoritmos lock-free e wait-free · tipo=CNC · dom=INT · imp=CPL · nat=CMP,ENG · lar=23.2.2.2 · st=ND
+    - **23.2.3** Atores e CSP · tipo=CNC · dom=INT · imp=CPL · nat=CMP,ENG · lar=23.2.3 · st=ND
+      - **23.2.3.1** Modelo de atores · tipo=CNC · dom=INT · imp=CPL · nat=CMP,ENG · lar=23.2.3.1 · st=ND
+      - **23.2.3.2** Processos sequenciais comunicantes (CSP) · tipo=CNC · dom=INT · imp=CPL · nat=CMP,ENG · lar=23.2.3.2 · st=ND
+    - **23.2.4** E/S assíncrona e laços de eventos · tipo=CNC · dom=INT · imp=CPL · nat=CMP,ENG · lar=23.2.4 · st=ND
+    - **23.2.5** Paralelismo de dados e de tarefas · tipo=CNC · dom=INT · imp=CPL · nat=CMP,ENG · lar=23.2.5 · st=ND
+    - **23.2.6** Condições de corrida e depuração de concorrência · tipo=CNC · dom=INT · imp=CPL · nat=CMP,ENG · lar=23.2.6 · st=ND
+  - **23.3** Sistemas em larga escala · tipo=ORG · st=ND — Padrões de larga escala e middleware.
+    - **23.3.1** Padrões e componentes · tipo=CNC · dom=INT · imp=CPL · nat=CMP,ENG · lar=23.3.1 · st=ND
+      - **23.3.1.1** Balanceamento de carga e caching · tipo=CNC · dom=INT · imp=CPL · nat=CMP,ENG · lar=23.3.1.1 · st=ND
+        - **23.3.1.1.1** Balanceamento de carga · tipo=CNC · dom=INT · imp=CPL · nat=CMP,ENG · lar=23.3.1.1.1 · st=ND
+        - **23.3.1.1.2** Caching · tipo=CNC · dom=INT · imp=CPL · nat=CMP,ENG · lar=23.3.1.1.2 · st=ND
+      - **23.3.1.2** Filas e mensageria · tipo=CNC · dom=INT · imp=CPL · nat=CMP,ENG · lar=23.3.1.2 · st=ND
+      - **23.3.1.3** RPC e APIs de serviço · tipo=CNC · dom=INT · imp=CPL · nat=CMP,ENG · lar=23.3.1.3 · st=ND
+      - **23.3.1.4** Backpressure e controle de fluxo · tipo=CNC · dom=INT · imp=CPL · nat=CMP,ENG · lar=23.3.1.4 · st=ND
+      - **23.3.1.5** Idempotência, sagas e event sourcing · tipo=CNC · dom=INT · imp=CPL · nat=CMP,ENG · lar=23.3.1.5 · st=ND
+        - **23.3.1.5.1** Idempotência · tipo=CNC · dom=INT · imp=CPL · nat=CMP,ENG · lar=23.3.1.5.1 · st=ND
+        - **23.3.1.5.2** Sagas · tipo=CNC · dom=INT · imp=CPL · nat=CMP,ENG · lar=23.3.1.5.2 · st=ND
+        - **23.3.1.5.3** Event sourcing · tipo=CNC · dom=INT · imp=CPL · nat=CMP,ENG · lar=23.3.1.5.3 · st=ND
+      - **23.3.1.6** Rate limiting e proteção de serviços · tipo=CNC · dom=INT · imp=CPL · nat=CMP,ENG · lar=23.3.1.6 · st=ND
+      - **23.3.1.7** Rastreamento distribuído · tipo=CNC · dom=INT · imp=CPL · nat=CMP,ENG · lar=23.3.1.7 · st=ND
+    - **23.3.2** Middleware e comunicação · tipo=ORG · st=ND
+      - **23.3.2.1** gRPC · tipo=TCN · dom=INT · imp=CPL · nat=CMP,ENG · lar=23.3.2.1 · st=ND · mat=CON · ver=NV
+      - **23.3.2.2** RabbitMQ · tipo=TCN · dom=INT · imp=CPL · nat=CMP,ENG · lar=23.3.2.2 · st=ND · mat=CON · ver=NV
+      - **23.3.2.3** NATS · tipo=TCN · dom=INT · imp=CPL · nat=CMP,ENG · lar=23.3.2.3 · st=ND · mat=CON · ver=NV
+      - **23.3.2.4** Apache Pulsar · tipo=TCN · dom=INT · imp=CPL · nat=CMP,ENG · lar=23.3.2.4 · st=ND · mat=CON · ver=NV
+      - **23.3.2.5** etcd · tipo=TCN · dom=INT · imp=CPL · nat=CMP,ENG · lar=23.3.2.5 · st=ND · mat=CON · ver=NV
+      - **23.3.2.6** Apache ZooKeeper · tipo=TCN · dom=INT · imp=CPL · nat=CMP,ENG · lar=23.3.2.6 · st=ND · mat=CON · ver=NV
+  - **23.4** Computação distribuída para dados e ML · tipo=ORG · st=ND — Modelos de execução distribuída e frameworks como Ray.
+    - **23.4.1** Modelos de execução distribuída · tipo=CNC · dom=AVA · imp=CPL · nat=CMP,ENG · lar=23.4.1 · st=ND
+      - **23.4.1.1** Servidores de parâmetros · tipo=CNC · dom=AVA · imp=CPL · nat=CMP,ENG · lar=23.4.1.1 · st=ND
+      - **23.4.1.2** Grafos de tarefas e atores distribuídos · tipo=CNC · dom=AVA · imp=CPL · nat=CMP,ENG · lar=23.4.1.2 · st=ND
+      - **23.4.1.3** Agendamento de gangues (gang scheduling) · tipo=CNC · dom=AVA · imp=CPL · nat=CMP,ENG · lar=23.4.1.3 · st=ND
+      - **23.4.1.4** Escalonamento de GPUs em clusters compartilhados · tipo=CNC · dom=AVA · imp=CPL · nat=CMP,ENG · lar=23.4.1.4 · st=ND
+    - **23.4.2** Ray · tipo=TCN · dom=AVA · imp=CPL · nat=CMP,ENG · lar=23.4.2 · st=ND · mat=CON · ver=NV
+  - **23.5** Verificação de sistemas distribuídos · tipo=ORG · st=ND — Especificação, teste de consistência e TLA+.
+    - **23.5.1** Métodos de verificação · tipo=CNC · dom=AVA · imp=CPL · nat=CMP,ENG · lar=23.5.1 · st=ND
+      - **23.5.1.1** Especificação e modelagem de protocolos · tipo=CNC · dom=AVA · imp=CPL · nat=CMP,ENG · lar=23.5.1.1 · st=ND
+      - **23.5.1.2** Teste de consistência (estilo Jepsen) · tipo=CNC · dom=AVA · imp=CPL · nat=CMP,ENG · lar=23.5.1.2 · st=ND
+      - **23.5.1.3** Teste por simulação determinística · tipo=CNC · dom=AVA · imp=CPL · nat=CMP,ENG · lar=23.5.1.3 · st=ND
+    - **23.5.2** TLA+ · tipo=TCN · dom=AVA · imp=ESP · nat=CMP,ENG · lar=23.5.2 · st=ND · mat=CON · ver=NV
+
+## 24.0 Cloud computing, infraestrutura, contêineres e orquestração
+
+- **24.0** Cloud computing, infraestrutura, contêineres e orquestração · tipo=ORG · st=ND — Nuvem, contêineres, Kubernetes, infraestrutura como código e serviços de nuvem para dados e ML.
+  - **24.1** Modelos e recursos de nuvem · tipo=CNC · dom=BAS · imp=FUN · nat=OPS,ENG · lar=24.1 · st=ND
+    - **24.1.1** Modelos de serviço (IaaS, PaaS, SaaS, FaaS) · tipo=CNC · dom=BAS · imp=FUN · nat=OPS,ENG · lar=24.1.1 · st=ND
+    - **24.1.2** Nuvem pública, privada, híbrida e multicloud · tipo=CNC · dom=BAS · imp=FUN · nat=OPS,ENG · lar=24.1.2 · st=ND
+    - **24.1.3** Regiões, zonas e disponibilidade · tipo=CNC · dom=BAS · imp=FUN · nat=OPS,ENG · lar=24.1.3 · st=ND
+    - **24.1.4** Redes virtuais (VPC) e conectividade · tipo=CNC · dom=BAS · imp=FUN · nat=OPS,ENG · lar=24.1.4 · st=ND
+    - **24.1.5** Identidade e controle de acesso (IAM) · tipo=CNC · dom=BAS · imp=FUN · nat=OPS,ENG · lar=24.1.5 · st=ND
+    - **24.1.6** Armazenamento de objetos, bloco e arquivos · tipo=CNC · dom=BAS · imp=FUN · nat=OPS,ENG · lar=24.1.6 · st=ND
+      - **24.1.6.1** Armazenamento de objetos · tipo=CNC · dom=BAS · imp=FUN · nat=OPS,ENG · lar=24.1.6.1 · st=ND
+      - **24.1.6.2** Armazenamento em bloco · tipo=CNC · dom=BAS · imp=FUN · nat=OPS,ENG · lar=24.1.6.2 · st=ND
+      - **24.1.6.3** Armazenamento de arquivos · tipo=CNC · dom=BAS · imp=FUN · nat=OPS,ENG · lar=24.1.6.3 · st=ND
+    - **24.1.7** Computação: VMs, spot e bare metal · tipo=CNC · dom=BAS · imp=FUN · nat=OPS,ENG · lar=24.1.7 · st=ND
+      - **24.1.7.1** Máquinas virtuais · tipo=CNC · dom=BAS · imp=FUN · nat=OPS,ENG · lar=24.1.7.1 · st=ND
+      - **24.1.7.2** Instâncias spot e preemptíveis · tipo=CNC · dom=BAS · imp=FUN · nat=OPS,ENG · lar=24.1.7.2 · st=ND
+      - **24.1.7.3** Bare metal · tipo=CNC · dom=BAS · imp=FUN · nat=OPS,ENG · lar=24.1.7.3 · st=ND
+    - **24.1.8** Serverless · tipo=CNC · dom=BAS · imp=FUN · nat=OPS,ENG · lar=24.1.8 · st=ND
+    - **24.1.9** Custos e modelos de preço · tipo=CNC · dom=BAS · imp=FUN · nat=OPS,ENG · lar=24.1.9 · st=ND
+    - **24.1.10** Residência e soberania de dados · tipo=CNC · dom=BAS · imp=FUN · nat=OPS,ENG · lar=24.1.10 · st=ND
+  - **24.2** Contêineres e virtualização · tipo=ORG · st=ND — Imagens OCI, runtimes e ferramentas de contêiner.
+    - **24.2.1** Contêineres · tipo=CNC · dom=BAS · imp=FUN · nat=OPS,ENG · lar=24.2.1 · st=ND
+      - **24.2.1.1** Imagens OCI e camadas · tipo=CNC · dom=BAS · imp=FUN · nat=OPS,ENG · lar=24.2.1.1 · st=ND
+      - **24.2.1.2** Dockerfile e builds otimizados · tipo=CNC · dom=BAS · imp=FUN · nat=OPS,ENG · lar=24.2.1.2 · st=ND
+      - **24.2.1.3** Registries de imagens · tipo=CNC · dom=BAS · imp=FUN · nat=OPS,ENG · lar=24.2.1.3 · st=ND
+      - **24.2.1.4** Runtimes de contêiner · tipo=CNC · dom=BAS · imp=FUN · nat=OPS,ENG · lar=24.2.1.4 · st=ND
+      - **24.2.1.5** Virtualização e microVMs · tipo=CNC · dom=BAS · imp=FUN · nat=OPS,ENG · lar=24.2.1.5 · st=ND
+        - **24.2.1.5.1** Virtualização · tipo=CNC · dom=BAS · imp=FUN · nat=OPS,ENG · lar=24.2.1.5.1 · st=ND
+        - **24.2.1.5.2** MicroVMs · tipo=CNC · dom=BAS · imp=FUN · nat=OPS,ENG · lar=24.2.1.5.2 · st=ND
+    - **24.2.2** Ferramentas de contêiner · tipo=ORG · st=ND
+      - **24.2.2.1** Docker · tipo=TCN · dom=BAS · imp=CPL · nat=OPS,PRT · lar=24.2.2.1 · st=ND · mat=CON · ver=NV
+      - **24.2.2.2** Podman · tipo=TCN · dom=BAS · imp=CPL · nat=OPS,PRT · lar=24.2.2.2 · st=ND · mat=CON · ver=NV
+      - **24.2.2.3** containerd · tipo=TCN · dom=BAS · imp=CPL · nat=OPS,PRT · lar=24.2.2.3 · st=ND · mat=CON · ver=NV
+      - **24.2.2.4** Firecracker · tipo=TCN · dom=BAS · imp=CPL · nat=OPS,PRT · lar=24.2.2.4 · st=ND · mat=CON · ver=NV
+  - **24.3** Orquestração com Kubernetes · tipo=ORG · st=ND — Conceitos de Kubernetes e seu ecossistema.
+    - **24.3.1** Conceitos de Kubernetes · tipo=CNC · dom=INT · imp=CPL · nat=OPS,ENG · lar=24.3.1 · st=ND
+      - **24.3.1.1** Arquitetura do Kubernetes · tipo=CNC · dom=INT · imp=CPL · nat=OPS,ENG · lar=24.3.1.1 · st=ND
+      - **24.3.1.2** Workloads (Deployments, Jobs, StatefulSets) · tipo=CNC · dom=INT · imp=CPL · nat=OPS,ENG · lar=24.3.1.2 · st=ND
+      - **24.3.1.3** Escalonamento e GPUs em Kubernetes · tipo=CNC · dom=INT · imp=CPL · nat=OPS,ENG · lar=24.3.1.3 · st=ND
+        - **24.3.1.3.1** Escalonamento de pods · tipo=CNC · dom=INT · imp=CPL · nat=OPS,ENG · lar=24.3.1.3.1 · st=ND
+        - **24.3.1.3.2** GPUs em Kubernetes · tipo=CNC · dom=INT · imp=CPL · nat=OPS,ENG · lar=24.3.1.3.2 · st=ND
+      - **24.3.1.4** Autoscaling (HPA, KEDA, cluster autoscaler) · tipo=CNC · dom=INT · imp=CPL · nat=OPS,ENG · lar=24.3.1.4 · st=ND
+        - **24.3.1.4.1** Autoscaling de pods · tipo=CNC · dom=INT · imp=CPL · nat=OPS,ENG · lar=24.3.1.4.1 · st=ND
+        - **24.3.1.4.2** Autoscaling orientado a eventos · tipo=CNC · dom=INT · imp=CPL · nat=OPS,ENG · lar=24.3.1.4.2 · st=ND
+        - **24.3.1.4.3** Autoscaling de nós · tipo=CNC · dom=INT · imp=CPL · nat=OPS,ENG · lar=24.3.1.4.3 · st=ND
+      - **24.3.1.5** Rede, ingress e service mesh · tipo=CNC · dom=INT · imp=CPL · nat=OPS,ENG · lar=24.3.1.5 · st=ND
+        - **24.3.1.5.1** Rede e CNI · tipo=CNC · dom=INT · imp=CPL · nat=OPS,ENG · lar=24.3.1.5.1 · st=ND
+        - **24.3.1.5.2** Ingress e gateways · tipo=CNC · dom=INT · imp=CPL · nat=OPS,ENG · lar=24.3.1.5.2 · st=ND
+        - **24.3.1.5.3** Service mesh · tipo=CNC · dom=INT · imp=CPL · nat=OPS,ENG · lar=24.3.1.5.3 · st=ND
+      - **24.3.1.6** Armazenamento e CSI · tipo=CNC · dom=INT · imp=CPL · nat=OPS,ENG · lar=24.3.1.6 · st=ND
+      - **24.3.1.7** Operadores e CRDs · tipo=CNC · dom=INT · imp=CPL · nat=OPS,ENG · lar=24.3.1.7 · st=ND
+      - **24.3.1.8** Multi-tenancy, quotas e filas de jobs · tipo=CNC · dom=INT · imp=CPL · nat=OPS,ENG · lar=24.3.1.8 · st=ND
+        - **24.3.1.8.1** Multi-tenancy em clusters · tipo=CNC · dom=INT · imp=CPL · nat=OPS,ENG · lar=24.3.1.8.1 · st=ND
+        - **24.3.1.8.2** Quotas de recursos · tipo=CNC · dom=INT · imp=CPL · nat=OPS,ENG · lar=24.3.1.8.2 · st=ND
+        - **24.3.1.8.3** Filas de jobs · tipo=CNC · dom=INT · imp=CPL · nat=OPS,ENG · lar=24.3.1.8.3 · st=ND
+      - **24.3.1.9** Helm e Kustomize · tipo=CNC · dom=INT · imp=CPL · nat=OPS,ENG · lar=24.3.1.9 · st=ND
+      - **24.3.1.10** Segurança e políticas em clusters · tipo=CNC · dom=INT · imp=CPL · nat=OPS,ENG · lar=24.3.1.10 · st=ND
+    - **24.3.2** Ecossistema Kubernetes · tipo=ORG · st=ND
+      - **24.3.2.1** Kubernetes · tipo=TCN · dom=INT · imp=CPL · nat=OPS,ENG · lar=24.3.2.1 · st=ND · mat=CON · ver=NV
+      - **24.3.2.2** Helm · tipo=TCN · dom=INT · imp=CPL · nat=OPS,ENG · lar=24.3.2.2 · st=ND · mat=CON · ver=NV
+      - **24.3.2.3** Kustomize · tipo=TCN · dom=INT · imp=CPL · nat=OPS,ENG · lar=24.3.2.3 · st=ND · mat=CON · ver=NV
+      - **24.3.2.4** Istio · tipo=TCN · dom=INT · imp=CPL · nat=OPS,ENG · lar=24.3.2.4 · st=ND · mat=CON · ver=NV
+      - **24.3.2.5** Cilium · tipo=TCN · dom=INT · imp=CPL · nat=OPS,ENG · lar=24.3.2.5 · st=ND · mat=CON · ver=NV
+      - **24.3.2.6** KEDA · tipo=TCN · dom=INT · imp=CPL · nat=OPS,ENG · lar=24.3.2.6 · st=ND · mat=CON · ver=NV
+      - **24.3.2.7** Karpenter · tipo=TCN · dom=INT · imp=CPL · nat=OPS,ENG · lar=24.3.2.7 · st=ND · mat=CON · ver=NV
+      - **24.3.2.8** NVIDIA GPU Operator · tipo=TCN · dom=INT · imp=CPL · nat=OPS,ENG · lar=24.3.2.8 · st=ND · mat=CON · ver=NV
+      - **24.3.2.9** Kueue · tipo=TCN · dom=INT · imp=CPL · nat=OPS,ENG · lar=24.3.2.9 · st=ND · mat=EME · ver=NV
+      - **24.3.2.10** Volcano · tipo=TCN · dom=INT · imp=CPL · nat=OPS,ENG · lar=24.3.2.10 · st=ND · mat=EME · ver=NV
+  - **24.4** Infraestrutura como código e automação · tipo=ORG · st=ND — IaC, segredos, políticas e ferramentas.
+    - **24.4.1** IaC e configuração · tipo=CNC · dom=INT · imp=CPL · nat=OPS,ENG · lar=24.4.1 · st=ND
+      - **24.4.1.1** Estado declarativo e drift de infraestrutura · tipo=CNC · dom=INT · imp=CPL · nat=OPS,ENG · lar=24.4.1.1 · st=ND
+      - **24.4.1.2** Gestão de segredos e chaves · tipo=CNC · dom=INT · imp=CPL · nat=OPS,ENG · lar=24.4.1.2 · st=ND
+      - **24.4.1.3** Política como código · tipo=CNC · dom=INT · imp=CPL · nat=OPS,ENG · lar=24.4.1.3 · st=ND
+      - **24.4.1.4** Imagens imutáveis · tipo=CNC · dom=INT · imp=CPL · nat=OPS,ENG · lar=24.4.1.4 · st=ND
+    - **24.4.2** Ferramentas de IaC · tipo=ORG · st=ND
+      - **24.4.2.1** Provisionamento declarativo de infraestrutura · tipo=ORG · st=ND — Ferramentas de provisionamento declarativo de infraestrutura como código, com ecossistema de provedores e módulos; cada ferramenta é um nó TCN.
+        - **24.4.2.1.1** Terraform · tipo=TCN · dom=INT · imp=CPL · nat=OPS,ENG · lar=24.4.2.1.1 · st=ND · mat=CON · ver=NV
+        - **24.4.2.1.2** OpenTofu · tipo=TCN · dom=INT · imp=CPL · nat=OPS,ENG · lar=24.4.2.1.2 · st=ND · mat=CON · ver=NV
+      - **24.4.2.2** Pulumi · tipo=TCN · dom=INT · imp=CPL · nat=OPS,ENG · lar=24.4.2.2 · st=ND · mat=CON · ver=NV
+      - **24.4.2.3** Ansible · tipo=TCN · dom=INT · imp=CPL · nat=OPS,ENG · lar=24.4.2.3 · st=ND · mat=CON · ver=NV
+      - **24.4.2.4** AWS CloudFormation · tipo=TCN · dom=INT · imp=CPL · nat=OPS,ENG · lar=24.4.2.4 · st=ND · mat=CON · ver=NV
+      - **24.4.2.5** Crossplane · tipo=TCN · dom=INT · imp=CPL · nat=OPS,ENG · lar=24.4.2.5 · st=ND · mat=CON · ver=NV
+      - **24.4.2.6** Packer · tipo=TCN · dom=INT · imp=CPL · nat=OPS,ENG · lar=24.4.2.6 · st=ND · mat=CON · ver=NV
+      - **24.4.2.7** HashiCorp Vault · tipo=TCN · dom=INT · imp=CPL · nat=OPS,ENG · lar=24.4.2.7 · st=ND · mat=CON · ver=NV
+      - **24.4.2.8** Open Policy Agent · tipo=TCN · dom=INT · imp=CPL · nat=OPS,ENG · lar=24.4.2.8 · st=ND · mat=CON · ver=NV
+  - **24.5** Serviços de nuvem para dados e ML · tipo=ORG · st=ND — Plataformas de nuvem e serviços de ML e IA.
+    - **24.5.1** Plataformas de nuvem · tipo=ORG · st=ND
+      - **24.5.1.1** Amazon Web Services · tipo=TCN · dom=INT · imp=CPL · nat=OPS,PRT · lar=24.5.1.1 · st=ND · mat=CON · ver=NV
+      - **24.5.1.2** Google Cloud · tipo=TCN · dom=INT · imp=CPL · nat=OPS,PRT · lar=24.5.1.2 · st=ND · mat=CON · ver=NV
+      - **24.5.1.3** Microsoft Azure · tipo=TCN · dom=INT · imp=CPL · nat=OPS,PRT · lar=24.5.1.3 · st=ND · mat=CON · ver=NV
+    - **24.5.2** Serviços de ML e de IA · tipo=ORG · st=ND
+      - **24.5.2.1** Amazon SageMaker AI · tipo=TCN · dom=INT · imp=CPL · nat=OPS,PRT · lar=24.5.2.1 · st=ND · mat=CON · ver=NV
+      - **24.5.2.2** Amazon Bedrock · tipo=TCN · dom=INT · imp=CPL · nat=OPS,PRT · lar=24.5.2.2 · st=ND · mat=CON · ver=NV
+      - **24.5.2.3** Google Vertex AI · tipo=TCN · dom=INT · imp=CPL · nat=OPS,PRT · lar=24.5.2.3 · st=ND · mat=CON · ver=NV
+      - **24.5.2.4** Microsoft Azure Machine Learning · tipo=TCN · dom=INT · imp=CPL · nat=OPS,PRT · lar=24.5.2.4 · st=ND · mat=CON · ver=NV
+      - **24.5.2.5** Microsoft Azure AI Foundry · tipo=TCN · dom=INT · imp=CPL · nat=OPS,PRT · lar=24.5.2.5 · st=ND · mat=CON · ver=NV
+      - **24.5.2.6** CoreWeave · tipo=TCN · dom=INT · imp=CPL · nat=OPS,PRT · lar=24.5.2.6 · st=ND · mat=EME · ver=NV
+      - **24.5.2.7** Lambda · tipo=TCN · dom=INT · imp=CPL · nat=OPS,PRT · lar=24.5.2.7 · st=ND · mat=EME · ver=NV
+      - **24.5.2.8** Modal · tipo=TCN · dom=INT · imp=CPL · nat=OPS,PRT · lar=24.5.2.8 · st=ND · mat=EME · ver=NV
+      - **24.5.2.9** RunPod · tipo=TCN · dom=INT · imp=CPL · nat=OPS,PRT · lar=24.5.2.9 · st=ND · mat=EME · ver=NV
+      - **24.5.2.10** Together AI · tipo=TCN · dom=INT · imp=CPL · nat=OPS,PRT · lar=24.5.2.10 · st=ND · mat=EME · ver=NV
+      - **24.5.2.11** Replicate · tipo=TCN · dom=INT · imp=CPL · nat=OPS,PRT · lar=24.5.2.11 · st=ND · mat=EME · ver=NV
+      - **24.5.2.12** Baseten · tipo=TCN · dom=INT · imp=CPL · nat=OPS,PRT · lar=24.5.2.12 · st=ND · mat=EME · ver=NV
+    - ↪ [→ 7.6.1.1] Databricks · relação=VER · motivo=plataforma de dados em 7.x
+  - **24.6** Métricas, logs e traces · tipo=ORG · st=ND — Stack de observabilidade de infraestrutura.
+    - **24.6.1** Prometheus · tipo=TCN · dom=INT · imp=CPL · nat=OPS,ENG · lar=24.6.1 · st=ND · mat=CON · ver=NV
+    - **24.6.2** Grafana · tipo=TCN · dom=INT · imp=CPL · nat=OPS,ENG · lar=24.6.2 · st=ND · mat=CON · ver=NV
+    - **24.6.3** Loki · tipo=TCN · dom=INT · imp=CPL · nat=OPS,ENG · lar=24.6.3 · st=ND · mat=CON · ver=NV
+    - **24.6.4** Backends de rastreamento distribuído · tipo=ORG · st=ND — Sistemas de armazenamento e consulta de traces distribuídos; cada sistema é um nó TCN.
+      - **24.6.4.1** Jaeger · tipo=TCN · dom=INT · imp=CPL · nat=OPS,ENG · lar=24.6.4.1 · st=ND · mat=CON · ver=NV
+      - **24.6.4.2** Grafana Tempo · tipo=TCN · dom=INT · imp=CPL · nat=OPS,ENG · lar=24.6.4.2 · st=ND · mat=CON · ver=NV
+    - **24.6.5** OpenTelemetry Collector · tipo=TCN · dom=INT · imp=CPL · nat=OPS,ENG · lar=24.6.5 · st=ND · mat=CON · ver=NV
+  - **24.7** Engenharia de plataforma · tipo=ORG · st=ND — Plataformas internas de desenvolvedores e golden paths.
+    - **24.7.1** Plataformas internas de desenvolvedores · tipo=CNC · dom=INT · imp=CPL · nat=OPS,ENG · lar=24.7.1 · st=ND
+      - **24.7.1.1** Golden paths e plataformas internas · tipo=CNC · dom=INT · imp=CPL · nat=OPS,ENG · lar=24.7.1.1 · st=ND
+      - **24.7.1.2** Self-service de infraestrutura · tipo=CNC · dom=INT · imp=CPL · nat=OPS,ENG · lar=24.7.1.2 · st=ND
+    - **24.7.2** Backstage · tipo=TCN · dom=INT · imp=CPL · nat=OPS,ENG · lar=24.7.2 · st=ND · mat=CON · ver=NV
+  - **24.8** Serverless e edge · tipo=CNC · dom=INT · imp=CPL · nat=OPS,ENG · lar=24.8 · st=ND
+    - **24.8.1** Funções como serviço · tipo=CNC · dom=INT · imp=CPL · nat=OPS,ENG · lar=24.8.1 · st=ND
+    - **24.8.2** GPUs serverless · tipo=CNC · dom=INT · imp=CPL · nat=OPS,ENG · lar=24.8.2 · st=ND
+    - **24.8.3** CDN e computação de borda · tipo=CNC · dom=INT · imp=CPL · nat=OPS,ENG · lar=24.8.3 · st=ND
+    - **24.8.4** WebAssembly e WebGPU para inferência no navegador · tipo=CNC · dom=INT · imp=CPL · nat=OPS,ENG · lar=24.8.4 · st=ND
+      - **24.8.4.1** Inferência no navegador com WebAssembly · tipo=CNC · dom=INT · imp=CPL · nat=OPS,ENG · lar=24.8.4.1 · st=ND
+      - **24.8.4.2** Inferência no navegador com WebGPU · tipo=CNC · dom=INT · imp=CPL · nat=OPS,ENG · lar=24.8.4.2 · st=ND
+
+## 25.0 Arquitetura de software e de sistemas de IA
+
+- **25.0** Arquitetura de software e de sistemas de IA · tipo=ORG · st=ND — Estilos arquiteturais, projeto de sistemas, arquiteturas de ML, de IA generativa e de agentes.
+  - **25.1** Fundamentos de arquitetura de software · tipo=ORG · st=ND — Atributos de qualidade, estilos e projeto de APIs.
+    - **25.1.1** Atributos de qualidade e estilos · tipo=CNC · dom=INT · imp=FUN · nat=ARQ,ENG · lar=25.1.1 · st=ND
+      - **25.1.1.1** Atributos de qualidade (ISO/IEC 25010) · tipo=CNC · dom=INT · imp=FUN · nat=ARQ,ENG · lar=25.1.1.1 · st=ND
+      - **25.1.1.2** Monólitos, microsserviços e modularidade · tipo=CNC · dom=INT · imp=FUN · nat=ARQ,ENG · lar=25.1.1.2 · st=ND
+        - **25.1.1.2.1** Monólitos e modularidade · tipo=CNC · dom=INT · imp=FUN · nat=ARQ,ENG · lar=25.1.1.2.1 · st=ND
+        - **25.1.1.2.2** Microsserviços · tipo=CNC · dom=INT · imp=FUN · nat=ARQ,ENG · lar=25.1.1.2.2 · st=ND
+      - **25.1.1.3** Arquiteturas orientadas a eventos · tipo=CNC · dom=INT · imp=FUN · nat=ARQ,ENG · lar=25.1.1.3 · st=ND
+      - **25.1.1.4** Arquitetura hexagonal e camadas · tipo=CNC · dom=INT · imp=FUN · nat=ARQ,ENG · lar=25.1.1.4 · st=ND
+      - **25.1.1.5** Avaliação de trade-offs (ATAM) · tipo=CNC · dom=INT · imp=FUN · nat=ARQ,ENG · lar=25.1.1.5 · st=ND
+      - **25.1.1.6** Documentação arquitetural (C4) · tipo=CNC · dom=INT · imp=FUN · nat=ARQ,ENG · lar=25.1.1.6 · st=ND
+    - **25.1.2** Projeto de APIs · tipo=CNC · dom=INT · imp=FUN · nat=ARQ,ENG · lar=25.1.2 · st=ND
+      - **25.1.2.1** REST e design de recursos · tipo=CNC · dom=INT · imp=FUN · nat=ARQ,ENG · lar=25.1.2.1 · st=ND
+      - **25.1.2.2** GraphQL · tipo=CNC · dom=INT · imp=FUN · nat=ARQ,ENG · lar=25.1.2.2 · st=ND
+      - **25.1.2.3** Contratos, versionamento e compatibilidade · tipo=CNC · dom=INT · imp=FUN · nat=ARQ,ENG · lar=25.1.2.3 · st=ND
+      - **25.1.2.4** Autenticação e autorização em APIs · tipo=CNC · dom=INT · imp=FUN · nat=ARQ,ENG · lar=25.1.2.4 · st=ND
+    - **25.1.3** Frameworks e bibliotecas para APIs · tipo=ORG · st=ND
+      - **25.1.3.1** FastAPI · tipo=TCN · dom=INT · imp=FUN · nat=PRG,ENG · lar=25.1.3.1 · st=ND · mat=CON · ver=NV
+      - **25.1.3.2** Flask · tipo=TCN · dom=INT · imp=FUN · nat=PRG,ENG · lar=25.1.3.2 · st=ND · mat=CON · ver=NV
+      - **25.1.3.3** Django · tipo=TCN · dom=INT · imp=FUN · nat=PRG,ENG · lar=25.1.3.3 · st=ND · mat=CON · ver=NV
+      - **25.1.3.4** Pydantic · tipo=TCN · dom=INT · imp=FUN · nat=PRG,ENG · lar=25.1.3.4 · st=ND · mat=CON · ver=NV
+      - **25.1.3.5** Servidores de aplicação ASGI e WSGI para Python · tipo=ORG · st=ND — Servidores que executam aplicações web Python sobre as interfaces ASGI e WSGI; cada servidor é um nó TCN.
+        - **25.1.3.5.1** Uvicorn · tipo=TCN · dom=INT · imp=FUN · nat=PRG,ENG · lar=25.1.3.5.1 · st=ND · mat=CON · ver=NV
+        - **25.1.3.5.2** Gunicorn · tipo=TCN · dom=INT · imp=FUN · nat=PRG,ENG · lar=25.1.3.5.2 · st=ND · mat=CON · ver=NV
+  - **25.2** Padrões de arquitetura de ML · tipo=CNC · dom=INT · imp=CPL · nat=ARQ,ENG · lar=25.2 · st=ND
+    - **25.2.1** Pontuação em lote, online e em streaming · tipo=CNC · dom=INT · imp=CPL · nat=ARQ,ENG · lar=25.2.1 · st=ND
+    - **25.2.2** Arquiteturas multiestágio (recuperação e ranking) · tipo=CNC · dom=INT · imp=CPL · nat=ARQ,ENG · lar=25.2.2 · st=ND
+    - **25.2.3** Cascatas e roteamento de modelos · tipo=CNC · dom=INT · imp=CPL · nat=ARQ,ENG · lar=25.2.3 · st=ND
+    - **25.2.4** Divisão borda-nuvem · tipo=CNC · dom=INT · imp=CPL · nat=ARQ,ENG · lar=25.2.4 · st=ND
+    - **25.2.5** Sistemas com humano no loop · tipo=CNC · dom=INT · imp=CPL · nat=ARQ,ENG · lar=25.2.5 · st=ND
+    - **25.2.6** Serviço de modelos multi-inquilino · tipo=CNC · dom=INT · imp=CPL · nat=ARQ,ENG · lar=25.2.6 · st=ND
+    - **25.2.7** Arquiteturas de referência de provedores · tipo=CNC · dom=INT · imp=CPL · nat=ARQ,ENG · lar=25.2.7 · st=ND
+  - **25.3** Componentes e padrões · tipo=CNC · dom=INT · imp=CPL · nat=ARQ,ENG · lar=25.3 · st=ND
+    - **25.3.1** Gateway de LLM e orquestração · tipo=CNC · dom=INT · imp=CPL · nat=ARQ,ENG · lar=25.3.1 · st=ND
+      - **25.3.1.1** Gateway de LLM · tipo=CNC · dom=INT · imp=CPL · nat=ARQ,ENG · lar=25.3.1.1 · st=ND
+      - **25.3.1.2** Orquestração de chamadas de LLM · tipo=CNC · dom=INT · imp=CPL · nat=ARQ,ENG · lar=25.3.1.2 · st=ND
+    - **25.3.2** Camadas de guardrails e de moderação · tipo=CNC · dom=INT · imp=CPL · nat=ARQ,ENG · lar=25.3.2 · st=ND
+      - **25.3.2.1** Camadas de guardrails · tipo=CNC · dom=INT · imp=CPL · nat=ARQ,ENG · lar=25.3.2.1 · st=ND
+      - **25.3.2.2** Camadas de moderação · tipo=CNC · dom=INT · imp=CPL · nat=ARQ,ENG · lar=25.3.2.2 · st=ND
+    - **25.3.3** Armazenamento de memória e de contexto · tipo=CNC · dom=INT · imp=CPL · nat=ARQ,ENG · lar=25.3.3 · st=ND
+    - **25.3.4** Filas assíncronas e execução de agentes · tipo=CNC · dom=INT · imp=CPL · nat=ARQ,ENG · lar=25.3.4 · st=ND
+      - **25.3.4.1** Filas assíncronas · tipo=CNC · dom=INT · imp=CPL · nat=ARQ,ENG · lar=25.3.4.1 · st=ND
+      - **25.3.4.2** Execução assíncrona de agentes · tipo=CNC · dom=INT · imp=CPL · nat=ARQ,ENG · lar=25.3.4.2 · st=ND
+    - **25.3.5** Isolamento de inquilinos e residência de dados · tipo=CNC · dom=INT · imp=CPL · nat=ARQ,ENG · lar=25.3.5 · st=ND
+      - **25.3.5.1** Isolamento de inquilinos · tipo=CNC · dom=INT · imp=CPL · nat=ARQ,ENG · lar=25.3.5.1 · st=ND
+      - **25.3.5.2** Residência de dados · tipo=CNC · dom=INT · imp=CPL · nat=ARQ,ENG · lar=25.3.5.2 · st=ND
+    - **25.3.6** Compromissos de custo, latência e qualidade · tipo=CNC · dom=INT · imp=CPL · nat=ARQ,ENG · lar=25.3.6 · st=ND
+  - **25.4** Projeto e dimensionamento · tipo=CNC · dom=INT · imp=CPL · nat=ARQ,ENG · lar=25.4 · st=ND
+    - **25.4.1** Estimativa de capacidade · tipo=CNC · dom=INT · imp=CPL · nat=ARQ,ENG · lar=25.4.1 · st=ND
+    - **25.4.2** Disponibilidade e degradação graciosa · tipo=CNC · dom=INT · imp=CPL · nat=ARQ,ENG · lar=25.4.2 · st=ND
+    - **25.4.3** Projeto orientado a SLO · tipo=CNC · dom=INT · imp=CPL · nat=ARQ,ENG · lar=25.4.3 · st=ND
+    - **25.4.4** Load shedding · tipo=CNC · dom=INT · imp=CPL · nat=ARQ,ENG · lar=25.4.4 · st=ND
+    - **25.4.5** Projetos de referência (feeds, busca, recomendação, anúncios) · tipo=CNC · dom=INT · imp=CPL · nat=ARQ,ENG · lar=25.4.5 · st=ND
+  - **25.5** Qualidades transversais · tipo=CNC · dom=INT · imp=CPL · nat=ARQ,ENG · lar=25.5 · st=ND
+    - **25.5.1** Privacidade por projeto · tipo=CNC · dom=INT · imp=CPL · nat=ARQ,ENG · lar=25.5.1 · st=ND
+    - **25.5.2** Auditabilidade e explicabilidade por projeto · tipo=CNC · dom=INT · imp=CPL · nat=ARQ,ENG · lar=25.5.2 · st=ND
+      - **25.5.2.1** Auditabilidade por projeto · tipo=CNC · dom=INT · imp=CPL · nat=ARQ,ENG · lar=25.5.2.1 · st=ND
+      - **25.5.2.2** Explicabilidade por projeto · tipo=CNC · dom=INT · imp=CPL · nat=ARQ,ENG · lar=25.5.2.2 · st=ND
+    - **25.5.3** Modelagem de ameaças arquitetural · tipo=CNC · dom=INT · imp=CPL · nat=ARQ,ENG · lar=25.5.3 · st=ND
+  - **25.6** Escolha e evolução de tecnologia · tipo=CNC · dom=INT · imp=CPL · nat=ARQ,ENG · lar=25.6 · st=ND
+    - **25.6.1** Aprisionamento tecnológico e portabilidade · tipo=CNC · dom=INT · imp=CPL · nat=ARQ,ENG · lar=25.6.1 · st=ND
+    - **25.6.2** Padrões abertos e interoperabilidade · tipo=CNC · dom=INT · imp=CPL · nat=ARQ,ENG · lar=25.6.2 · st=ND
+    - **25.6.3** Padrão strangler e padrões de migração · tipo=CNC · dom=INT · imp=CPL · nat=ARQ,ENG · lar=25.6.3 · st=ND
+    - **25.6.4** Avaliação de tecnologias e radar tecnológico · tipo=CNC · dom=INT · imp=CPL · nat=ARQ,ENG · lar=25.6.4 · st=ND
+
+## 26.0 Segurança e privacidade em IA
+
+- **26.0** Segurança e privacidade em IA · tipo=ORG · st=ND — Ameaças a sistemas de ML e de LLMs, defesas, privacidade e segurança da cadeia de suprimentos. Robustez a mudança de distribuição fica em 27.0.
+  - **26.1** Ameaças e ataques a sistemas de ML · tipo=ORG · st=ND — Modelagem de ameaças, ataques adversariais e ao treino, marcas d'água.
+    - **26.1.1** Modelagem de ameaças em ML · tipo=CNC · dom=INT · imp=CPL · nat=SEG,ENG · lar=26.1.1 · st=ND
+      - **26.1.1.1** Superfície de ataque de sistemas de ML · tipo=CNC · dom=INT · imp=CPL · nat=SEG,ENG · lar=26.1.1.1 · st=ND
+      - **26.1.1.2** Modelos de adversário (conhecimento e capacidade) · tipo=CNC · dom=INT · imp=CPL · nat=SEG,ENG · lar=26.1.1.2 · st=ND
+      - **26.1.1.3** MITRE ATLAS · tipo=CNC · dom=INT · imp=CPL · nat=SEG,ENG · lar=26.1.1.3 · st=ND
+      - **26.1.1.4** Análise de riscos de ML e de IA · tipo=CNC · dom=INT · imp=CPL · nat=SEG,ENG · lar=26.1.1.4 · st=ND
+    - **26.1.2** Ataques adversariais e defesas · tipo=CNC · dom=INT · imp=CPL · nat=SEG,ENG · lar=26.1.2 · st=ND
+      - **26.1.2.1** Treino adversarial · tipo=MTD · dom=INT · imp=CPL · nat=SEG,ENG · lar=26.1.2.1 · st=ND
+      - **26.1.2.2** Robustez certificada e suavização aleatória · tipo=MTD · dom=INT · imp=CPL · nat=SEG,ENG · lar=26.1.2.2 · st=ND
+      - **26.1.2.3** Detecção de exemplos adversariais · tipo=MTD · dom=INT · imp=CPL · nat=SEG,ENG · lar=26.1.2.3 · st=ND
+      - **26.1.2.4** Ataques de evasão (FGSM, PGD, patches físicos) · tipo=MTD · dom=INT · imp=CPL · nat=SEG,ENG · lar=26.1.2.4 · st=ND
+        - **26.1.2.4.1** FGSM e ataques de um passo · tipo=MTD · dom=INT · imp=CPL · nat=SEG,ENG · lar=26.1.2.4.1 · st=ND
+        - **26.1.2.4.2** PGD e ataques iterativos · tipo=MTD · dom=INT · imp=CPL · nat=SEG,ENG · lar=26.1.2.4.2 · st=ND
+        - **26.1.2.4.3** Ataques em caixa-preta · tipo=MTD · dom=INT · imp=CPL · nat=SEG,ENG · lar=26.1.2.4.3 · st=ND
+        - **26.1.2.4.4** Ataques físicos e patches adversariais · tipo=MTD · dom=INT · imp=CPL · nat=SEG,ENG · lar=26.1.2.4.4 · st=ND
+    - **26.1.3** Ataques ao treino e ao modelo · tipo=CNC · dom=INT · imp=CPL · nat=SEG,ENG · lar=26.1.3 · st=ND
+      - **26.1.3.1** Envenenamento de dados (data poisoning) · tipo=CNC · dom=INT · imp=CPL · nat=SEG,ENG · lar=26.1.3.1 · st=ND
+      - **26.1.3.2** Backdoors e trojans em modelos · tipo=CNC · dom=INT · imp=CPL · nat=SEG,ENG · lar=26.1.3.2 · st=ND
+      - **26.1.3.3** Extração e roubo de modelos · tipo=CNC · dom=INT · imp=CPL · nat=SEG,ENG · lar=26.1.3.3 · st=ND
+      - **26.1.3.4** Inversão de modelos · tipo=CNC · dom=INT · imp=CPL · nat=SEG,ENG · lar=26.1.3.4 · st=ND
+      - **26.1.3.5** Inferência de pertinência (membership inference) · tipo=CNC · dom=INT · imp=CPL · nat=SEG,ENG · lar=26.1.3.5 · st=ND
+    - **26.1.4** Marcas d'água, proveniência e fingerprinting · tipo=CNC · dom=AVA · imp=CPL · nat=SEG,ENG · lar=26.1.4 · st=ND
+      - **26.1.4.1** Marcas d'água de modelos e de conteúdo gerado · tipo=CNC · dom=AVA · imp=CPL · nat=SEG,ENG · lar=26.1.4.1 · st=ND
+        - **26.1.4.1.1** Marcas d'água de modelos · tipo=CNC · dom=AVA · imp=CPL · nat=SEG,ENG · lar=26.1.4.1.1 · st=ND
+        - **26.1.4.1.2** Marcas d'água de conteúdo gerado · tipo=CNC · dom=AVA · imp=CPL · nat=SEG,ENG · lar=26.1.4.1.2 · st=ND
+      - **26.1.4.2** Detecção de texto e mídia sintéticos · tipo=CNC · dom=AVA · imp=CPL · nat=SEG,ENG · lar=26.1.4.2 · st=ND
+      - **26.1.4.3** Proveniência de conteúdo (C2PA) · tipo=CNC · dom=AVA · imp=CPL · nat=SEG,ENG · lar=26.1.4.3 · st=ND
+  - **26.2** Segurança de LLMs e agentes · tipo=ORG · st=ND — Ataques e defesas específicos de LLMs e de agentes.
+    - **26.2.1** Ataques a LLMs · tipo=CNC · dom=INT · imp=CPL · nat=SEG,ENG · lar=26.2.1 · st=ND
+      - **26.2.1.1** Jailbreaks · tipo=CNC · dom=INT · imp=CPL · nat=SEG,ENG · lar=26.2.1.1 · st=ND
+      - **26.2.1.2** Vazamento e exfiltração de dados · tipo=CNC · dom=INT · imp=CPL · nat=SEG,ENG · lar=26.2.1.2 · st=ND
+      - **26.2.1.3** Tratamento inseguro de saídas · tipo=CNC · dom=INT · imp=CPL · nat=SEG,ENG · lar=26.2.1.3 · st=ND
+      - **26.2.1.4** Agência excessiva e abuso de ferramentas · tipo=CNC · dom=INT · imp=CPL · nat=SEG,ENG · lar=26.2.1.4 · st=ND
+      - **26.2.1.5** Envenenamento de ferramentas e de contexto (MCP) · tipo=CNC · dom=INT · imp=CPL · nat=SEG,ENG · lar=26.2.1.5 · st=ND
+      - **26.2.1.6** Uso indevido e abuso de modelos · tipo=CNC · dom=INT · imp=CPL · nat=SEG,ENG · lar=26.2.1.6 · st=ND
+      - **26.2.1.7** Injeção de prompt direta e indireta · tipo=CNC · dom=INT · imp=CPL · nat=SEG,ENG · lar=26.2.1.7 · st=ND
+        - **26.2.1.7.1** Injeção direta de prompt · tipo=CNC · dom=INT · imp=CPL · nat=SEG,ENG · lar=26.2.1.7.1 · st=ND
+        - **26.2.1.7.2** Injeção indireta via conteúdo recuperado · tipo=CNC · dom=INT · imp=CPL · nat=SEG,ENG · lar=26.2.1.7.2 · st=ND
+        - **26.2.1.7.3** Mitigação por separação entre instruções e dados · tipo=CNC · dom=INT · imp=CPL · nat=SEG,ENG · lar=26.2.1.7.3 · st=ND
+    - **26.2.2** Defesas e avaliação · tipo=CNC · dom=INT · imp=CPL · nat=SEG,ENG · lar=26.2.2 · st=ND
+      - **26.2.2.1** Red teaming de modelos e de agentes · tipo=CNC · dom=INT · imp=CPL · nat=SEG,ENG · lar=26.2.2.1 · st=ND
+      - **26.2.2.2** Guardrails e classificadores de segurança · tipo=CNC · dom=INT · imp=CPL · nat=SEG,ENG · lar=26.2.2.2 · st=ND
+      - **26.2.2.3** Defesas arquiteturais contra injeção · tipo=CNC · dom=INT · imp=CPL · nat=SEG,ENG · lar=26.2.2.3 · st=ND
+      - **26.2.2.4** Autenticação e autorização para agentes e protocolos · tipo=CNC · dom=INT · imp=CPL · nat=SEG,ENG · lar=26.2.2.4 · st=ND
+      - **26.2.2.5** Segurança de pesos de modelos · tipo=CNC · dom=INT · imp=CPL · nat=SEG,ENG · lar=26.2.2.5 · st=ND
+    - **26.2.3** Ferramentas de segurança de LLMs · tipo=ORG · st=ND
+      - **26.2.3.1** OWASP Top 10 para aplicações LLM · tipo=TCN · dom=INT · imp=CPL · nat=SEG,PRT · lar=26.2.3.1 · st=ND · mat=CON · ver=NV
+      - **26.2.3.2** garak · tipo=TCN · dom=INT · imp=CPL · nat=SEG,PRT · lar=26.2.3.2 · st=ND · mat=EME · ver=NV
+      - **26.2.3.3** PyRIT · tipo=TCN · dom=INT · imp=CPL · nat=SEG,PRT · lar=26.2.3.3 · st=ND · mat=EME · ver=NV
+      - **26.2.3.4** NeMo Guardrails · tipo=TCN · dom=INT · imp=CPL · nat=SEG,PRT · lar=26.2.3.4 · st=ND · mat=EME · ver=NV
+      - **26.2.3.5** Guardrails AI · tipo=TCN · dom=INT · imp=CPL · nat=SEG,PRT · lar=26.2.3.5 · st=ND · mat=EME · ver=NV
+      - **26.2.3.6** LLM Guard · tipo=TCN · dom=INT · imp=CPL · nat=SEG,PRT · lar=26.2.3.6 · st=ND · mat=EME · ver=NV
+      - **26.2.3.7** Microsoft Presidio · tipo=TCN · dom=INT · imp=CPL · nat=SEG,PRT · lar=26.2.3.7 · st=ND · mat=EME · ver=NV
+    - ↪ [→ 18.3.1] Uso de ferramentas · relação=VER · motivo=ferramentas de agentes em 18.x
+  - **26.3** Privacidade em ML · tipo=ORG · st=ND — Privacidade diferencial, federado, computação segura e memorização.
+    - **26.3.1** Privacidade diferencial · tipo=CNC · dom=AVA · imp=CPL · nat=SEG,ENG · lar=26.3.1 · st=ND
+      - **26.3.1.1** Definição e mecanismos de privacidade diferencial · tipo=CNC · dom=AVA · imp=CPL · nat=SEG,ENG · lar=26.3.1.1 · st=ND
+        - **26.3.1.1.1** Definição de privacidade diferencial · tipo=CNC · dom=AVA · imp=CPL · nat=SEG,ENG · lar=26.3.1.1.1 · st=ND
+        - **26.3.1.1.2** Mecanismos de privacidade diferencial · tipo=CNC · dom=AVA · imp=CPL · nat=SEG,ENG · lar=26.3.1.1.2 · st=ND
+      - **26.3.1.2** Composição e contabilidade de privacidade · tipo=CNC · dom=AVA · imp=CPL · nat=SEG,ENG · lar=26.3.1.2 · st=ND
+      - **26.3.1.3** DP-SGD e treino diferencialmente privado · tipo=CNC · dom=AVA · imp=CPL · nat=SEG,ENG · lar=26.3.1.3 · st=ND
+      - **26.3.1.4** Privacidade diferencial local e em estatísticas · tipo=CNC · dom=AVA · imp=CPL · nat=SEG,ENG · lar=26.3.1.4 · st=ND
+    - **26.3.2** Aprendizado federado e computação segura · tipo=CNC · dom=AVA · imp=CPL · nat=SEG,ENG · lar=26.3.2 · st=ND
+      - **26.3.2.1** Aprendizado federado · tipo=CNC · dom=AVA · imp=CPL · nat=SEG,ENG · lar=26.3.2.1 · st=ND
+      - **26.3.2.2** Computação segura multipartes (MPC) · tipo=CNC · dom=AVA · imp=CPL · nat=SEG,ENG · lar=26.3.2.2 · st=ND
+      - **26.3.2.3** Criptografia homomórfica · tipo=CNC · dom=AVA · imp=CPL · nat=SEG,ENG · lar=26.3.2.3 · st=ND
+      - **26.3.2.4** Ambientes de execução confiáveis (TEEs) e computação confidencial · tipo=CNC · dom=AVA · imp=CPL · nat=SEG,ENG · lar=26.3.2.4 · st=ND
+      - **26.3.2.5** Personalização e heterogeneidade em federado · tipo=CNC · dom=AVA · imp=CPL · nat=SEG,ENG · lar=26.3.2.5 · st=ND
+    - **26.3.3** Privacidade de dados e memorização · tipo=CNC · dom=INT · imp=CPL · nat=SEG,ENG · lar=26.3.3 · st=ND
+      - **26.3.3.1** Anonimização, k-anonimato e desidentificação · tipo=CNC · dom=INT · imp=CPL · nat=SEG,ENG · lar=26.3.3.1 · st=ND
+        - **26.3.3.1.1** Anonimização e k-anonimato · tipo=CNC · dom=INT · imp=CPL · nat=SEG,ENG · lar=26.3.3.1.1 · st=ND
+        - **26.3.3.1.2** Desidentificação · tipo=CNC · dom=INT · imp=CPL · nat=SEG,ENG · lar=26.3.3.1.2 · st=ND
+      - **26.3.3.2** Memorização e extração de dados de treino · tipo=CNC · dom=INT · imp=CPL · nat=SEG,ENG · lar=26.3.3.2 · st=ND
+        - **26.3.3.2.1** Memorização em modelos · tipo=CNC · dom=INT · imp=CPL · nat=SEG,ENG · lar=26.3.3.2.1 · st=ND
+        - **26.3.3.2.2** Extração de dados de treino · tipo=CNC · dom=INT · imp=CPL · nat=SEG,ENG · lar=26.3.3.2.2 · st=ND
+      - **26.3.3.3** Desaprendizado de máquina (machine unlearning) · tipo=CNC · dom=INT · imp=CPL · nat=SEG,ENG · lar=26.3.3.3 · st=ND
+      - **26.3.3.4** Dados sintéticos com garantias de privacidade · tipo=CNC · dom=INT · imp=CPL · nat=SEG,ENG · lar=26.3.3.4 · st=ND
+      - **26.3.3.5** Privacidade e PII em LLMs · tipo=CNC · dom=INT · imp=CPL · nat=SEG,ENG · lar=26.3.3.5 · st=ND
+    - **26.3.4** Ferramentas de privacidade · tipo=ORG · st=ND
+      - **26.3.4.1** Opacus · tipo=TCN · dom=AVA · imp=CPL · nat=SEG,PRT · lar=26.3.4.1 · st=ND · mat=EME · ver=NV
+      - **26.3.4.2** TensorFlow Privacy · tipo=TCN · dom=AVA · imp=CPL · nat=SEG,PRT · lar=26.3.4.2 · st=ND · mat=EME · ver=NV
+      - **26.3.4.3** OpenDP · tipo=TCN · dom=AVA · imp=CPL · nat=SEG,PRT · lar=26.3.4.3 · st=ND · mat=EME · ver=NV
+      - **26.3.4.4** Flower · tipo=TCN · dom=AVA · imp=CPL · nat=SEG,PRT · lar=26.3.4.4 · st=ND · mat=EME · ver=NV
+      - **26.3.4.5** Microsoft SEAL · tipo=TCN · dom=AVA · imp=CPL · nat=SEG,PRT · lar=26.3.4.5 · st=ND · mat=EME · ver=NV
+      - **26.3.4.6** TenSEAL · tipo=TCN · dom=AVA · imp=CPL · nat=SEG,PRT · lar=26.3.4.6 · st=ND · mat=EME · ver=NV
+    - ↪ [→ 26.1.3.5] Inferência de pertinência (membership inference) · relação=VER · motivo=ataque de inferência de pertinência mede risco de privacidade; lar em 26.x
+  - **26.4** Segurança de sistemas e da cadeia de suprimentos de ML · tipo=ORG · st=ND — Infraestrutura, pipelines e cadeia de suprimentos de software e modelos.
+    - **26.4.1** Segurança de infraestrutura e pipelines · tipo=CNC · dom=INT · imp=CPL · nat=SEG,ENG · lar=26.4.1 · st=ND
+      - **26.4.1.1** Privilégio mínimo e gestão de identidades · tipo=CNC · dom=INT · imp=CPL · nat=SEG,ENG · lar=26.4.1.1 · st=ND
+      - **26.4.1.2** Segurança de contêineres e de clusters · tipo=CNC · dom=INT · imp=CPL · nat=SEG,ENG · lar=26.4.1.2 · st=ND
+      - **26.4.1.3** Segurança de pipelines de CI/CD · tipo=CNC · dom=INT · imp=CPL · nat=SEG,ENG · lar=26.4.1.3 · st=ND
+      - **26.4.1.4** Segredos e chaves em pipelines de ML · tipo=CNC · dom=INT · imp=CPL · nat=SEG,ENG · lar=26.4.1.4 · st=ND
+      - **26.4.1.5** Isolamento multi-inquilino em GPUs · tipo=CNC · dom=INT · imp=CPL · nat=SEG,ENG · lar=26.4.1.5 · st=ND
+      - **26.4.1.6** Monitoramento de segurança e SIEM · tipo=CNC · dom=INT · imp=CPL · nat=SEG,ENG · lar=26.4.1.6 · st=ND
+    - **26.4.2** Cadeia de suprimentos de software e de modelos · tipo=CNC · dom=INT · imp=CPL · nat=SEG,ENG · lar=26.4.2 · st=ND
+      - **26.4.2.1** SBOM e assinatura de artefatos · tipo=CNC · dom=INT · imp=CPL · nat=SEG,ENG · lar=26.4.2.1 · st=ND
+        - **26.4.2.1.1** SBOM · tipo=CNC · dom=INT · imp=CPL · nat=SEG,ENG · lar=26.4.2.1.1 · st=ND
+        - **26.4.2.1.2** Assinatura de artefatos · tipo=CNC · dom=INT · imp=CPL · nat=SEG,ENG · lar=26.4.2.1.2 · st=ND
+      - **26.4.2.2** Riscos de serialização insegura (pickle) · tipo=CNC · dom=INT · imp=CPL · nat=SEG,ENG · lar=26.4.2.2 · st=ND
+      - **26.4.2.3** Integridade e proveniência de pesos e conjuntos de dados · tipo=CNC · dom=INT · imp=CPL · nat=SEG,ENG · lar=26.4.2.3 · st=ND
+      - **26.4.2.4** Dependências maliciosas e typosquatting · tipo=CNC · dom=INT · imp=CPL · nat=SEG,ENG · lar=26.4.2.4 · st=ND
+    - **26.4.3** Ferramentas de segurança · tipo=ORG · st=ND
+      - **26.4.3.1** Sigstore · tipo=TCN · dom=INT · imp=CPL · nat=SEG,OPS · lar=26.4.3.1 · st=ND · mat=CON · ver=NV
+      - **26.4.3.2** Trivy · tipo=TCN · dom=INT · imp=CPL · nat=SEG,OPS · lar=26.4.3.2 · st=ND · mat=CON · ver=NV
+      - **26.4.3.3** Falco · tipo=TCN · dom=INT · imp=CPL · nat=SEG,OPS · lar=26.4.3.3 · st=ND · mat=CON · ver=NV
+      - **26.4.3.4** OWASP ZAP · tipo=TCN · dom=INT · imp=CPL · nat=SEG,OPS · lar=26.4.3.4 · st=ND · mat=CON · ver=NV
+  - **26.5** Aplicações defensivas e ofensivas · tipo=CNC · dom=INT · imp=ESP · nat=SEG,ENG · lar=26.5 · st=ND
+    - **26.5.1** Detecção de intrusão e de malware com ML · tipo=CNC · dom=INT · imp=ESP · nat=SEG,ENG · lar=26.5.1 · st=ND
+    - **26.5.2** Análise de ameaças com LLMs · tipo=CNC · dom=INT · imp=ESP · nat=SEG,ENG · lar=26.5.2 · st=ND
+    - **26.5.3** Uso malicioso de IA e deepfakes · tipo=CNC · dom=INT · imp=ESP · nat=SEG,ENG · lar=26.5.3 · st=ND
+      - **26.5.3.1** Uso malicioso de IA · tipo=CNC · dom=INT · imp=ESP · nat=SEG,ENG · lar=26.5.3.1 · st=ND
+      - **26.5.3.2** Deepfakes · tipo=CNC · dom=INT · imp=ESP · nat=SEG,ENG · lar=26.5.3.2 · st=ND
+
+## 27.0 IA confiável, responsável e governança
+
+- **27.0** IA confiável, responsável e governança · tipo=ORG · st=ND — Robustez, interpretabilidade, justiça, alinhamento, ética, regulação e governança. Ameaças e defesas de segurança ficam em 26.0.
+  - **27.1** Robustez e confiabilidade de modelos · tipo=ORG · st=ND — Mudança de distribuição, OOD, segurança funcional e garantia.
+    - **27.1.1** Mudança de distribuição e robustez · tipo=CNC · dom=INT · imp=CPL · nat=SEG,HUM · lar=27.1.1 · st=ND
+      - **27.1.1.1** Tipos de mudança de distribuição · tipo=CNC · dom=INT · imp=CPL · nat=SEG,HUM · lar=27.1.1.1 · st=ND
+      - **27.1.1.2** Detecção de dados fora da distribuição (OOD) · tipo=CNC · dom=INT · imp=CPL · nat=SEG,HUM · lar=27.1.1.2 · st=ND
+      - **27.1.1.3** Seleção com abstenção e predição seletiva · tipo=CNC · dom=INT · imp=CPL · nat=SEG,HUM · lar=27.1.1.3 · st=ND
+      - **27.1.1.4** Testes de robustez e benchmarks de corrupção · tipo=CNC · dom=INT · imp=CPL · nat=SEG,HUM · lar=27.1.1.4 · st=ND
+        - **27.1.1.4.1** Testes de robustez · tipo=CNC · dom=INT · imp=CPL · nat=SEG,HUM · lar=27.1.1.4.1 · st=ND
+        - **27.1.1.4.2** Benchmarks de corrupção · tipo=CNC · dom=INT · imp=CPL · nat=SEG,HUM · lar=27.1.1.4.2 · st=ND
+      - **27.1.1.5** Robustez a mudanças espúrias e correlações enganosas · tipo=CNC · dom=INT · imp=CPL · nat=SEG,HUM · lar=27.1.1.5 · st=ND
+    - **27.1.2** Segurança funcional e garantia · tipo=CNC · dom=AVA · imp=CPL · nat=SEG,HUM · lar=27.1.2 · st=ND
+      - **27.1.2.1** ML em sistemas críticos de segurança (ISO 26262, SOTIF, DO-178C) · tipo=CNC · dom=AVA · imp=CPL · nat=SEG,HUM · lar=27.1.2.1 · st=ND
+      - **27.1.2.2** Casos de garantia (assurance cases) · tipo=CNC · dom=AVA · imp=CPL · nat=SEG,HUM · lar=27.1.2.2 · st=ND
+      - **27.1.2.3** Verificação formal de redes neurais · tipo=CNC · dom=AVA · imp=CPL · nat=SEG,HUM · lar=27.1.2.3 · st=ND
+      - **27.1.2.4** Projeto à prova de falhas (fail-safe) · tipo=CNC · dom=AVA · imp=CPL · nat=SEG,HUM · lar=27.1.2.4 · st=ND
+    - ↪ [→ 9.5.5] Quantificação de incerteza em ML · relação=VER · motivo=incerteza e calibração em 9.x
+  - **27.2** Interpretabilidade e explicabilidade · tipo=ORG · st=ND — Explicações pós-hoc, interpretabilidade mecanicista e ferramentas.
+    - **27.2.1** Modelos interpretáveis e explicações pós-hoc · tipo=CNC · dom=INT · imp=CPL · nat=SEG,HUM · lar=27.2.1 · st=ND
+      - **27.2.1.1** Modelos intrinsecamente interpretáveis (GAMs, EBMs, regras) · tipo=MTD · dom=INT · imp=CPL · nat=SEG,HUM · lar=27.2.1.1 · st=ND
+        - **27.2.1.1.1** Modelos aditivos interpretáveis (GAMs, EBMs) · tipo=MTD · dom=INT · imp=CPL · nat=SEG,HUM · lar=27.2.1.1.1 · st=ND
+        - **27.2.1.1.2** Modelos baseados em regras · tipo=MTD · dom=INT · imp=CPL · nat=SEG,HUM · lar=27.2.1.1.2 · st=ND
+      - **27.2.1.2** Atribuição de features (LIME, SHAP) · tipo=MTD · dom=INT · imp=CPL · nat=SEG,HUM · lar=27.2.1.2 · st=ND
+        - **27.2.1.2.1** LIME (método) · tipo=MTD · dom=INT · imp=CPL · nat=SEG,HUM · lar=27.2.1.2.1 · st=ND
+        - **27.2.1.2.2** SHAP (método) · tipo=MTD · dom=INT · imp=CPL · nat=SEG,HUM · lar=27.2.1.2.2 · st=ND
+      - **27.2.1.3** Gradientes integrados, saliência e Grad-CAM · tipo=MTD · dom=INT · imp=CPL · nat=SEG,HUM · lar=27.2.1.3 · st=ND
+        - **27.2.1.3.1** Gradientes integrados · tipo=MTD · dom=INT · imp=CPL · nat=SEG,HUM · lar=27.2.1.3.1 · st=ND
+        - **27.2.1.3.2** Mapas de saliência · tipo=MTD · dom=INT · imp=CPL · nat=SEG,HUM · lar=27.2.1.3.2 · st=ND
+        - **27.2.1.3.3** Grad-CAM · tipo=MTD · dom=INT · imp=CPL · nat=SEG,HUM · lar=27.2.1.3.3 · st=ND
+      - **27.2.1.4** Explicações contrafactuais · tipo=MTD · dom=INT · imp=CPL · nat=SEG,HUM · lar=27.2.1.4 · st=ND
+      - **27.2.1.5** Avaliação de explicações e fidelidade · tipo=MTD · dom=INT · imp=CPL · nat=SEG,HUM · lar=27.2.1.5 · st=ND
+      - **27.2.1.6** Explicabilidade para LLMs e cadeias de pensamento · tipo=MTD · dom=INT · imp=CPL · nat=SEG,HUM · lar=27.2.1.6 · st=ND
+        - **27.2.1.6.1** Explicabilidade de LLMs · tipo=MTD · dom=INT · imp=CPL · nat=SEG,HUM · lar=27.2.1.6.1 · st=ND
+        - **27.2.1.6.2** Fidelidade de cadeias de pensamento · tipo=MTD · dom=INT · imp=CPL · nat=SEG,HUM · lar=27.2.1.6.2 · st=ND
+    - **27.2.2** Interpretabilidade mecanicista · tipo=CNC · dom=FRO · imp=CPL · nat=SEG,HUM · lar=27.2.2 · st=ND
+      - **27.2.2.1** Circuitos e análise de ativações · tipo=CNC · dom=FRO · imp=CPL · nat=SEG,HUM · lar=27.2.2.1 · st=ND
+      - **27.2.2.2** Autoencoders esparsos e dicionários de features · tipo=CNC · dom=FRO · imp=CPL · nat=SEG,HUM · lar=27.2.2.2 · st=ND
+      - **27.2.2.3** Intervenção em ativações (patching, steering) · tipo=CNC · dom=FRO · imp=CPL · nat=SEG,HUM · lar=27.2.2.3 · st=ND
+        - **27.2.2.3.1** Patching de ativações · tipo=MTD · dom=FRO · imp=CPL · nat=SEG,HUM · lar=27.2.2.3.1 · st=ND
+        - **27.2.2.3.2** Steering de ativações · tipo=MTD · dom=FRO · imp=CPL · nat=SEG,HUM · lar=27.2.2.3.2 · st=ND
+      - **27.2.2.4** Engenharia de representações · tipo=CNC · dom=FRO · imp=CPL · nat=SEG,HUM · lar=27.2.2.4 · st=ND
+    - **27.2.3** Ferramentas de interpretabilidade · tipo=ORG · st=ND
+      - **27.2.3.1** SHAP (biblioteca) · tipo=TCN · dom=INT · imp=CPL · nat=PRG,PRT · lar=27.2.3.1 · st=ND · mat=EME · ver=NV
+      - **27.2.3.2** LIME · tipo=TCN · dom=INT · imp=CPL · nat=PRG,PRT · lar=27.2.3.2 · st=ND · mat=EME · ver=NV
+      - **27.2.3.3** Captum · tipo=TCN · dom=INT · imp=CPL · nat=PRG,PRT · lar=27.2.3.3 · st=ND · mat=EME · ver=NV
+      - **27.2.3.4** InterpretML · tipo=TCN · dom=INT · imp=CPL · nat=PRG,PRT · lar=27.2.3.4 · st=ND · mat=EME · ver=NV
+      - **27.2.3.5** TransformerLens · tipo=TCN · dom=INT · imp=CPL · nat=PRG,PRT · lar=27.2.3.5 · st=ND · mat=EME · ver=NV
+  - **27.3** Justiça e viés · tipo=ORG · st=ND — Conceitos, métricas, mitigação e auditoria de justiça.
+    - **27.3.1** Conceitos e métricas de justiça · tipo=CNC · dom=INT · imp=CPL · nat=SEG,HUM · lar=27.3.1 · st=ND
+      - **27.3.1.1** Fontes de viés em dados, medição e implantação · tipo=CNC · dom=INT · imp=CPL · nat=SEG,HUM · lar=27.3.1.1 · st=ND
+        - **27.3.1.1.1** Viés em dados · tipo=CNC · dom=INT · imp=CPL · nat=SEG,HUM · lar=27.3.1.1.1 · st=ND
+        - **27.3.1.1.2** Viés de medição · tipo=CNC · dom=INT · imp=CPL · nat=SEG,HUM · lar=27.3.1.1.2 · st=ND
+        - **27.3.1.1.3** Viés de implantação · tipo=CNC · dom=INT · imp=CPL · nat=SEG,HUM · lar=27.3.1.1.3 · st=ND
+      - **27.3.1.2** Paridade demográfica, equalized odds e calibração · tipo=CNC · dom=INT · imp=CPL · nat=SEG,HUM · lar=27.3.1.2 · st=ND
+        - **27.3.1.2.1** Paridade demográfica · tipo=CNC · dom=INT · imp=CPL · nat=SEG,HUM · lar=27.3.1.2.1 · st=ND
+        - **27.3.1.2.2** Equalized odds · tipo=CNC · dom=INT · imp=CPL · nat=SEG,HUM · lar=27.3.1.2.2 · st=ND
+        - **27.3.1.2.3** Calibração entre grupos · tipo=CNC · dom=INT · imp=CPL · nat=SEG,HUM · lar=27.3.1.2.3 · st=ND
+      - **27.3.1.3** Justiça individual e contrafactual · tipo=CNC · dom=INT · imp=CPL · nat=SEG,HUM · lar=27.3.1.3 · st=ND
+        - **27.3.1.3.1** Justiça individual · tipo=CNC · dom=INT · imp=CPL · nat=SEG,HUM · lar=27.3.1.3.1 · st=ND
+        - **27.3.1.3.2** Justiça contrafactual · tipo=CNC · dom=INT · imp=CPL · nat=SEG,HUM · lar=27.3.1.3.2 · st=ND
+      - **27.3.1.4** Impossibilidades entre critérios de justiça · tipo=CNC · dom=INT · imp=CPL · nat=SEG,HUM · lar=27.3.1.4 · st=ND
+      - **27.3.1.5** Danos de alocação e representacionais · tipo=CNC · dom=INT · imp=CPL · nat=SEG,HUM · lar=27.3.1.5 · st=ND
+        - **27.3.1.5.1** Danos de alocação · tipo=CNC · dom=INT · imp=CPL · nat=SEG,HUM · lar=27.3.1.5.1 · st=ND
+        - **27.3.1.5.2** Danos representacionais · tipo=CNC · dom=INT · imp=CPL · nat=SEG,HUM · lar=27.3.1.5.2 · st=ND
+      - **27.3.1.6** Interseccionalidade · tipo=CNC · dom=INT · imp=CPL · nat=SEG,HUM · lar=27.3.1.6 · st=ND
+    - **27.3.2** Mitigação e auditoria · tipo=CNC · dom=INT · imp=CPL · nat=SEG,HUM · lar=27.3.2 · st=ND
+      - **27.3.2.1** Mitigação por pré, in e pós-processamento · tipo=MTD · dom=INT · imp=CPL · nat=SEG,HUM · lar=27.3.2.1 · st=ND
+        - **27.3.2.1.1** Mitigação por pré-processamento · tipo=MTD · dom=INT · imp=CPL · nat=SEG,HUM · lar=27.3.2.1.1 · st=ND
+        - **27.3.2.1.2** Mitigação durante o treino · tipo=MTD · dom=INT · imp=CPL · nat=SEG,HUM · lar=27.3.2.1.2 · st=ND
+        - **27.3.2.1.3** Mitigação por pós-processamento · tipo=MTD · dom=INT · imp=CPL · nat=SEG,HUM · lar=27.3.2.1.3 · st=ND
+      - **27.3.2.2** Auditoria de viés e relatórios · tipo=MTD · dom=INT · imp=CPL · nat=SEG,HUM · lar=27.3.2.2 · st=ND
+      - **27.3.2.3** Viés em LLMs e modelos generativos · tipo=MTD · dom=INT · imp=CPL · nat=SEG,HUM · lar=27.3.2.3 · st=ND
+      - **27.3.2.4** Justiça em ranking e recomendação · tipo=MTD · dom=INT · imp=CPL · nat=SEG,HUM · lar=27.3.2.4 · st=ND
+    - **27.3.3** Ferramentas de justiça · tipo=ORG · st=ND
+      - **27.3.3.1** Fairlearn · tipo=TCN · dom=INT · imp=CPL · nat=PRG,PRT · lar=27.3.3.1 · st=ND · mat=CON · ver=NV
+      - **27.3.3.2** AIF360 · tipo=TCN · dom=INT · imp=CPL · nat=PRG,PRT · lar=27.3.3.2 · st=ND · mat=CON · ver=NV
+      - **27.3.3.3** Aequitas · tipo=TCN · dom=INT · imp=CPL · nat=PRG,PRT · lar=27.3.3.3 · st=ND · mat=CON · ver=NV
+    - ↪ [→ 17.4] Métodos de ranking · relação=VER · motivo=justiça em ranking em 17.x
+  - **27.4** Segurança de IA e alinhamento técnico · tipo=ORG · st=ND — Problemas de alinhamento, supervisão e controle.
+    - **27.4.1** Problemas de alinhamento · tipo=CNC · dom=AVA · imp=CPL · nat=SEG,HUM · lar=27.4.1 · st=ND
+      - **27.4.1.1** Especificação de objetivos e reward hacking · tipo=CNC · dom=AVA · imp=CPL · nat=SEG,HUM · lar=27.4.1.1 · st=ND
+        - **27.4.1.1.1** Especificação de objetivos · tipo=CNC · dom=AVA · imp=CPL · nat=SEG,HUM · lar=27.4.1.1.1 · st=ND
+        - **27.4.1.1.2** Reward hacking · tipo=CNC · dom=AVA · imp=CPL · nat=SEG,HUM · lar=27.4.1.1.2 · st=ND
+      - **27.4.1.2** Má generalização de objetivos · tipo=CNC · dom=AVA · imp=CPL · nat=SEG,HUM · lar=27.4.1.2 · st=ND
+      - **27.4.1.3** Alinhamento enganoso e comportamento estratégico · tipo=CNC · dom=AVA · imp=CPL · nat=SEG,HUM · lar=27.4.1.3 · st=ND
+      - **27.4.1.4** Corrigibilidade e controle · tipo=CNC · dom=AVA · imp=CPL · nat=SEG,HUM · lar=27.4.1.4 · st=ND
+    - **27.4.2** Supervisão e controle · tipo=CNC · dom=FRO · imp=EME · nat=SEG,HUM · lar=27.4.2 · st=ND
+      - **27.4.2.1** Supervisão escalável (debate, fraco-para-forte) · tipo=CNC · dom=FRO · imp=EME · nat=SEG,HUM · lar=27.4.2.1 · st=ND
+      - **27.4.2.2** Controle de IA (AI control) · tipo=CNC · dom=FRO · imp=EME · nat=SEG,HUM · lar=27.4.2.2 · st=ND
+      - **27.4.2.3** Estruturas de segurança de modelos de fronteira · tipo=CNC · dom=FRO · imp=EME · nat=SEG,HUM · lar=27.4.2.3 · st=ND
+  - **27.5** Ética, sociedade e impactos · tipo=ORG · st=ND — Ética aplicada e impactos sociais da IA.
+    - **27.5.1** Ética aplicada à IA · tipo=CNC · dom=BAS · imp=FUN · nat=SEG,HUM · lar=27.5.1 · st=ND
+      - **27.5.1.1** Quadros éticos (consequencialismo, deontologia, virtudes) · tipo=CNC · dom=BAS · imp=FUN · nat=SEG,HUM · lar=27.5.1.1 · st=ND
+        - **27.5.1.1.1** Consequencialismo · tipo=CNC · dom=BAS · imp=FUN · nat=SEG,HUM · lar=27.5.1.1.1 · st=ND
+        - **27.5.1.1.2** Deontologia · tipo=CNC · dom=BAS · imp=FUN · nat=SEG,HUM · lar=27.5.1.1.2 · st=ND
+        - **27.5.1.1.3** Ética das virtudes · tipo=CNC · dom=BAS · imp=FUN · nat=SEG,HUM · lar=27.5.1.1.3 · st=ND
+      - **27.5.1.2** Projeto sensível a valores · tipo=CNC · dom=BAS · imp=FUN · nat=SEG,HUM · lar=27.5.1.2 · st=ND
+      - **27.5.1.3** Danos, benefícios e proporcionalidade · tipo=CNC · dom=BAS · imp=FUN · nat=SEG,HUM · lar=27.5.1.3 · st=ND
+      - **27.5.1.4** Consentimento, participação e agência · tipo=CNC · dom=BAS · imp=FUN · nat=SEG,HUM · lar=27.5.1.4 · st=ND
+    - **27.5.2** Impactos sociais · tipo=CNC · dom=INT · imp=CPL · nat=SEG,HUM · lar=27.5.2 · st=ND
+      - **27.5.2.1** Impactos no trabalho e na economia · tipo=CNC · dom=INT · imp=CPL · nat=SEG,HUM · lar=27.5.2.1 · st=ND
+      - **27.5.2.2** Desinformação, deepfakes e confiança em mídia · tipo=CNC · dom=INT · imp=CPL · nat=SEG,HUM · lar=27.5.2.2 · st=ND
+        - **27.5.2.2.1** Desinformação · tipo=CNC · dom=INT · imp=CPL · nat=SEG,HUM · lar=27.5.2.2.1 · st=ND
+        - **27.5.2.2.2** Deepfakes e confiança em mídia · tipo=CNC · dom=INT · imp=CPL · nat=SEG,HUM · lar=27.5.2.2.2 · st=ND
+      - **27.5.2.3** Direitos autorais e IA generativa · tipo=CNC · dom=INT · imp=CPL · nat=SEG,HUM · lar=27.5.2.3 · st=ND
+      - **27.5.2.4** Impacto ambiental de IA (Green AI) · tipo=CNC · dom=INT · imp=CPL · nat=SEG,HUM · lar=27.5.2.4 · st=ND
+      - **27.5.2.5** IA em contextos de alto risco (saúde, justiça, crédito) · tipo=CNC · dom=INT · imp=CPL · nat=SEG,HUM · lar=27.5.2.5 · st=ND
+      - **27.5.2.6** Acessibilidade e inclusão · tipo=CNC · dom=INT · imp=CPL · nat=SEG,HUM · lar=27.5.2.6 · st=ND
+  - **27.6** Regulação, padrões e governança de IA · tipo=ORG · st=ND — Regulação, governança organizacional e padrões como NIST AI RMF e ISO/IEC 42001.
+    - **27.6.1** Regulação · tipo=CNC · dom=INT · imp=CPL · nat=SEG,HUM · lar=27.6.1 · st=ND
+      - **27.6.1.1** Regulamento europeu de IA (EU AI Act) · tipo=CNC · dom=INT · imp=CPL · nat=SEG,HUM · lar=27.6.1.1 · st=ND
+      - **27.6.1.2** Proteção de dados: LGPD e GDPR · tipo=CNC · dom=INT · imp=CPL · nat=SEG,HUM · lar=27.6.1.2 · st=ND
+        - **27.6.1.2.1** LGPD · tipo=CNC · dom=INT · imp=CPL · nat=SEG,HUM · lar=27.6.1.2.1 · st=ND
+        - **27.6.1.2.2** GDPR · tipo=CNC · dom=INT · imp=CPL · nat=SEG,HUM · lar=27.6.1.2.2 · st=ND
+      - **27.6.1.3** Marcos regulatórios do Brasil e de outras jurisdições · tipo=CNC · dom=INT · imp=CPL · nat=SEG,HUM · lar=27.6.1.3 · st=ND
+        - **27.6.1.3.1** Marcos regulatórios do Brasil · tipo=CNC · dom=INT · imp=CPL · nat=SEG,HUM · lar=27.6.1.3.1 · st=ND
+        - **27.6.1.3.2** Marcos regulatórios de outras jurisdições · tipo=CNC · dom=INT · imp=CPL · nat=SEG,HUM · lar=27.6.1.3.2 · st=ND
+      - **27.6.1.4** Regulação setorial (saúde, finanças) · tipo=CNC · dom=INT · imp=CPL · nat=SEG,HUM · lar=27.6.1.4 · st=ND
+      - **27.6.1.5** Responsabilidade e conformidade · tipo=CNC · dom=INT · imp=CPL · nat=SEG,HUM · lar=27.6.1.5 · st=ND
+    - **27.6.2** Governança organizacional · tipo=CNC · dom=INT · imp=CPL · nat=SEG,HUM · lar=27.6.2 · st=ND
+      - **27.6.2.1** Políticas e comitês de governança de IA · tipo=CNC · dom=INT · imp=CPL · nat=SEG,HUM · lar=27.6.2.1 · st=ND
+      - **27.6.2.2** Inventário e classificação de risco de modelos · tipo=CNC · dom=INT · imp=CPL · nat=SEG,HUM · lar=27.6.2.2 · st=ND
+      - **27.6.2.3** Gestão de risco de modelo (MRM) · tipo=CNC · dom=INT · imp=CPL · nat=SEG,HUM · lar=27.6.2.3 · st=ND
+      - **27.6.2.4** Avaliação de impacto algorítmico · tipo=CNC · dom=INT · imp=CPL · nat=SEG,HUM · lar=27.6.2.4 · st=ND
+      - **27.6.2.5** Auditoria algorítmica e avaliação por terceiros · tipo=CNC · dom=INT · imp=CPL · nat=SEG,HUM · lar=27.6.2.5 · st=ND
+      - **27.6.2.6** Transparência: model cards, datasheets e system cards · tipo=CNC · dom=INT · imp=CPL · nat=SEG,HUM · lar=27.6.2.6 · st=ND
+        - **27.6.2.6.1** Model cards · tipo=CNC · dom=INT · imp=CPL · nat=SEG,HUM · lar=27.6.2.6.1 · st=ND
+        - **27.6.2.6.2** Datasheets para conjuntos de dados · tipo=CNC · dom=INT · imp=CPL · nat=SEG,HUM · lar=27.6.2.6.2 · st=ND
+        - **27.6.2.6.3** System cards · tipo=CNC · dom=INT · imp=CPL · nat=SEG,HUM · lar=27.6.2.6.3 · st=ND
+      - **27.6.2.7** Gestão de incidentes de IA · tipo=CNC · dom=INT · imp=CPL · nat=SEG,HUM · lar=27.6.2.7 · st=ND
+      - **27.6.2.8** Licenças e propriedade intelectual de modelos · tipo=CNC · dom=INT · imp=CPL · nat=SEG,HUM · lar=27.6.2.8 · st=ND
+    - **27.6.3** Padrões e frameworks · tipo=ORG · st=ND
+      - **27.6.3.1** NIST AI Risk Management Framework · tipo=TCN · dom=INT · imp=CPL · nat=SEG,NEG · lar=27.6.3.1 · st=ND · mat=CON · ver=NV
+      - **27.6.3.2** ISO/IEC 42001 · tipo=TCN · dom=INT · imp=CPL · nat=SEG,NEG · lar=27.6.3.2 · st=ND · mat=CON · ver=NV
+      - **27.6.3.3** ISO/IEC 23894 · tipo=TCN · dom=INT · imp=CPL · nat=SEG,NEG · lar=27.6.3.3 · st=ND · mat=CON · ver=NV
+      - **27.6.3.4** C2PA (Content Credentials) · tipo=TCN · dom=INT · imp=CPL · nat=SEG,NEG · lar=27.6.3.4 · st=ND · mat=CON · ver=NV
+
+## 28.0 Pesquisa científica e metodologia
+
+- **28.0** Pesquisa científica e metodologia · tipo=ORG · st=ND — Método científico, comunicação, reprodutibilidade e engenharia de pesquisa.
+  - **28.1** Fundamentos metodológicos · tipo=CNC · dom=BAS · imp=FUN · nat=PSQ,HUM · lar=28.1 · st=ND
+    - **28.1.1** Hipóteses, falseabilidade e desenho de estudos · tipo=CNC · dom=BAS · imp=FUN · nat=PSQ,HUM · lar=28.1.1 · st=ND
+      - **28.1.1.1** Hipóteses e falseabilidade · tipo=CNC · dom=BAS · imp=FUN · nat=PSQ,HUM · lar=28.1.1.1 · st=ND
+      - **28.1.1.2** Desenho de estudos · tipo=CNC · dom=BAS · imp=FUN · nat=PSQ,HUM · lar=28.1.1.2 · st=ND
+    - **28.1.2** Tipos de pesquisa (empírica, teórica, sistêmica, posição) · tipo=CNC · dom=BAS · imp=FUN · nat=PSQ,HUM · lar=28.1.2 · st=ND
+    - **28.1.3** Validade interna, externa e de construto · tipo=CNC · dom=BAS · imp=FUN · nat=PSQ,HUM · lar=28.1.3 · st=ND
+      - **28.1.3.1** Validade interna · tipo=CNC · dom=BAS · imp=FUN · nat=PSQ,HUM · lar=28.1.3.1 · st=ND
+      - **28.1.3.2** Validade externa · tipo=CNC · dom=BAS · imp=FUN · nat=PSQ,HUM · lar=28.1.3.2 · st=ND
+      - **28.1.3.3** Validade de construto · tipo=CNC · dom=BAS · imp=FUN · nat=PSQ,HUM · lar=28.1.3.3 · st=ND
+    - **28.1.4** Pesquisa qualitativa e métodos mistos · tipo=CNC · dom=BAS · imp=FUN · nat=PSQ,HUM · lar=28.1.4 · st=ND
+      - **28.1.4.1** Pesquisa qualitativa · tipo=CNC · dom=BAS · imp=FUN · nat=PSQ,HUM · lar=28.1.4.1 · st=ND
+      - **28.1.4.2** Métodos mistos · tipo=CNC · dom=BAS · imp=FUN · nat=PSQ,HUM · lar=28.1.4.2 · st=ND
+    - **28.1.5** Revisões sistemáticas e metapesquisa · tipo=CNC · dom=BAS · imp=FUN · nat=PSQ,HUM · lar=28.1.5 · st=ND
+      - **28.1.5.1** Revisões sistemáticas · tipo=CNC · dom=BAS · imp=FUN · nat=PSQ,HUM · lar=28.1.5.1 · st=ND
+      - **28.1.5.2** Metapesquisa · tipo=CNC · dom=BAS · imp=FUN · nat=PSQ,HUM · lar=28.1.5.2 · st=ND
+  - **28.2** Leitura, escrita e comunicação científica · tipo=ORG · st=ND — Literatura, publicação e ferramentas de escrita científica.
+    - **28.2.1** Literatura e publicação · tipo=CNC · dom=BAS · imp=FUN · nat=PSQ,HUM · lar=28.2.1 · st=ND
+      - **28.2.1.1** Leitura crítica de artigos · tipo=CNC · dom=BAS · imp=FUN · nat=PSQ,HUM · lar=28.2.1.1 · st=ND
+      - **28.2.1.2** Revisão de literatura · tipo=CNC · dom=BAS · imp=FUN · nat=PSQ,HUM · lar=28.2.1.2 · st=ND
+      - **28.2.1.3** Estrutura e escrita de artigos · tipo=CNC · dom=BAS · imp=FUN · nat=PSQ,HUM · lar=28.2.1.3 · st=ND
+      - **28.2.1.4** Figuras e tabelas científicas · tipo=CNC · dom=BAS · imp=FUN · nat=PSQ,HUM · lar=28.2.1.4 · st=ND
+      - **28.2.1.5** Revisão por pares e ética de publicação · tipo=CNC · dom=BAS · imp=FUN · nat=PSQ,HUM · lar=28.2.1.5 · st=ND
+        - **28.2.1.5.1** Revisão por pares · tipo=CNC · dom=BAS · imp=FUN · nat=PSQ,HUM · lar=28.2.1.5.1 · st=ND
+        - **28.2.1.5.2** Ética de publicação · tipo=CNC · dom=BAS · imp=FUN · nat=PSQ,HUM · lar=28.2.1.5.2 · st=ND
+      - **28.2.1.6** Ecossistema de conferências, periódicos e preprints · tipo=CNC · dom=BAS · imp=FUN · nat=PSQ,HUM · lar=28.2.1.6 · st=ND
+    - **28.2.2** Ferramentas de escrita científica · tipo=ORG · st=ND
+      - **28.2.2.1** LaTeX · tipo=TCN · dom=BAS · imp=FUN · nat=PSQ,PRT · lar=28.2.2.1 · st=ND · mat=CON · ver=NV
+      - **28.2.2.2** Overleaf · tipo=TCN · dom=BAS · imp=FUN · nat=PSQ,PRT · lar=28.2.2.2 · st=ND · mat=CON · ver=NV
+      - **28.2.2.3** Zotero · tipo=TCN · dom=BAS · imp=FUN · nat=PSQ,PRT · lar=28.2.2.3 · st=ND · mat=CON · ver=NV
+      - **28.2.2.4** BibTeX · tipo=TCN · dom=BAS · imp=FUN · nat=PSQ,PRT · lar=28.2.2.4 · st=ND · mat=CON · ver=NV
+      - **28.2.2.5** arXiv · tipo=TCN · dom=BAS · imp=FUN · nat=PSQ,PRT · lar=28.2.2.5 · st=ND · mat=CON · ver=NV
+      - **28.2.2.6** OpenReview · tipo=TCN · dom=BAS · imp=FUN · nat=PSQ,PRT · lar=28.2.2.6 · st=ND · mat=CON · ver=NV
+      - **28.2.2.7** Semantic Scholar · tipo=TCN · dom=BAS · imp=FUN · nat=PSQ,PRT · lar=28.2.2.7 · st=ND · mat=CON · ver=NV
+  - **28.3** Ciência aberta · tipo=CNC · dom=INT · imp=CPL · nat=PSQ,HUM · lar=28.3 · st=ND
+    - **28.3.1** Reprodutibilidade versus replicabilidade · tipo=CNC · dom=INT · imp=CPL · nat=PSQ,HUM · lar=28.3.1 · st=ND
+    - **28.3.2** Checklists de reprodutibilidade · tipo=CNC · dom=INT · imp=CPL · nat=PSQ,HUM · lar=28.3.2 · st=ND
+    - **28.3.3** Dados FAIR e ciência aberta · tipo=CNC · dom=INT · imp=CPL · nat=PSQ,HUM · lar=28.3.3 · st=ND
+      - **28.3.3.1** Dados FAIR · tipo=CNC · dom=INT · imp=CPL · nat=PSQ,HUM · lar=28.3.3.1 · st=ND
+      - **28.3.3.2** Práticas de ciência aberta · tipo=CNC · dom=INT · imp=CPL · nat=PSQ,HUM · lar=28.3.3.2 · st=ND
+    - **28.3.4** Artefatos, código e licenças de pesquisa · tipo=CNC · dom=INT · imp=CPL · nat=PSQ,HUM · lar=28.3.4 · st=ND
+  - **28.4** Pesquisa aplicada · tipo=CNC · dom=INT · imp=CPL · nat=PSQ,HUM · lar=28.4 · st=ND
+    - **28.4.1** Ciclo de pesquisa a produto · tipo=CNC · dom=INT · imp=CPL · nat=PSQ,HUM · lar=28.4.1 · st=ND
+    - **28.4.2** Replicação de artigos · tipo=CNC · dom=INT · imp=CPL · nat=PSQ,HUM · lar=28.4.2 · st=ND
+    - **28.4.3** Prototipagem e infraestrutura experimental · tipo=CNC · dom=INT · imp=CPL · nat=PSQ,HUM · lar=28.4.3 · st=ND
+    - **28.4.4** Planejamento de ablações e estudos · tipo=CNC · dom=INT · imp=CPL · nat=PSQ,HUM · lar=28.4.4 · st=ND
+    - **28.4.5** Gestão de projetos de pesquisa · tipo=CNC · dom=INT · imp=CPL · nat=PSQ,HUM · lar=28.4.5 · st=ND
+    - **28.4.6** Propriedade intelectual e patentes · tipo=CNC · dom=INT · imp=CPL · nat=PSQ,HUM · lar=28.4.6 · st=ND
+    - **28.4.7** Colaboração entre academia e indústria · tipo=CNC · dom=INT · imp=CPL · nat=PSQ,HUM · lar=28.4.7 · st=ND
+
+## 29.0 Robótica, IA incorporada e sistemas autônomos
+
+- **29.0** Robótica, IA incorporada e sistemas autônomos · tipo=ORG · st=ND — Robótica, aprendizado para robôs, veículos autônomos e simuladores.
+  - **29.1** Fundamentos de robótica · tipo=ORG · st=ND — Modelagem, controle, planejamento de movimento, SLAM e segurança.
+    - **29.1.1** Modelagem e controle de robôs · tipo=CNC · dom=INT · imp=CPL · nat=ENG,PRT · lar=29.1.1 · st=ND
+      - **29.1.1.1** Cinemática direta e inversa · tipo=CNC · dom=INT · imp=CPL · nat=ENG,PRT · lar=29.1.1.1 · st=ND
+      - **29.1.1.2** Dinâmica de corpos rígidos · tipo=CNC · dom=INT · imp=CPL · nat=ENG,PRT · lar=29.1.1.2 · st=ND
+      - **29.1.1.3** Representações de pose (SE(3), quaternions) · tipo=CNC · dom=INT · imp=CPL · nat=ENG,PRT · lar=29.1.1.3 · st=ND
+      - **29.1.1.4** Sensores e atuadores · tipo=CNC · dom=INT · imp=CPL · nat=ENG,PRT · lar=29.1.1.4 · st=ND
+      - **29.1.1.5** Controle de robôs manipuladores e móveis · tipo=CNC · dom=INT · imp=CPL · nat=ENG,PRT · lar=29.1.1.5 · st=ND
+    - **29.1.2** Planejamento de movimento e navegação · tipo=CNC · dom=INT · imp=CPL · nat=ENG,PRT · lar=29.1.2 · st=ND
+      - **29.1.2.1** Planejamento baseado em amostragem (RRT, PRM) · tipo=CNC · dom=INT · imp=CPL · nat=ENG,PRT · lar=29.1.2.1 · st=ND
+        - **29.1.2.1.1** RRT · tipo=MTD · dom=INT · imp=CPL · nat=ENG,PRT · lar=29.1.2.1.1 · st=ND
+        - **29.1.2.1.2** PRM · tipo=MTD · dom=INT · imp=CPL · nat=ENG,PRT · lar=29.1.2.1.2 · st=ND
+      - **29.1.2.2** Otimização de trajetórias · tipo=CNC · dom=INT · imp=CPL · nat=ENG,PRT · lar=29.1.2.2 · st=ND
+      - **29.1.2.3** Manipulação e preensão · tipo=CNC · dom=INT · imp=CPL · nat=ENG,PRT · lar=29.1.2.3 · st=ND
+        - **29.1.2.3.1** Manipulação · tipo=CNC · dom=INT · imp=CPL · nat=ENG,PRT · lar=29.1.2.3.1 · st=ND
+        - **29.1.2.3.2** Preensão · tipo=CNC · dom=INT · imp=CPL · nat=ENG,PRT · lar=29.1.2.3.2 · st=ND
+      - **29.1.2.4** Locomoção em robôs com pernas · tipo=CNC · dom=INT · imp=CPL · nat=ENG,PRT · lar=29.1.2.4 · st=ND
+      - **29.1.2.5** Segurança e normas de robôs (ISO 10218) · tipo=CNC · dom=INT · imp=CPL · nat=ENG,PRT · lar=29.1.2.5 · st=ND
+    - **29.1.3** Localização e mapeamento · tipo=CNC · dom=AVA · imp=CPL · nat=ENG,PRT · lar=29.1.3 · st=ND
+      - **29.1.3.1** Filtros de Bayes e localização · tipo=CNC · dom=AVA · imp=CPL · nat=ENG,PRT · lar=29.1.3.1 · st=ND
+      - **29.1.3.2** SLAM baseado em grafos e visual · tipo=CNC · dom=AVA · imp=CPL · nat=ENG,PRT · lar=29.1.3.2 · st=ND
+        - **29.1.3.2.1** SLAM baseado em grafos · tipo=CNC · dom=AVA · imp=CPL · nat=ENG,PRT · lar=29.1.3.2.1 · st=ND
+        - **29.1.3.2.2** SLAM visual em robótica · tipo=CNC · dom=AVA · imp=CPL · nat=ENG,PRT · lar=29.1.3.2.2 · st=ND
+  - **29.2** Aprendizado de políticas e dados · tipo=CNC · dom=AVA · imp=CPL · nat=ENG,PRT · lar=29.2 · st=ND
+    - **29.2.1** Imitação a partir de teleoperação e demonstrações · tipo=CNC · dom=AVA · imp=CPL · nat=ENG,PRT · lar=29.2.1 · st=ND
+    - **29.2.2** Políticas de difusão e transformers de ação · tipo=CNC · dom=AVA · imp=CPL · nat=ENG,PRT · lar=29.2.2 · st=ND
+      - **29.2.2.1** Políticas de difusão · tipo=MTD · dom=AVA · imp=CPL · nat=ENG,PRT · lar=29.2.2.1 · st=ND
+      - **29.2.2.2** Transformers de ação · tipo=MTD · dom=AVA · imp=CPL · nat=ENG,PRT · lar=29.2.2.2 · st=ND
+    - **29.2.3** Sim-to-real e randomização de domínio · tipo=CNC · dom=AVA · imp=CPL · nat=ENG,PRT · lar=29.2.3 · st=ND
+      - ↪ [→ 11.12] Engenharia e ferramentas de RL · relação=VER · motivo=ferramentas de RL
+    - **29.2.4** Modelos de fundação para robótica · tipo=CNC · dom=AVA · imp=CPL · nat=ENG,PRT · lar=29.2.4 · st=ND
+    - **29.2.5** Conjuntos de dados de robôs em larga escala · tipo=CNC · dom=AVA · imp=CPL · nat=ENG,PRT · lar=29.2.5 · st=ND
+    - **29.2.6** Locomoção e manipulação aprendidas · tipo=CNC · dom=AVA · imp=CPL · nat=ENG,PRT · lar=29.2.6 · st=ND
+      - **29.2.6.1** Locomoção aprendida · tipo=CNC · dom=AVA · imp=CPL · nat=ENG,PRT · lar=29.2.6.1 · st=ND
+      - **29.2.6.2** Manipulação aprendida · tipo=CNC · dom=AVA · imp=CPL · nat=ENG,PRT · lar=29.2.6.2 · st=ND
+    - **29.2.7** Modelos visão-linguagem-ação (VLA) · tipo=CNC · dom=FRO · imp=EME · nat=ENG,PRT · lar=29.2.7 · st=ND
+  - **29.3** Pilha de autonomia · tipo=CNC · dom=AVA · imp=CPL · nat=ENG,PRT · lar=29.3 · st=ND
+    - **29.3.1** Percepção, predição, planejamento e controle · tipo=CNC · dom=AVA · imp=CPL · nat=ENG,PRT · lar=29.3.1 · st=ND
+    - **29.3.2** Sensores (câmera, LiDAR, radar) e mapas de alta definição · tipo=CNC · dom=AVA · imp=CPL · nat=ENG,PRT · lar=29.3.2 · st=ND
+    - **29.3.3** Predição de trajetórias · tipo=CNC · dom=AVA · imp=CPL · nat=ENG,PRT · lar=29.3.3 · st=ND
+    - **29.3.4** Drones e veículos aéreos não tripulados · tipo=CNC · dom=AVA · imp=CPL · nat=ENG,PRT · lar=29.3.4 · st=ND
+    - **29.3.5** Segurança e regulação de veículos autônomos · tipo=CNC · dom=AVA · imp=CPL · nat=ENG,PRT · lar=29.3.5 · st=ND
+  - **29.4** Simuladores e ferramentas de robótica · tipo=ORG · st=ND — ROS 2, MuJoCo, Isaac e demais simuladores.
+    - **29.4.1** ROS 2 · tipo=TCN · dom=INT · imp=CPL · nat=ENG,PRT · lar=29.4.1 · st=ND · mat=CON · ver=NV
+    - **29.4.2** MuJoCo · tipo=TCN · dom=INT · imp=CPL · nat=ENG,PRT · lar=29.4.2 · st=ND · mat=CON · ver=NV
+    - **29.4.3** Gazebo · tipo=TCN · dom=INT · imp=CPL · nat=ENG,PRT · lar=29.4.3 · st=ND · mat=CON · ver=NV
+    - **29.4.4** PyBullet · tipo=TCN · dom=INT · imp=CPL · nat=ENG,PRT · lar=29.4.4 · st=ND · mat=CON · ver=NV
+    - **29.4.5** Drake · tipo=TCN · dom=INT · imp=CPL · nat=ENG,PRT · lar=29.4.5 · st=ND · mat=CON · ver=NV
+    - **29.4.6** MoveIt · tipo=TCN · dom=INT · imp=CPL · nat=ENG,PRT · lar=29.4.6 · st=ND · mat=CON · ver=NV
+    - **29.4.7** Webots · tipo=TCN · dom=INT · imp=CPL · nat=ENG,PRT · lar=29.4.7 · st=ND · mat=CON · ver=NV
+    - **29.4.8** CARLA · tipo=TCN · dom=INT · imp=CPL · nat=ENG,PRT · lar=29.4.8 · st=ND · mat=CON · ver=NV
+    - **29.4.9** Plataforma NVIDIA Isaac de simulação robótica · tipo=ORG · st=ND — Simulador e arcabouço de aprendizado para robótica da plataforma NVIDIA Isaac; cada componente é um nó TCN.
+      - **29.4.9.1** NVIDIA Isaac Sim · tipo=TCN · dom=INT · imp=CPL · nat=ENG,PRT · lar=29.4.9.1 · st=ND · mat=EME · ver=NV
+      - **29.4.9.2** NVIDIA Isaac Lab · tipo=TCN · dom=INT · imp=CPL · nat=ENG,PRT · lar=29.4.9.2 · st=ND · mat=EME · ver=NV
+    - **29.4.10** LeRobot · tipo=TCN · dom=INT · imp=CPL · nat=ENG,PRT · lar=29.4.10 · st=ND · mat=EME · ver=NV
+    - **29.4.11** Genesis · tipo=TCN · dom=INT · imp=CPL · nat=ENG,PRT · lar=29.4.11 · st=ND · mat=EXP · ver=NV
+
+## 30.0 IA aplicada a domínios científicos e industriais
+
+- **30.0** IA aplicada a domínios científicos e industriais · tipo=ORG · st=ND — Aplicações em contexto. Cada nó descreve apenas o que o domínio acrescenta e referencia o conhecimento geral em seu lar canônico.
+  - **30.1** Ciências da vida e saúde · tipo=ORG · st=ND — Saúde, medicina, biologia e química: aplicações específicas de domínio.
+    - **30.1.1** Saúde e medicina · tipo=CSU · dom=INT · imp=ESP · nat=ITD,PRT · lar=30.1.1 · st=ND
+      - **30.1.1.1** Imagens médicas e radiologia assistida por IA · tipo=CSU · dom=INT · imp=ESP · nat=ITD,PRT · lar=30.1.1.1 · st=ND
+      - **30.1.1.2** PLN clínico e prontuários eletrônicos · tipo=CSU · dom=INT · imp=ESP · nat=ITD,PRT · lar=30.1.1.2 · st=ND
+      - **30.1.1.3** Diagnóstico e prognóstico com ML clínico · tipo=CSU · dom=INT · imp=ESP · nat=ITD,PRT · lar=30.1.1.3 · st=ND
+      - **30.1.1.4** Saúde digital, dispositivos vestíveis e monitoramento · tipo=CSU · dom=INT · imp=ESP · nat=ITD,PRT · lar=30.1.1.4 · st=ND
+      - **30.1.1.5** Epidemiologia e saúde pública com ML · tipo=CSU · dom=INT · imp=ESP · nat=ITD,PRT · lar=30.1.1.5 · st=ND
+      - **30.1.1.6** Regulação de dispositivos médicos com IA (SaMD) · tipo=CSU · dom=INT · imp=ESP · nat=ITD,PRT · lar=30.1.1.6 · st=ND
+      - **30.1.1.7** Privacidade e ética em dados de saúde · tipo=CSU · dom=INT · imp=ESP · nat=ITD,PRT · lar=30.1.1.7 · st=ND
+    - **30.1.2** Biologia e química · tipo=CSU · dom=INT · imp=ESP · nat=ITD,PRT · lar=30.1.2 · st=ND
+      - **30.1.2.1** Predição de estruturas e modelos de linguagem de proteínas · tipo=CSU · dom=AVA · imp=ESP · nat=ITD,PRT · lar=30.1.2.1 · st=ND
+        - **30.1.2.1.1** Predição de estruturas de proteínas · tipo=CSU · dom=AVA · imp=ESP · nat=ITD,PRT · lar=30.1.2.1.1 · st=ND
+        - **30.1.2.1.2** Modelos de linguagem de proteínas · tipo=CSU · dom=AVA · imp=ESP · nat=ITD,PRT · lar=30.1.2.1.2 · st=ND
+      - **30.1.2.2** Genômica e biologia de sistemas com ML · tipo=CSU · dom=AVA · imp=ESP · nat=ITD,PRT · lar=30.1.2.2 · st=ND
+      - **30.1.2.3** Descoberta de fármacos e química computacional · tipo=CSU · dom=AVA · imp=ESP · nat=ITD,PRT · lar=30.1.2.3 · st=ND
+        - **30.1.2.3.1** Descoberta de fármacos · tipo=CSU · dom=AVA · imp=ESP · nat=ITD,PRT · lar=30.1.2.3.1 · st=ND
+        - **30.1.2.3.2** Química computacional · tipo=CSU · dom=AVA · imp=ESP · nat=ITD,PRT · lar=30.1.2.3.2 · st=ND
+      - **30.1.2.4** Biologia sintética e desenho de proteínas · tipo=CSU · dom=AVA · imp=ESP · nat=ITD,PRT · lar=30.1.2.4 · st=ND
+  - **30.2** Ciências físicas, naturais e engenharia · tipo=ORG · st=ND — ML científico e domínios físicos e de engenharia.
+    - **30.2.1** Aprendizado de máquina científico · tipo=CNC · dom=AVA · imp=ESP · nat=ITD,PRT · lar=30.2.1 · st=ND — Métodos que acoplam ML e modelos físicos. Teoria de EDPs fica em 1.x.
+      - **30.2.1.1** Redes neurais informadas pela física (PINNs) · tipo=CNC · dom=AVA · imp=ESP · nat=ITD,PRT · lar=30.2.1.1 · st=ND
+      - **30.2.1.2** Operadores neurais (FNO, DeepONet) · tipo=CNC · dom=AVA · imp=ESP · nat=ITD,PRT · lar=30.2.1.2 · st=ND
+        - **30.2.1.2.1** Operadores neurais de Fourier · tipo=MTD · dom=AVA · imp=ESP · nat=ITD,PRT · lar=30.2.1.2.1 · st=ND
+        - **30.2.1.2.2** DeepONet · tipo=MTD · dom=AVA · imp=ESP · nat=ITD,PRT · lar=30.2.1.2.2 · st=ND
+      - **30.2.1.3** Modelos substitutos e emuladores · tipo=CNC · dom=AVA · imp=ESP · nat=ITD,PRT · lar=30.2.1.3 · st=ND
+      - **30.2.1.4** Gêmeos digitais e simulação acoplada · tipo=CNC · dom=AVA · imp=ESP · nat=ITD,PRT · lar=30.2.1.4 · st=ND
+        - **30.2.1.4.1** Gêmeos digitais · tipo=CNC · dom=AVA · imp=ESP · nat=ITD,PRT · lar=30.2.1.4.1 · st=ND
+        - **30.2.1.4.2** Simulação acoplada · tipo=CNC · dom=AVA · imp=ESP · nat=ITD,PRT · lar=30.2.1.4.2 · st=ND
+      - **30.2.1.5** Descoberta de equações governantes (SINDy) · tipo=CNC · dom=AVA · imp=ESP · nat=ITD,PRT · lar=30.2.1.5 · st=ND
+      - **30.2.1.6** Aprendizado em simulação de partículas e de malhas · tipo=CNC · dom=AVA · imp=ESP · nat=ITD,PRT · lar=30.2.1.6 · st=ND
+        - **30.2.1.6.1** Aprendizado em simulação de partículas · tipo=CNC · dom=AVA · imp=ESP · nat=ITD,PRT · lar=30.2.1.6.1 · st=ND
+        - **30.2.1.6.2** Aprendizado em simulação de malhas · tipo=CNC · dom=AVA · imp=ESP · nat=ITD,PRT · lar=30.2.1.6.2 · st=ND
+    - **30.2.2** Domínios físicos e de engenharia · tipo=CSU · dom=AVA · imp=ESP · nat=ITD,PRT · lar=30.2.2 · st=ND
+      - **30.2.2.1** Clima, previsão do tempo e geociências · tipo=CSU · dom=AVA · imp=ESP · nat=ITD,PRT · lar=30.2.2.1 · st=ND
+      - **30.2.2.2** Física de partículas, astronomia e cosmologia · tipo=CSU · dom=AVA · imp=ESP · nat=ITD,PRT · lar=30.2.2.2 · st=ND
+        - **30.2.2.2.1** Física de partículas · tipo=CSU · dom=AVA · imp=ESP · nat=ITD,PRT · lar=30.2.2.2.1 · st=ND
+        - **30.2.2.2.2** Astronomia · tipo=CSU · dom=AVA · imp=ESP · nat=ITD,PRT · lar=30.2.2.2.2 · st=ND
+        - **30.2.2.2.3** Cosmologia · tipo=CSU · dom=AVA · imp=ESP · nat=ITD,PRT · lar=30.2.2.2.3 · st=ND
+      - **30.2.2.3** Materiais e potenciais interatômicos aprendidos · tipo=CSU · dom=AVA · imp=ESP · nat=ITD,PRT · lar=30.2.2.3 · st=ND
+      - **30.2.2.4** Dinâmica de fluidos computacional com ML · tipo=CSU · dom=AVA · imp=ESP · nat=ITD,PRT · lar=30.2.2.4 · st=ND
+      - **30.2.2.5** Energia, redes elétricas e renováveis · tipo=CSU · dom=AVA · imp=ESP · nat=ITD,PRT · lar=30.2.2.5 · st=ND
+      - **30.2.2.6** Manufatura e manutenção preditiva · tipo=CSU · dom=AVA · imp=ESP · nat=ITD,PRT · lar=30.2.2.6 · st=ND
+      - **30.2.2.7** Projeto de engenharia assistido por ML · tipo=CSU · dom=AVA · imp=ESP · nat=ITD,PRT · lar=30.2.2.7 · st=ND
+  - **30.3** Aplicações financeiras · tipo=CSU · dom=INT · imp=ESP · nat=ITD,PRT · lar=30.3 · st=ND
+    - **30.3.1** Crédito e scoring · tipo=CSU · dom=INT · imp=ESP · nat=ITD,PRT · lar=30.3.1 · st=ND
+    - **30.3.2** Detecção de fraude e lavagem de dinheiro · tipo=CSU · dom=INT · imp=ESP · nat=ITD,PRT · lar=30.3.2 · st=ND
+      - **30.3.2.1** Detecção de fraude · tipo=CSU · dom=INT · imp=ESP · nat=ITD,PRT · lar=30.3.2.1 · st=ND
+      - **30.3.2.2** Prevenção à lavagem de dinheiro · tipo=CSU · dom=INT · imp=ESP · nat=ITD,PRT · lar=30.3.2.2 · st=ND
+    - **30.3.3** Trading algorítmico e finanças quantitativas · tipo=CSU · dom=INT · imp=ESP · nat=ITD,PRT · lar=30.3.3 · st=ND
+    - **30.3.4** Gestão de risco e seguros · tipo=CSU · dom=INT · imp=ESP · nat=ITD,PRT · lar=30.3.4 · st=ND
+    - **30.3.5** Econometria com ML · tipo=CSU · dom=INT · imp=ESP · nat=ITD,PRT · lar=30.3.5 · st=ND
+    - **30.3.6** Explicabilidade regulatória em finanças · tipo=CSU · dom=INT · imp=ESP · nat=ITD,PRT · lar=30.3.6 · st=ND
+  - **30.4** Aplicações empresariais · tipo=CSU · dom=INT · imp=ESP · nat=ITD,PRT · lar=30.4 · st=ND
+    - **30.4.1** Precificação e receita · tipo=CSU · dom=INT · imp=ESP · nat=ITD,PRT · lar=30.4.1 · st=ND
+    - **30.4.2** Logística e roteirização · tipo=CSU · dom=INT · imp=ESP · nat=ITD,PRT · lar=30.4.2 · st=ND
+    - **30.4.3** Previsão de demanda e cadeia de suprimentos · tipo=CSU · dom=INT · imp=ESP · nat=ITD,PRT · lar=30.4.3 · st=ND
+    - **30.4.4** Marketing, CRM e propensão · tipo=CSU · dom=INT · imp=ESP · nat=ITD,PRT · lar=30.4.4 · st=ND
+    - **30.4.5** Atendimento ao cliente e contact centers · tipo=CSU · dom=INT · imp=ESP · nat=ITD,PRT · lar=30.4.5 · st=ND
+    - **30.4.6** Agricultura de precisão · tipo=CSU · dom=INT · imp=ESP · nat=ITD,PRT · lar=30.4.6 · st=ND
+    - **30.4.7** Telecomunicações e redes · tipo=CSU · dom=INT · imp=ESP · nat=ITD,PRT · lar=30.4.7 · st=ND
+    - **30.4.8** Jogos e entretenimento · tipo=CSU · dom=INT · imp=ESP · nat=ITD,PRT · lar=30.4.8 · st=ND
+    - **30.4.9** RH e recrutamento com atenção a justiça · tipo=CSU · dom=INT · imp=ESP · nat=ITD,PRT · lar=30.4.9 · st=ND
+  - **30.5** Aplicações sociais · tipo=CSU · dom=INT · imp=ESP · nat=ITD,PRT · lar=30.5 · st=ND
+    - **30.5.1** Ciência social computacional · tipo=CSU · dom=INT · imp=ESP · nat=ITD,PRT · lar=30.5.1 · st=ND
+    - **30.5.2** Humanidades digitais · tipo=CSU · dom=INT · imp=ESP · nat=ITD,PRT · lar=30.5.2 · st=ND
+    - **30.5.3** Educação, tutoria inteligente e learning analytics · tipo=CSU · dom=INT · imp=ESP · nat=ITD,PRT · lar=30.5.3 · st=ND
+      - **30.5.3.1** Tutoria inteligente · tipo=CSU · dom=INT · imp=ESP · nat=ITD,PRT · lar=30.5.3.1 · st=ND
+      - **30.5.3.2** Learning analytics · tipo=CSU · dom=INT · imp=ESP · nat=ITD,PRT · lar=30.5.3.2 · st=ND
+    - **30.5.4** Direito e legal tech · tipo=CSU · dom=INT · imp=ESP · nat=ITD,PRT · lar=30.5.4 · st=ND
+    - **30.5.5** Governo digital e políticas públicas · tipo=CSU · dom=INT · imp=ESP · nat=ITD,PRT · lar=30.5.5 · st=ND
+    - **30.5.6** Clima e sustentabilidade (ESG) · tipo=CSU · dom=INT · imp=ESP · nat=ITD,PRT · lar=30.5.6 · st=ND
+    - **30.5.7** Jornalismo e mídia · tipo=CSU · dom=INT · imp=ESP · nat=ITD,PRT · lar=30.5.7 · st=ND
+    - **30.5.8** Arte, criatividade e IA criativa · tipo=CSU · dom=INT · imp=ESP · nat=ITD,PRT · lar=30.5.8 · st=ND
+
+## 31.0 Negócios, produto e economia de IA
+
+- **31.0** Negócios, produto e economia de IA · tipo=ORG · st=ND — Estratégia, produto, modelos de negócio e organização de equipes.
+  - **31.1** Seleção e valor de casos de uso · tipo=CNC · dom=BAS · imp=FUN · nat=NEG,HUM · lar=31.1 · st=ND
+    - **31.1.1** Identificação e priorização de casos de uso · tipo=CNC · dom=BAS · imp=FUN · nat=NEG,HUM · lar=31.1.1 · st=ND
+    - **31.1.2** Business case, ROI e métricas de valor · tipo=CNC · dom=BAS · imp=FUN · nat=NEG,HUM · lar=31.1.2 · st=ND
+      - **31.1.2.1** Business case e ROI · tipo=CNC · dom=BAS · imp=FUN · nat=NEG,HUM · lar=31.1.2.1 · st=ND
+      - **31.1.2.2** Métricas de valor · tipo=CNC · dom=BAS · imp=FUN · nat=NEG,HUM · lar=31.1.2.2 · st=ND
+    - **31.1.3** Viabilidade técnica, de dados e legal · tipo=CNC · dom=BAS · imp=FUN · nat=NEG,HUM · lar=31.1.3 · st=ND
+      - **31.1.3.1** Viabilidade técnica · tipo=CNC · dom=BAS · imp=FUN · nat=NEG,HUM · lar=31.1.3.1 · st=ND
+      - **31.1.3.2** Viabilidade de dados · tipo=CNC · dom=BAS · imp=FUN · nat=NEG,HUM · lar=31.1.3.2 · st=ND
+      - **31.1.3.3** Viabilidade legal · tipo=CNC · dom=BAS · imp=FUN · nat=NEG,HUM · lar=31.1.3.3 · st=ND
+    - **31.1.4** Construir, comprar ou fazer parceria · tipo=CNC · dom=BAS · imp=FUN · nat=NEG,HUM · lar=31.1.4 · st=ND
+    - **31.1.5** Estratégia de dados · tipo=CNC · dom=BAS · imp=FUN · nat=NEG,HUM · lar=31.1.5 · st=ND
+    - **31.1.6** Gestão de portfólio de projetos de IA · tipo=CNC · dom=BAS · imp=FUN · nat=NEG,HUM · lar=31.1.6 · st=ND
+    - **31.1.7** Riscos e custos de IA · tipo=CNC · dom=BAS · imp=FUN · nat=NEG,HUM · lar=31.1.7 · st=ND
+  - **31.2** Gestão de produto de IA · tipo=ORG · st=ND — Produto, experiência, modelos de negócio e preços de produtos de IA.
+    - **31.2.1** Produto e experiência · tipo=CNC · dom=BAS · imp=FUN · nat=NEG,HUM · lar=31.2.1 · st=ND
+      - **31.2.1.1** Requisitos e métricas de sucesso de produtos de ML · tipo=CNC · dom=BAS · imp=FUN · nat=NEG,HUM · lar=31.2.1.1 · st=ND
+      - **31.2.1.2** Projeto de interação humano-IA e confiança · tipo=CNC · dom=BAS · imp=FUN · nat=NEG,HUM · lar=31.2.1.2 · st=ND
+      - **31.2.1.3** Design para incerteza e para erro · tipo=CNC · dom=BAS · imp=FUN · nat=NEG,HUM · lar=31.2.1.3 · st=ND
+        - **31.2.1.3.1** Design para incerteza · tipo=CNC · dom=BAS · imp=FUN · nat=NEG,HUM · lar=31.2.1.3.1 · st=ND
+        - **31.2.1.3.2** Design para erro · tipo=CNC · dom=BAS · imp=FUN · nat=NEG,HUM · lar=31.2.1.3.2 · st=ND
+      - **31.2.1.4** Interfaces com humano no loop · tipo=CNC · dom=BAS · imp=FUN · nat=NEG,HUM · lar=31.2.1.4 · st=ND
+      - **31.2.1.5** Discovery e entrega de produtos de IA · tipo=CNC · dom=BAS · imp=FUN · nat=NEG,HUM · lar=31.2.1.5 · st=ND
+      - **31.2.1.6** Roadmap e go-to-market de produtos de IA · tipo=CNC · dom=BAS · imp=FUN · nat=NEG,HUM · lar=31.2.1.6 · st=ND
+    - **31.2.2** Modelos de negócio e preços · tipo=CNC · dom=INT · imp=CPL · nat=NEG,HUM · lar=31.2.2 · st=ND
+      - **31.2.2.1** Precificação por token, assento e resultado · tipo=CNC · dom=INT · imp=CPL · nat=NEG,HUM · lar=31.2.2.1 · st=ND
+        - **31.2.2.1.1** Precificação por token · tipo=CNC · dom=INT · imp=CPL · nat=NEG,HUM · lar=31.2.2.1.1 · st=ND
+        - **31.2.2.1.2** Precificação por assento · tipo=CNC · dom=INT · imp=CPL · nat=NEG,HUM · lar=31.2.2.1.2 · st=ND
+        - **31.2.2.1.3** Precificação por resultado · tipo=CNC · dom=INT · imp=CPL · nat=NEG,HUM · lar=31.2.2.1.3 · st=ND
+      - **31.2.2.2** Economia unitária de inferência · tipo=CNC · dom=INT · imp=CPL · nat=NEG,HUM · lar=31.2.2.2 · st=ND
+      - **31.2.2.3** Modelos de negócio de APIs, pesos abertos e SaaS · tipo=CNC · dom=INT · imp=CPL · nat=NEG,HUM · lar=31.2.2.3 · st=ND
+        - **31.2.2.3.1** Modelos de negócio de APIs · tipo=CNC · dom=INT · imp=CPL · nat=NEG,HUM · lar=31.2.2.3.1 · st=ND
+        - **31.2.2.3.2** Modelos de negócio de pesos abertos · tipo=CNC · dom=INT · imp=CPL · nat=NEG,HUM · lar=31.2.2.3.2 · st=ND
+        - **31.2.2.3.3** Modelos de negócio de SaaS · tipo=CNC · dom=INT · imp=CPL · nat=NEG,HUM · lar=31.2.2.3.3 · st=ND
+  - **31.3** Fundamentos de IHC · tipo=CNC · dom=BAS · imp=CPL · nat=NEG,HUM · lar=31.3 · st=ND — Fundamentos de usabilidade, pesquisa com usuários e design de interação. A interação específica com IA fica em 31.x (produto de IA).
+    - **31.3.1** Usabilidade e heurísticas · tipo=CNC · dom=BAS · imp=CPL · nat=NEG,HUM · lar=31.3.1 · st=ND
+    - **31.3.2** Pesquisa com usuários (entrevistas e testes) · tipo=CNC · dom=BAS · imp=CPL · nat=NEG,HUM · lar=31.3.2 · st=ND
+    - **31.3.3** Design de interação e prototipagem · tipo=CNC · dom=BAS · imp=CPL · nat=NEG,HUM · lar=31.3.3 · st=ND
+    - **31.3.4** Acessibilidade digital · tipo=CNC · dom=BAS · imp=CPL · nat=NEG,HUM · lar=31.3.4 · st=ND
+    - **31.3.5** Avaliação de interfaces · tipo=CNC · dom=BAS · imp=CPL · nat=NEG,HUM · lar=31.3.5 · st=ND
+  - **31.4** Equipes e entrega · tipo=CNC · dom=BAS · imp=CPL · nat=NEG,HUM · lar=31.4 · st=ND
+    - **31.4.1** Modelos de organização (centralizada, embutida, hub-and-spoke) · tipo=CNC · dom=BAS · imp=CPL · nat=NEG,HUM · lar=31.4.1 · st=ND
+      - **31.4.1.1** Organização centralizada · tipo=CNC · dom=BAS · imp=CPL · nat=NEG,HUM · lar=31.4.1.1 · st=ND
+      - **31.4.1.2** Organização embutida · tipo=CNC · dom=BAS · imp=CPL · nat=NEG,HUM · lar=31.4.1.2 · st=ND
+      - **31.4.1.3** Organização hub-and-spoke · tipo=CNC · dom=BAS · imp=CPL · nat=NEG,HUM · lar=31.4.1.3 · st=ND
+    - **31.4.2** Papéis em equipes de ML e de dados · tipo=CNC · dom=BAS · imp=CPL · nat=NEG,HUM · lar=31.4.2 · st=ND
+    - **31.4.3** Processos ágeis com incerteza de pesquisa · tipo=CNC · dom=BAS · imp=CPL · nat=NEG,HUM · lar=31.4.3 · st=ND
+    - **31.4.4** Gestão de stakeholders · tipo=CNC · dom=BAS · imp=CPL · nat=NEG,HUM · lar=31.4.4 · st=ND
+    - **31.4.5** Definição de pronto e de qualidade em ML · tipo=CNC · dom=BAS · imp=CPL · nat=NEG,HUM · lar=31.4.5 · st=ND
+
+## 32.0 Competências profissionais e humanas
+
+- **32.0** Competências profissionais e humanas · tipo=ORG · st=ND — Habilidades humanas e profissionais que condicionam a qualidade e o impacto do trabalho.
+  - **32.1** Comunicação e colaboração · tipo=ORG · st=ND — Comunicação técnica e colaboração entre equipes.
+    - **32.1.1** Comunicação técnica · tipo=CMT · dom=BAS · imp=FUN · nat=HUM · lar=32.1.1 · st=ND
+      - **32.1.1.1** Comunicação para públicos técnicos e não técnicos · tipo=CMT · dom=BAS · imp=FUN · nat=HUM · lar=32.1.1.1 · st=ND
+      - **32.1.1.2** Escrita de design docs e relatórios · tipo=CMT · dom=BAS · imp=FUN · nat=HUM · lar=32.1.1.2 · st=ND
+      - **32.1.1.3** Apresentações técnicas · tipo=CMT · dom=BAS · imp=FUN · nat=HUM · lar=32.1.1.3 · st=ND
+      - **32.1.1.4** Narrativa com dados · tipo=CMT · dom=BAS · imp=FUN · nat=HUM · lar=32.1.1.4 · st=ND
+    - **32.1.2** Colaboração · tipo=CMT · dom=BAS · imp=FUN · nat=HUM · lar=32.1.2 · st=ND
+      - **32.1.2.1** Colaboração multidisciplinar e com especialistas de domínio · tipo=CMT · dom=BAS · imp=FUN · nat=HUM · lar=32.1.2.1 · st=ND
+      - **32.1.2.2** Feedback e cultura de revisão · tipo=CMT · dom=BAS · imp=FUN · nat=HUM · lar=32.1.2.2 · st=ND
+      - **32.1.2.3** Negociação e gestão de conflitos · tipo=CMT · dom=BAS · imp=FUN · nat=HUM · lar=32.1.2.3 · st=ND
+      - **32.1.2.4** Trabalho remoto e assíncrono · tipo=CMT · dom=BAS · imp=FUN · nat=HUM · lar=32.1.2.4 · st=ND
+  - **32.2** Raciocínio profissional · tipo=CMT · dom=BAS · imp=FUN · nat=HUM · lar=32.2 · st=ND
+    - **32.2.1** Pensamento crítico e viés cognitivo · tipo=CMT · dom=BAS · imp=FUN · nat=HUM · lar=32.2.1 · st=ND
+      - **32.2.1.1** Pensamento crítico · tipo=CMT · dom=BAS · imp=FUN · nat=HUM · lar=32.2.1.1 · st=ND
+      - **32.2.1.2** Viés cognitivo · tipo=CMT · dom=BAS · imp=FUN · nat=HUM · lar=32.2.1.2 · st=ND
+    - **32.2.2** Decomposição e formulação de problemas ambíguos · tipo=CMT · dom=BAS · imp=FUN · nat=HUM · lar=32.2.2 · st=ND
+    - **32.2.3** Tomada de decisão sob incerteza · tipo=CMT · dom=BAS · imp=FUN · nat=HUM · lar=32.2.3 · st=ND
+    - **32.2.4** Pensamento sistêmico · tipo=CMT · dom=BAS · imp=FUN · nat=HUM · lar=32.2.4 · st=ND
+    - **32.2.5** Estimativas de ordem de grandeza · tipo=CMT · dom=BAS · imp=FUN · nat=HUM · lar=32.2.5 · st=ND
+    - **32.2.6** Depuração científica e postmortems sem culpa · tipo=CMT · dom=BAS · imp=FUN · nat=HUM · lar=32.2.6 · st=ND
+      - **32.2.6.1** Depuração científica · tipo=CMT · dom=BAS · imp=FUN · nat=HUM · lar=32.2.6.1 · st=ND
+      - **32.2.6.2** Postmortems sem culpa · tipo=CMT · dom=BAS · imp=FUN · nat=HUM · lar=32.2.6.2 · st=ND
+    - **32.2.7** Priorização e análise de trade-offs · tipo=CMT · dom=BAS · imp=FUN · nat=HUM · lar=32.2.7 · st=ND
+  - **32.3** Liderança · tipo=CMT · dom=INT · imp=CPL · nat=HUM · lar=32.3 · st=ND
+    - **32.3.1** Mentoria e desenvolvimento de pessoas · tipo=CMT · dom=INT · imp=CPL · nat=HUM · lar=32.3.1 · st=ND
+    - **32.3.2** Liderança técnica e influência · tipo=CMT · dom=INT · imp=CPL · nat=HUM · lar=32.3.2 · st=ND
+    - **32.3.3** Definição de visão e estratégia técnica · tipo=CMT · dom=INT · imp=CPL · nat=HUM · lar=32.3.3 · st=ND
+    - **32.3.4** Gestão de expectativas e de projetos · tipo=CMT · dom=INT · imp=CPL · nat=HUM · lar=32.3.4 · st=ND
+      - **32.3.4.1** Gestão de expectativas · tipo=CMT · dom=INT · imp=CPL · nat=HUM · lar=32.3.4.1 · st=ND
+      - **32.3.4.2** Gestão de projetos · tipo=CMT · dom=INT · imp=CPL · nat=HUM · lar=32.3.4.2 · st=ND
+  - **32.4** Desenvolvimento profissional · tipo=CMT · dom=BAS · imp=FUN · nat=HUM · lar=32.4 · st=ND
+    - **32.4.1** Aprender a aprender e prática deliberada · tipo=CMT · dom=BAS · imp=FUN · nat=HUM · lar=32.4.1 · st=ND
+    - **32.4.2** Acompanhamento da literatura e da tecnologia · tipo=CMT · dom=BAS · imp=FUN · nat=HUM · lar=32.4.2 · st=ND
+    - **32.4.3** Contribuição a código aberto e comunidades · tipo=CMT · dom=BAS · imp=FUN · nat=HUM · lar=32.4.3 · st=ND
+    - **32.4.4** Gestão de foco e sustentabilidade do trabalho · tipo=CMT · dom=BAS · imp=FUN · nat=HUM · lar=32.4.4 · st=ND
+  - **32.5** Ética profissional · tipo=CMT · dom=BAS · imp=FUN · nat=HUM · lar=32.5 · st=ND
+    - **32.5.1** Códigos de ética profissional · tipo=CMT · dom=BAS · imp=FUN · nat=HUM · lar=32.5.1 · st=ND
+    - **32.5.2** Responsabilidade por impacto e conflitos de interesse · tipo=CMT · dom=BAS · imp=FUN · nat=HUM · lar=32.5.2 · st=ND
+      - **32.5.2.1** Responsabilidade por impacto · tipo=CMT · dom=BAS · imp=FUN · nat=HUM · lar=32.5.2.1 · st=ND
+      - **32.5.2.2** Conflitos de interesse · tipo=CMT · dom=BAS · imp=FUN · nat=HUM · lar=32.5.2.2 · st=ND
+    - **32.5.3** Integridade e transparência no trabalho · tipo=CMT · dom=BAS · imp=FUN · nat=HUM · lar=32.5.3 · st=ND
+  - **32.6** Colaboração humano-IA · tipo=CMT · dom=BAS · imp=FUN · nat=HUM · lar=32.6 · st=ND
+    - **32.6.1** Delegação eficaz a assistentes e agentes de IA · tipo=CMT · dom=BAS · imp=FUN · nat=HUM · lar=32.6.1 · st=ND
+    - **32.6.2** Verificação e revisão crítica de resultados de IA · tipo=CMT · dom=BAS · imp=FUN · nat=HUM · lar=32.6.2 · st=ND
+    - **32.6.3** Limites e riscos do uso de IA no trabalho · tipo=CMT · dom=BAS · imp=FUN · nat=HUM · lar=32.6.3 · st=ND
+
+## 33.0 Fundamentos interdisciplinares
+
+- **33.0** Fundamentos interdisciplinares · tipo=ORG · st=ND — Conhecimentos de outras disciplinas que condicionam decisões, teoria e interpretação em ML.
+  - **33.1** Neurociência e cognição · tipo=CNC · dom=INT · imp=CPL · nat=ITD,TEO · lar=33.1 · st=ND
+    - **33.1.1** Neurociência computacional e modelos de neurônios · tipo=CNC · dom=INT · imp=CPL · nat=ITD,TEO · lar=33.1.1 · st=ND
+    - **33.1.2** Plasticidade e aprendizado biológico · tipo=CNC · dom=INT · imp=CPL · nat=ITD,TEO · lar=33.1.2 · st=ND
+    - **33.1.3** Atenção, memória e raciocínio humanos · tipo=CNC · dom=INT · imp=CPL · nat=ITD,TEO · lar=33.1.3 · st=ND
+      - **33.1.3.1** Atenção humana · tipo=CNC · dom=INT · imp=CPL · nat=ITD,TEO · lar=33.1.3.1 · st=ND
+      - **33.1.3.2** Memória humana · tipo=CNC · dom=INT · imp=CPL · nat=ITD,TEO · lar=33.1.3.2 · st=ND
+      - **33.1.3.3** Raciocínio humano · tipo=CNC · dom=INT · imp=CPL · nat=ITD,TEO · lar=33.1.3.3 · st=ND
+    - **33.1.4** Psicologia da decisão: heurísticas e vieses · tipo=CNC · dom=INT · imp=CPL · nat=ITD,TEO · lar=33.1.4 · st=ND
+    - **33.1.5** Aprendizagem humana versus de máquina · tipo=CNC · dom=INT · imp=CPL · nat=ITD,TEO · lar=33.1.5 · st=ND
+    - **33.1.6** Interfaces cérebro-máquina · tipo=CNC · dom=INT · imp=CPL · nat=ITD,TEO · lar=33.1.6 · st=ND
+  - **33.2** Teoria linguística · tipo=CNC · dom=INT · imp=CPL · nat=ITD,TEO · lar=33.2 · st=ND
+    - **33.2.1** Teorias gramaticais · tipo=CNC · dom=INT · imp=CPL · nat=ITD,TEO · lar=33.2.1 · st=ND
+    - **33.2.2** Aquisição de linguagem · tipo=CNC · dom=INT · imp=CPL · nat=ITD,TEO · lar=33.2.2 · st=ND
+    - **33.2.3** Semântica formal e pragmática · tipo=CNC · dom=INT · imp=CPL · nat=ITD,TEO · lar=33.2.3 · st=ND
+    - **33.2.4** Sociolinguística · tipo=CNC · dom=INT · imp=CPL · nat=ITD,TEO · lar=33.2.4 · st=ND
+    - **33.2.5** Tipologia linguística · tipo=CNC · dom=INT · imp=CPL · nat=ITD,TEO · lar=33.2.5 · st=ND
+  - **33.3** Física para ML · tipo=CNC · dom=AVA · imp=ESP · nat=ITD,TEO · lar=33.3 · st=ND
+    - **33.3.1** Mecânica estatística e ML (modelos de spin, máquinas de Boltzmann) · tipo=CNC · dom=AVA · imp=ESP · nat=ITD,TEO · lar=33.3.1 · st=ND
+      - **33.3.1.1** Modelos de spin e mecânica estatística · tipo=CNC · dom=AVA · imp=ESP · nat=ITD,TEO · lar=33.3.1.1 · st=ND
+      - **33.3.1.2** Máquinas de Boltzmann · tipo=CNC · dom=AVA · imp=ESP · nat=ITD,TEO · lar=33.3.1.2 · st=ND
+    - **33.3.2** Método de réplicas e teoria de vidros de spin · tipo=CNC · dom=AVA · imp=ESP · nat=ITD,TEO · lar=33.3.2 · st=ND
+    - **33.3.3** Renormalização e teoria de campos em aprendizado · tipo=CNC · dom=AVA · imp=ESP · nat=ITD,TEO · lar=33.3.3 · st=ND
+    - **33.3.4** Sistemas complexos e emergência · tipo=CNC · dom=AVA · imp=ESP · nat=ITD,TEO · lar=33.3.4 · st=ND
+    - **33.3.5** Modelagem e simulação baseadas em agentes (ABM) · tipo=CNC · dom=AVA · imp=ESP · nat=ITD,TEO · lar=33.3.5 · st=ND
+    - **33.3.6** Evolução biológica e computação evolutiva · tipo=CNC · dom=AVA · imp=ESP · nat=ITD,TEO · lar=33.3.6 · st=ND
+      - **33.3.6.1** Evolução biológica · tipo=CNC · dom=AVA · imp=ESP · nat=ITD,TEO · lar=33.3.6.1 · st=ND
+      - **33.3.6.2** Computação evolutiva · tipo=CNC · dom=AVA · imp=ESP · nat=ITD,TEO · lar=33.3.6.2 · st=ND
+  - **33.4** Economia e sociedade · tipo=CNC · dom=INT · imp=CPL · nat=ITD,TEO · lar=33.4 · st=ND
+    - **33.4.1** Microeconomia e mercados · tipo=CNC · dom=INT · imp=CPL · nat=ITD,TEO · lar=33.4.1 · st=ND
+    - **33.4.2** Economia comportamental · tipo=CNC · dom=INT · imp=CPL · nat=ITD,TEO · lar=33.4.2 · st=ND
+    - **33.4.3** Economia de plataformas e da informação · tipo=CNC · dom=INT · imp=CPL · nat=ITD,TEO · lar=33.4.3 · st=ND
+    - **33.4.4** Sociologia e redes sociais · tipo=CNC · dom=INT · imp=CPL · nat=ITD,TEO · lar=33.4.4 · st=ND
+    - **33.4.5** Estudos de ciência e tecnologia (STS) · tipo=CNC · dom=INT · imp=CPL · nat=ITD,TEO · lar=33.4.5 · st=ND
+    - **33.4.6** História da IA · tipo=CNC · dom=INT · imp=CPL · nat=ITD,TEO · lar=33.4.6 · st=ND
+  - **33.5** Filosofia da IA · tipo=CNC · dom=INT · imp=CPL · nat=ITD,TEO · lar=33.5 · st=ND
+    - **33.5.1** Filosofia da mente e teste de Turing · tipo=CNC · dom=INT · imp=CPL · nat=ITD,TEO · lar=33.5.1 · st=ND
+      - **33.5.1.1** Filosofia da mente · tipo=CNC · dom=INT · imp=CPL · nat=ITD,TEO · lar=33.5.1.1 · st=ND
+      - **33.5.1.2** Teste de Turing · tipo=CNC · dom=INT · imp=CPL · nat=ITD,TEO · lar=33.5.1.2 · st=ND
+    - **33.5.2** Epistemologia, indução e explicação · tipo=CNC · dom=INT · imp=CPL · nat=ITD,TEO · lar=33.5.2 · st=ND
+    - **33.5.3** Filosofia da linguagem e significado em LLMs · tipo=CNC · dom=INT · imp=CPL · nat=ITD,TEO · lar=33.5.3 · st=ND
+    - **33.5.4** Consciência e senciência de IA · tipo=CNC · dom=INT · imp=CPL · nat=ITD,TEO · lar=33.5.4 · st=ND
+    - **33.5.5** Teoria da agência · tipo=CNC · dom=INT · imp=CPL · nat=ITD,TEO · lar=33.5.5 · st=ND
+  - **33.6** Fundamentos jurídicos · tipo=CNC · dom=BAS · imp=CPL · nat=ITD,TEO · lar=33.6 · st=ND
+    - **33.6.1** Direito digital e proteção de dados: fundamentos · tipo=CNC · dom=BAS · imp=CPL · nat=ITD,TEO · lar=33.6.1 · st=ND
+    - **33.6.2** Propriedade intelectual e direitos autorais · tipo=CNC · dom=BAS · imp=CPL · nat=ITD,TEO · lar=33.6.2 · st=ND
+    - **33.6.3** Responsabilidade civil por sistemas autônomos · tipo=CNC · dom=BAS · imp=CPL · nat=ITD,TEO · lar=33.6.3 · st=ND
+    - **33.6.4** Contratos e licenças de software · tipo=CNC · dom=BAS · imp=CPL · nat=ITD,TEO · lar=33.6.4 · st=ND
+  - **33.7** Sistemas e cibernética · tipo=CNC · dom=INT · imp=ESP · nat=ITD,TEO · lar=33.7 · st=ND
+    - **33.7.1** Cibernética e realimentação · tipo=CNC · dom=INT · imp=ESP · nat=ITD,TEO · lar=33.7.1 · st=ND
+    - **33.7.2** Teoria geral de sistemas · tipo=CNC · dom=INT · imp=ESP · nat=ITD,TEO · lar=33.7.2 · st=ND
+    - **33.7.3** Sistemas complexos adaptativos · tipo=CNC · dom=INT · imp=ESP · nat=ITD,TEO · lar=33.7.3 · st=ND
+
+## 34.0 IA simbólica, busca e planejamento
+
+- **34.0** IA simbólica, busca e planejamento · tipo=ORG · st=ND — IA clássica: busca, planejamento, representação do conhecimento, raciocínio automático e integração neurossimbólica.
+  - **34.1** Algoritmos de busca em IA · tipo=CNC · dom=BAS · imp=FUN · nat=TEO,CMP · lar=34.1 · st=ND
+    - **34.1.1** Busca não informada (BFS, DFS, aprofundamento iterativo) · tipo=MTD · dom=BAS · imp=FUN · nat=TEO,CMP · lar=34.1.1 · st=ND
+    - **34.1.2** Busca informada e A* · tipo=MTD · dom=BAS · imp=FUN · nat=TEO,CMP · lar=34.1.2 · st=ND
+    - **34.1.3** Busca local e hill climbing · tipo=MTD · dom=BAS · imp=FUN · nat=TEO,CMP · lar=34.1.3 · st=ND
+    - **34.1.4** Busca adversarial (minimax e poda alfa-beta) · tipo=MTD · dom=BAS · imp=FUN · nat=TEO,CMP · lar=34.1.4 · st=ND
+    - **34.1.5** Problemas de satisfação de restrições · tipo=MTD · dom=BAS · imp=FUN · nat=TEO,CMP · lar=34.1.5 · st=ND
+  - **34.2** Planejamento clássico · tipo=CNC · dom=INT · imp=CPL · nat=TEO,CMP · lar=34.2 · st=ND
+    - **34.2.1** Formulações STRIPS e PDDL · tipo=CNC · dom=INT · imp=CPL · nat=TEO,CMP · lar=34.2.1 · st=ND
+      - **34.2.1.1** Formalismo STRIPS · tipo=CNC · dom=INT · imp=CPL · nat=TEO,CMP · lar=34.2.1.1 · st=ND
+      - **34.2.1.2** Linguagem PDDL · tipo=CNC · dom=INT · imp=CPL · nat=TEO,CMP · lar=34.2.1.2 · st=ND
+    - **34.2.2** Heurísticas e planejadores clássicos · tipo=MTD · dom=INT · imp=CPL · nat=TEO,CMP · lar=34.2.2 · st=ND
+    - **34.2.3** Planejamento temporal e HTN · tipo=MTD · dom=INT · imp=CPL · nat=TEO,CMP · lar=34.2.3 · st=ND
+      - **34.2.3.1** Planejamento temporal · tipo=MTD · dom=INT · imp=CPL · nat=TEO,CMP · lar=34.2.3.1 · st=ND
+      - **34.2.3.2** Planejamento hierárquico (HTN) · tipo=MTD · dom=INT · imp=CPL · nat=TEO,CMP · lar=34.2.3.2 · st=ND
+    - **34.2.4** Planejamento e escalonamento (scheduling) · tipo=MTD · dom=INT · imp=CPL · nat=TEO,CMP · lar=34.2.4 · st=ND
+    - **34.2.5** Planejamento sob incerteza · tipo=MTD · dom=INT · imp=CPL · nat=TEO,CMP · lar=34.2.5 · st=ND
+  - **34.3** Representação · tipo=CNC · dom=INT · imp=CPL · nat=TEO,CMP · lar=34.3 · st=ND
+    - **34.3.1** Lógicas descritivas e ontologias · tipo=CNC · dom=INT · imp=CPL · nat=TEO,CMP · lar=34.3.1 · st=ND
+      - **34.3.1.1** Lógicas descritivas · tipo=CNC · dom=INT · imp=CPL · nat=TEO,CMP · lar=34.3.1.1 · st=ND
+      - **34.3.1.2** Ontologias · tipo=CNC · dom=INT · imp=CPL · nat=TEO,CMP · lar=34.3.1.2 · st=ND
+    - **34.3.2** Lógicas não monotônicas · tipo=CNC · dom=INT · imp=CPL · nat=TEO,CMP · lar=34.3.2 · st=ND
+    - **34.3.3** Raciocínio sobre ação e tempo · tipo=CNC · dom=INT · imp=CPL · nat=TEO,CMP · lar=34.3.3 · st=ND
+    - **34.3.4** Redes semânticas e frames · tipo=CNC · dom=INT · imp=CPL · nat=TEO,CMP · lar=34.3.4 · st=ND
+    - **34.3.5** Raciocínio de senso comum · tipo=CNC · dom=INT · imp=CPL · nat=TEO,CMP · lar=34.3.5 · st=ND
+  - **34.4** Raciocínio automático · tipo=ORG · st=ND — Solvers SAT e SMT, provadores, programação lógica e verificação.
+    - **34.4.1** Solvers e provadores · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,CMP · lar=34.4.1 · st=ND
+      - **34.4.1.1** Solvers SAT (DPLL, CDCL) · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,CMP · lar=34.4.1.1 · st=ND
+        - **34.4.1.1.1** DPLL · tipo=MTD · dom=AVA · imp=CPL · nat=TEO,CMP · lar=34.4.1.1.1 · st=ND
+        - **34.4.1.1.2** CDCL · tipo=MTD · dom=AVA · imp=CPL · nat=TEO,CMP · lar=34.4.1.1.2 · st=ND
+      - **34.4.1.2** Teorias módulo satisfatibilidade (SMT) · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,CMP · lar=34.4.1.2 · st=ND
+      - **34.4.1.3** Prova automática de teoremas · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,CMP · lar=34.4.1.3 · st=ND
+      - **34.4.1.4** Assistentes de prova · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,CMP · lar=34.4.1.4 · st=ND
+      - **34.4.1.5** Programação lógica e ASP · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,CMP · lar=34.4.1.5 · st=ND
+        - **34.4.1.5.1** Programação lógica · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,CMP · lar=34.4.1.5.1 · st=ND
+        - **34.4.1.5.2** Programação em conjuntos-resposta (ASP) · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,CMP · lar=34.4.1.5.2 · st=ND
+      - **34.4.1.6** Verificação de modelos (model checking) · tipo=CNC · dom=AVA · imp=CPL · nat=TEO,CMP · lar=34.4.1.6 · st=ND
+    - **34.4.2** Ferramentas de raciocínio · tipo=ORG · st=ND
+      - **34.4.2.1** Z3 · tipo=TCN · dom=AVA · imp=CPL · nat=CMP,PRT · lar=34.4.2.1 · st=ND · mat=CON · ver=NV
+      - **34.4.2.2** Implementações de solvers SAT · tipo=ORG · st=ND — Implementações de solvers SAT baseados em CDCL; a teoria está em 34.4.1.1; cada solver é um nó TCN.
+        - **34.4.2.2.1** CaDiCaL · tipo=TCN · dom=AVA · imp=CPL · nat=CMP,PRT · lar=34.4.2.2.1 · st=ND · mat=CON · ver=NV
+        - **34.4.2.2.2** MiniSat · tipo=TCN · dom=AVA · imp=CPL · nat=CMP,PRT · lar=34.4.2.2.2 · st=ND · mat=CON · ver=NV
+      - **34.4.2.3** Lean 4 · tipo=TCN · dom=AVA · imp=CPL · nat=CMP,PRT · lar=34.4.2.3 · st=ND · mat=CON · ver=NV
+      - **34.4.2.4** Rocq (Coq) · tipo=TCN · dom=AVA · imp=CPL · nat=CMP,PRT · lar=34.4.2.4 · st=ND · mat=CON · ver=NV
+      - **34.4.2.5** Isabelle · tipo=TCN · dom=AVA · imp=CPL · nat=CMP,PRT · lar=34.4.2.5 · st=ND · mat=CON · ver=NV
+      - **34.4.2.6** SWI-Prolog · tipo=TCN · dom=AVA · imp=CPL · nat=CMP,PRT · lar=34.4.2.6 · st=ND · mat=CON · ver=NV
+      - **34.4.2.7** clingo · tipo=TCN · dom=AVA · imp=CPL · nat=CMP,PRT · lar=34.4.2.7 · st=ND · mat=CON · ver=NV
+      - **34.4.2.8** Fast Downward · tipo=TCN · dom=AVA · imp=CPL · nat=CMP,PRT · lar=34.4.2.8 · st=ND · mat=CON · ver=NV
+      - **34.4.2.9** cvc5 · tipo=TCN · dom=AVA · imp=CPL · nat=CMP,PRT · lar=34.4.2.9 · st=ND · mat=CON · ver=NV
+  - **34.5** Sistemas de regras · tipo=CNC · dom=BAS · imp=ESP · nat=TEO,CMP · lar=34.5 · st=ND
+    - **34.5.1** Sistemas especialistas clássicos · tipo=CNC · dom=BAS · imp=ESP · nat=TEO,CMP · lar=34.5.1 · st=ND
+    - **34.5.2** Motores de regras de negócio · tipo=CNC · dom=BAS · imp=ESP · nat=TEO,CMP · lar=34.5.2 · st=ND
+  - **34.6** Integração neural-simbólica · tipo=CNC · dom=FRO · imp=EME · nat=TEO,CMP · lar=34.6 · st=ND
+    - **34.6.1** Redes neurais com raciocínio lógico diferenciável · tipo=CNC · dom=FRO · imp=EME · nat=TEO,CMP · lar=34.6.1 · st=ND
+    - **34.6.2** Síntese de programas e programação lógica indutiva · tipo=CNC · dom=FRO · imp=EME · nat=TEO,CMP · lar=34.6.2 · st=ND
+    - **34.6.3** LLMs combinados a solvers e provadores · tipo=CNC · dom=FRO · imp=EME · nat=TEO,CMP · lar=34.6.3 · st=ND
+    - **34.6.4** Aprendizado de conceitos e programas · tipo=CNC · dom=FRO · imp=EME · nat=TEO,CMP · lar=34.6.4 · st=ND
+
+## Contadores `prox_filho` (4.2)
+
+Maior inteiro já usado sob cada pai. O próximo ID livre é sempre o valor + 1. Nós sem filhos têm contador 0 e não são listados.
+
+```
+1.0=9 | 1.1=6 | 1.1.1=6 | 1.1.2=6 | 1.1.2.6=4 | 1.1.3=5 | 1.1.4=9 | 1.1.5=2
+1.1.5.2=3 | 1.1.6=3 | 1.2=8 | 1.2.1=5 | 1.2.2=7 | 1.2.2.7=2 | 1.2.3=7 | 1.2.4=4
+1.2.5=5 | 1.2.6=5 | 1.2.7=6 | 1.2.8=2 | 1.3=11 | 1.3.1=6 | 1.3.2=6 | 1.3.2.1=2
+1.3.3=6 | 1.3.3.3=2 | 1.3.4=7 | 1.3.4.7=4 | 1.3.5=5 | 1.3.6=5 | 1.3.7=6 | 1.3.8=3
+1.3.9=4 | 1.3.10=4 | 1.3.11=11 | 1.4=7 | 1.4.1=5 | 1.4.1.4=3 | 1.4.2=7 | 1.4.2.5=3
+1.4.3=4 | 1.4.4=3 | 1.4.5=7 | 1.4.5.1=2 | 1.4.6=3 | 1.4.7=7 | 1.5=6 | 1.5.1=4
+1.5.2=3 | 1.5.3=5 | 1.5.4=5 | 1.5.5=4 | 1.5.6=2 | 1.6=5 | 1.6.1=3 | 1.6.2=3
+1.6.3=2 | 1.6.4=3 | 1.6.5=2 | 1.7=3 | 1.7.1=4 | 1.7.2=3 | 1.7.3=3 | 1.8=4
+1.8.1=3 | 1.8.2=3 | 1.8.3=4 | 1.8.4=6 | 1.8.4.3=2 | 1.8.4.5=2 | 1.9=3 | 1.9.1=5
+1.9.2=4 | 1.9.3=2 | 2.0=7 | 2.1=5 | 2.1.1=6 | 2.1.2=7 | 2.1.2.2=3 | 2.1.2.6=5
+2.1.2.7=4 | 2.1.3=5 | 2.1.4=6 | 2.1.5=4 | 2.2=5 | 2.2.1=4 | 2.2.2=4 | 2.2.3=4
+2.2.4=3 | 2.2.5=2 | 2.3=6 | 2.3.1=6 | 2.3.2=10 | 2.3.2.3=2 | 2.3.2.10=2 | 2.3.3=4
+2.3.3.1=2 | 2.3.3.3=2 | 2.3.4=5 | 2.3.5=3 | 2.3.6=3 | 2.4=4 | 2.4.1=4 | 2.4.2=6
+2.4.3=3 | 2.4.3.3=2 | 2.4.4=4 | 2.5=10 | 2.5.1=4 | 2.5.1.4=2 | 2.5.2=5 | 2.5.3=3
+2.5.4=4 | 2.5.5=7 | 2.5.6=4 | 2.5.7=3 | 2.5.8=2 | 2.5.9=3 | 2.5.10=2 | 2.6=5
+2.6.1=4 | 2.6.2=3 | 2.6.3=9 | 2.6.3.4=3 | 2.6.3.6=3 | 2.6.3.9=2 | 2.6.4=3 | 2.6.5=3
+2.7=4 | 2.7.1=6 | 2.7.2=5 | 2.7.3=2 | 2.7.4=3 | 3.0=7 | 3.1=3 | 3.1.1=5
+3.1.2=8 | 3.1.3=2 | 3.2=7 | 3.2.1=5 | 3.2.2=7 | 3.2.3=7 | 3.2.3.5=3 | 3.2.4=7
+3.2.5=6 | 3.2.6=4 | 3.2.7=5 | 3.2.7.3=2 | 3.3=2 | 3.3.1=7 | 3.3.2=2 | 3.4=3
+3.4.1=7 | 3.4.2=4 | 3.4.3=3 | 3.5=2 | 3.5.1=7 | 3.5.1.2=2 | 3.5.1.5=2 | 3.5.2=3
+3.6=2 | 3.6.1=4 | 3.6.1.2=2 | 3.6.2=3 | 3.7=4 | 3.7.1=2 | 3.7.2=2 | 4.0=5
+4.1=3 | 4.1.1=7 | 4.1.1.3=3 | 4.1.2=7 | 4.1.3=5 | 4.1.3.4=2 | 4.1.3.5=2 | 4.2=20
+4.3=4 | 4.3.1=6 | 4.3.1.2=2 | 4.3.2=7 | 4.3.3=4 | 4.3.4=5 | 4.4=2 | 4.4.1=4
+4.4.2=4 | 4.5=2 | 4.5.1=4 | 4.5.1.2=3 | 4.5.2=8 | 5.0=7 | 5.1=2 | 5.1.1=6
+5.1.2=3 | 5.2=3 | 5.2.1=6 | 5.2.1.1=2 | 5.2.2=7 | 5.2.2.1=2 | 5.2.3=4 | 5.3=2
+5.3.1=4 | 5.3.2=4 | 5.4=2 | 5.4.1=5 | 5.4.2=5 | 5.5=5 | 5.5.1=4 | 5.5.2=4
+5.5.3=3 | 5.5.4=6 | 5.5.5=4 | 5.6=2 | 5.6.1=5 | 5.6.2=4 | 5.7=2 | 5.7.1=4
+5.7.2=3 | 6.0=5 | 6.1=3 | 6.1.1=5 | 6.1.2=6 | 6.1.2.6=2 | 6.1.3=5 | 6.1.3.1=2
+6.1.3.2=2 | 6.1.3.4=2 | 6.2=4 | 6.2.1=5 | 6.2.1.1=2 | 6.2.1.2=3 | 6.2.1.3=2 | 6.2.2=4
+6.2.2.3=2 | 6.2.3=4 | 6.2.3.2=2 | 6.2.3.4=2 | 6.2.4=4 | 6.2.4.4=2 | 6.3=4 | 6.3.1=5
+6.3.2=6 | 6.3.3=6 | 6.3.4=9 | 6.4=3 | 6.4.1=8 | 6.4.2=3 | 6.4.3=5 | 6.5=2
+6.5.1=2 | 6.5.2=4 | 6.5.2.1=3 | 7.0=6 | 7.1=2 | 7.1.1=5 | 7.1.1.2=2 | 7.1.1.4=2
+7.1.2=3 | 7.2=3 | 7.2.1=4 | 7.2.2=4 | 7.2.3=8 | 7.3=3 | 7.3.1=4 | 7.3.2=5
+7.3.3=3 | 7.4=4 | 7.4.1=5 | 7.4.2=4 | 7.4.3=4 | 7.4.4=9 | 7.5=3 | 7.5.1=6
+7.5.2=4 | 7.5.3=4 | 7.6=2 | 7.6.1=4 | 7.6.2=5 | 7.6.2.3=2 | 8.0=3 | 8.1=3
+8.1.1=5 | 8.1.2=5 | 8.2=3 | 8.2.1=5 | 8.2.2=9 | 8.2.3=6 | 8.3=2 | 8.3.1=4
+8.3.1.3=2 | 8.3.2=3 | 9.0=10 | 9.1=2 | 9.1.1=7 | 9.1.1.3=2 | 9.1.1.6=2 | 9.1.2=7
+9.2=4 | 9.2.1=7 | 9.2.2=3 | 9.2.3=4 | 9.2.4=4 | 9.3=3 | 9.3.1=3 | 9.3.1.1=3
+9.3.2=4 | 9.3.3=5 | 9.3.3.4=2 | 9.4=4 | 9.4.1=3 | 9.4.2=3 | 9.4.3=6 | 9.4.3.6=4
+9.4.4=8 | 9.5=6 | 9.5.1=5 | 9.5.1.3=2 | 9.5.1.5=2 | 9.5.2=5 | 9.5.2.1=2 | 9.5.3=4
+9.5.4=5 | 9.5.5=5 | 9.5.6=6 | 9.6=4 | 9.6.1=5 | 9.6.1.1=2 | 9.6.2=7 | 9.6.2.5=3
+9.6.3=4 | 9.6.4=2 | 9.7=4 | 9.7.1=6 | 9.7.2=5 | 9.7.3=2 | 9.7.4=7 | 9.8=6
+9.8.1=4 | 9.8.2=2 | 9.8.3=5 | 9.8.3.4=2 | 9.8.4=3 | 9.8.5=3 | 9.8.5.2=2 | 9.8.6=3
+9.9=6 | 9.10=4 | 10.0=7 | 10.1=3 | 10.1.1=4 | 10.1.1.2=4 | 10.1.2=7 | 10.1.2.1=2
+10.1.2.5=2 | 10.1.3=6 | 10.1.3.4=4 | 10.2=4 | 10.2.1=7 | 10.2.1.7=3 | 10.2.2=7 | 10.2.3=4
+10.2.4=3 | 10.3=8 | 10.3.1=6 | 10.3.1.3=2 | 10.3.1.5=2 | 10.3.2=4 | 10.3.2.3=2 | 10.3.3=8
+10.3.3.2=3 | 10.3.3.5=3 | 10.3.3.8=4 | 10.3.4=4 | 10.3.4.3=2 | 10.3.5=5 | 10.3.5.2=3 | 10.3.5.5=2
+10.3.6=3 | 10.3.7=3 | 10.3.7.3=2 | 10.3.8=4 | 10.4=4 | 10.4.1=2 | 10.4.1.1=3 | 10.4.2=4
+10.4.2.3=2 | 10.4.3=5 | 10.4.4=3 | 10.5=2 | 10.5.1=4 | 10.5.2=3 | 10.6=4 | 10.6.1=2
+10.6.1.1=2 | 10.6.2=4 | 10.6.3=3 | 10.6.3.2=2 | 10.6.4=3 | 10.7=14 | 11.0=12 | 11.1=5
+11.1.1=2 | 11.1.2=2 | 11.2=5 | 11.2.3=2 | 11.3=4 | 11.3.2=3 | 11.4=6 | 11.4.2=2
+11.5=5 | 11.5.1=2 | 11.5.3=2 | 11.6=5 | 11.6.2=2 | 11.7=3 | 11.8=4 | 11.8.1=2
+11.9=4 | 11.9.1=2 | 11.10=5 | 11.11=3 | 11.12=2 | 11.12.1=4 | 11.12.2=6 | 12.0=6
+12.1=4 | 12.1.1=2 | 12.1.2=5 | 12.1.3=3 | 12.1.3.3=2 | 12.1.4=7 | 12.1.4.6=2 | 12.2=5
+12.2.1=6 | 12.2.1.1=3 | 12.2.2=4 | 12.2.3=5 | 12.2.3.5=2 | 12.2.4=3 | 12.2.5=4 | 12.3=4
+12.3.1=4 | 12.3.2=6 | 12.3.2.2=2 | 12.3.2.3=2 | 12.3.2.6=3 | 12.3.3=5 | 12.3.3.3=2 | 12.3.4=3
+12.4=2 | 12.4.1=5 | 12.4.1.3=2 | 12.4.2=4 | 12.5=3 | 12.5.1=5 | 12.5.2=2 | 12.5.2.2=2
+12.5.3=2 | 12.6=11 | 13.0=6 | 13.1=2 | 13.1.1=4 | 13.1.2=3 | 13.2=2 | 13.2.1=5
+13.2.1.2=3 | 13.2.1.5=2 | 13.2.2=3 | 13.2.2.2=3 | 13.3=3 | 13.4=3 | 13.4.1=6 | 13.4.1.1=2
+13.4.1.6=2 | 13.4.2=4 | 13.4.3=6 | 13.5=2 | 13.5.1=4 | 13.5.1.4=2 | 13.5.2=3 | 13.6=5
+14.0=6 | 14.1=2 | 14.1.1=5 | 14.1.1.3=3 | 14.1.1.5=3 | 14.1.2=4 | 14.1.2.1=2 | 14.2=4
+14.2.1=7 | 14.2.1.2=3 | 14.2.1.7=4 | 14.2.2=4 | 14.2.2.3=2 | 14.2.3=2 | 14.2.4=2 | 14.3=2
+14.3.1=4 | 14.3.1.3=2 | 14.3.2=3 | 14.4=3 | 14.5=11 | 14.6=3 | 14.6.1=5 | 14.6.1.4=3
+14.6.2=3 | 14.6.3=4 | 15.0=4 | 15.1=5 | 15.1.1=2 | 15.1.2=2 | 15.2=2 | 15.2.1=4
+15.2.2=3 | 15.3=7 | 15.3.1=3 | 15.3.2=2 | 15.4=6 | 16.0=5 | 16.1=3 | 16.1.1=5
+16.1.1.1=2 | 16.1.2=3 | 16.1.3=6 | 16.2=4 | 16.2.1=6 | 16.2.1.1=3 | 16.2.1.2=2 | 16.2.2=3
+16.2.3=4 | 16.2.4=2 | 16.3=4 | 16.4=3 | 16.4.1=3 | 16.4.2=3 | 16.4.3=5 | 16.5=2
+17.0=7 | 17.1=2 | 17.1.1=5 | 17.1.1.5=2 | 17.1.2=3 | 17.2=2 | 17.2.1=7 | 17.2.1.6=2
+17.2.2=4 | 17.2.2.2=2 | 17.3=6 | 17.4=6 | 17.4.1=3 | 17.5=3 | 17.5.1=6 | 17.5.1.1=2
+17.5.2=6 | 17.5.2.2=3 | 17.5.3=4 | 17.6=2 | 17.6.1=5 | 17.6.1.2=3 | 17.6.2=5 | 17.7=3
+18.0=6 | 18.1=2 | 18.1.1=6 | 18.1.1.1=2 | 18.1.1.2=2 | 18.1.1.6=3 | 18.1.2=5 | 18.2=2
+18.2.1=7 | 18.2.1.1=2 | 18.2.1.3=2 | 18.2.2=4 | 18.3=2 | 18.3.1=6 | 18.3.2=3 | 18.4=3
+18.4.1=7 | 18.4.2=4 | 18.4.3=4 | 18.5=5 | 18.6=19 | 19.0=7 | 19.1=2 | 19.1.1=6
+19.1.1.4=3 | 19.1.1.5=2 | 19.1.2=4 | 19.2=4 | 19.2.1=6 | 19.2.1.6=3 | 19.2.2=3 | 19.2.2.1=3
+19.2.3=5 | 19.2.3.1=2 | 19.2.3.2=2 | 19.2.3.3=2 | 19.2.3.4=2 | 19.2.4=3 | 19.3=2 | 19.3.1=6
+19.3.1.1=3 | 19.3.1.2=2 | 19.3.1.4=2 | 19.3.2=3 | 19.4=2 | 19.4.1=7 | 19.4.2=4 | 19.5=5
+19.6=4 | 19.7=9 | 20.0=8 | 20.1=5 | 20.1.4=2 | 20.2=2 | 20.2.1=4 | 20.2.2=8
+20.3=2 | 20.3.1=4 | 20.3.2=5 | 20.4=2 | 20.4.1=5 | 20.4.1.1=3 | 20.4.2=6 | 20.5=2
+20.5.1=6 | 20.5.1.6=4 | 20.5.1.6.4=2 | 20.5.2=5 | 20.6=2 | 20.6.1=7 | 20.6.1.1=2 | 20.6.1.4=2
+20.6.2=5 | 20.7=4 | 20.7.1=2 | 20.8=2 | 20.8.1=4 | 21.0=5 | 21.1=4 | 21.1.1=7
+21.1.1.5=2 | 21.1.1.7=3 | 21.1.2=4 | 21.1.3=4 | 21.1.3.1=2 | 21.1.3.2=2 | 21.1.4=8 | 21.2=3
+21.2.1=4 | 21.2.1.4=2 | 21.2.2=5 | 21.2.2.4=2 | 21.2.3=6 | 21.3=2 | 21.3.1=4 | 21.3.1.2=2
+21.3.2=11 | 21.4=3 | 21.4.1=9 | 21.4.1.4=2 | 21.4.1.5=2 | 21.4.1.7=2 | 21.4.1.9=3 | 21.4.2=4
+21.4.3=10 | 21.5=2 | 21.5.1=4 | 21.5.2=5 | 21.5.2.2=2 | 21.5.2.5=2 | 22.0=5 | 22.1=3
+22.1.1=6 | 22.1.1.1=2 | 22.1.1.4=2 | 22.1.2=5 | 22.1.3=13 | 22.1.3.5=2 | 22.2=2 | 22.2.1=4
+22.2.1.3=2 | 22.2.2=4 | 22.3=6 | 22.4=2 | 22.4.1=4 | 22.4.1.2=2 | 22.4.1.3=3 | 22.4.2=5
+22.5=4 | 23.0=5 | 23.1=4 | 23.1.1=4 | 23.1.1.1=2 | 23.1.2=4 | 23.1.2.1=2 | 23.1.2.3=2
+23.1.3=3 | 23.1.3.1=2 | 23.1.3.2=2 | 23.1.4=3 | 23.2=6 | 23.2.2=2 | 23.2.3=2 | 23.3=2
+23.3.1=7 | 23.3.1.1=2 | 23.3.1.5=3 | 23.3.2=6 | 23.4=2 | 23.4.1=4 | 23.5=2 | 23.5.1=3
+24.0=8 | 24.1=10 | 24.1.6=3 | 24.1.7=3 | 24.2=2 | 24.2.1=5 | 24.2.1.5=2 | 24.2.2=4
+24.3=2 | 24.3.1=10 | 24.3.1.3=2 | 24.3.1.4=3 | 24.3.1.5=3 | 24.3.1.8=3 | 24.3.2=10 | 24.4=2
+24.4.1=4 | 24.4.2=8 | 24.4.2.1=2 | 24.5=2 | 24.5.1=3 | 24.5.2=12 | 24.6=5 | 24.6.4=2
+24.7=2 | 24.7.1=2 | 24.8=4 | 24.8.4=2 | 25.0=6 | 25.1=3 | 25.1.1=6 | 25.1.1.2=2
+25.1.2=4 | 25.1.3=5 | 25.1.3.5=2 | 25.2=7 | 25.3=6 | 25.3.1=2 | 25.3.2=2 | 25.3.4=2
+25.3.5=2 | 25.4=5 | 25.5=3 | 25.5.2=2 | 25.6=4 | 26.0=5 | 26.1=4 | 26.1.1=4
+26.1.2=4 | 26.1.2.4=4 | 26.1.3=5 | 26.1.4=3 | 26.1.4.1=2 | 26.2=3 | 26.2.1=7 | 26.2.1.7=3
+26.2.2=5 | 26.2.3=7 | 26.3=4 | 26.3.1=4 | 26.3.1.1=2 | 26.3.2=5 | 26.3.3=5 | 26.3.3.1=2
+26.3.3.2=2 | 26.3.4=6 | 26.4=3 | 26.4.1=6 | 26.4.2=4 | 26.4.2.1=2 | 26.4.3=4 | 26.5=3
+26.5.3=2 | 27.0=6 | 27.1=2 | 27.1.1=5 | 27.1.1.4=2 | 27.1.2=4 | 27.2=3 | 27.2.1=6
+27.2.1.1=2 | 27.2.1.2=2 | 27.2.1.3=3 | 27.2.1.6=2 | 27.2.2=4 | 27.2.2.3=2 | 27.2.3=5 | 27.3=3
+27.3.1=6 | 27.3.1.1=3 | 27.3.1.2=3 | 27.3.1.3=2 | 27.3.1.5=2 | 27.3.2=4 | 27.3.2.1=3 | 27.3.3=3
+27.4=2 | 27.4.1=4 | 27.4.1.1=2 | 27.4.2=3 | 27.5=2 | 27.5.1=4 | 27.5.1.1=3 | 27.5.2=6
+27.5.2.2=2 | 27.6=3 | 27.6.1=5 | 27.6.1.2=2 | 27.6.1.3=2 | 27.6.2=8 | 27.6.2.6=3 | 27.6.3=4
+28.0=4 | 28.1=5 | 28.1.1=2 | 28.1.3=3 | 28.1.4=2 | 28.1.5=2 | 28.2=2 | 28.2.1=6
+28.2.1.5=2 | 28.2.2=7 | 28.3=4 | 28.3.3=2 | 28.4=7 | 29.0=4 | 29.1=3 | 29.1.1=5
+29.1.2=5 | 29.1.2.1=2 | 29.1.2.3=2 | 29.1.3=2 | 29.1.3.2=2 | 29.2=7 | 29.2.2=2 | 29.2.6=2
+29.3=5 | 29.4=11 | 29.4.9=2 | 30.0=5 | 30.1=2 | 30.1.1=7 | 30.1.2=4 | 30.1.2.1=2
+30.1.2.3=2 | 30.2=2 | 30.2.1=6 | 30.2.1.2=2 | 30.2.1.4=2 | 30.2.1.6=2 | 30.2.2=7 | 30.2.2.2=3
+30.3=6 | 30.3.2=2 | 30.4=9 | 30.5=8 | 30.5.3=2 | 31.0=4 | 31.1=7 | 31.1.2=2
+31.1.3=3 | 31.2=2 | 31.2.1=6 | 31.2.1.3=2 | 31.2.2=3 | 31.2.2.1=3 | 31.2.2.3=3 | 31.3=5
+31.4=5 | 31.4.1=3 | 32.0=6 | 32.1=2 | 32.1.1=4 | 32.1.2=4 | 32.2=7 | 32.2.1=2
+32.2.6=2 | 32.3=4 | 32.3.4=2 | 32.4=4 | 32.5=3 | 32.5.2=2 | 32.6=3 | 33.0=7
+33.1=6 | 33.1.3=3 | 33.2=5 | 33.3=6 | 33.3.1=2 | 33.3.6=2 | 33.4=6 | 33.5=5
+33.5.1=2 | 33.6=4 | 33.7=3 | 34.0=6 | 34.1=5 | 34.2=5 | 34.2.1=2 | 34.2.3=2
+34.3=5 | 34.3.1=2 | 34.4=2 | 34.4.1=6 | 34.4.1.1=2 | 34.4.1.5=2 | 34.4.2=9 | 34.4.2.2=2
+34.5=2 | 34.6=4
+```
+
+## Registro de IDs retirados
+
+Nenhum ID foi retirado nesta versão (arquivo `Registro_de_IDs_Retirados.md`).

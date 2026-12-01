@@ -1,0 +1,25 @@
+# Checkpoint CP-0004 (anterior: CP-0003)
+
+- **Projeto:** ML Engineering Encyclopedia
+- **Data / sessão:** 2026-11-09 / Fase 2B: correções críticas e consolidação do índice mestre
+- **Versão da especificação:** **1.1.0** (MINOR; emenda por DEC-0019 aprovada; v1.0.0 aprovada). SHA-256 21bb89612cbae738…
+- **Versão do índice:** **0.3 (candidata consolidada, NÃO aprovada)**, derivada da v0.2 (CP-0003) e da v0.1 (CP-0002) | **Numeração:** NÃO congelada
+- **Referências:** `Indice_Mestre.md` v0.1 (SHA-256 02dcff95349c2253…); `Indice_Mestre_v0.2.md` (SHA-256 54f902462a1d4950…); `Indice_Mestre_v0.3.md` (SHA-256 d2358895b8ce367d…)
+- **Subárvore possuída:** todas (sessão única)
+- **Áreas concluídas (≥ AU):** nenhuma. **Subáreas concluídas (≥ DS):** nenhuma. Não há fichas.
+- **Último ID desenvolvido:** nenhum. **Próximo ID:** 1.0, só depois da aprovação do índice e da autorização da Parte 3
+- **Status (contagem de nós):** ND=3688 | DV=0 | DS=0 | AU=0 | AP=0
+- **Tópicos adiados (ADI):** nenhum registrado no Registro de Lacunas, Adiados e XR. Decisões adiadas e pendências operacionais estão em `Fase2B_Relatorio_de_Pendencias.md` (categorias separadas; "ADI" só para o item formal).
+- **Lacunas abertas (LAC):** 17 (7 Maior, 10 Menor). LAC-0008 resolvida pela DEC-0019.
+- **Referências cruzadas pendentes (XR):** nenhuma
+- **Decisões desta sessão:** **DEC-0019 aprovada** pelo responsável (data informada por ele: 2026-11-10; data do sistema na execução: 2026-11-09; divergência apenas registrada). **Nenhuma outra DEC foi aprovada.** DEC-0013 a DEC-0018 e DEC-0020 a DEC-0025 permanecem propostas, **não ratificadas**.
+- **Aprovações registradas:** Nenhuma aprovação do índice, de congelamento de IDs ou de outras DEC foi concedida ou presumida.
+- **Mudanças (Fase 2B):** 11 nomes e 5 tipos alterados; 8 ORG com nome e descrição de escopo (mais 2.3.2.3); ↪: 56 → 55 (2 removidas, 1 reapontada, 1 movida, 3 APL → VER, 1 nova); relações: 210 → 234 (2 duplicidades removidas, 5.4.1.5 re-ancorada em 2 TCN, 25 APLICA-SE-EM de CSU); nenhum ID criado, retirado, renumerado ou reutilizado.
+- **Contagens de controle:** nós=3688 | por nível: N1=34, N2=209, N3=858, N4=2092, N5=493, N6=2 | por tipo: CMT=44, CNC=2186, CSU=58, MTD=615, ORG=253, TCN=532 | TCN=532 | relações=234 | referências ↪=55 | sobreposições=37 | itens do UR=182
+- **Validador (v03, modo --esperado):** 0 críticos, 1 maiores, 8 menores (v0.2: 0 críticos, 7 maiores, 14 menores). Restam: 1 maior (`X-HIE5-CSU`, 35 de 58 CSU) e 8 menores (`V13-ALERTA`, alertas; ver relatório). Consistência entre arquivos: ver `Fase2B_Relatorio_de_Validacao.md`.
+- **Pendências:** `Fase2B_Relatorio_de_Pendencias.md` (OP-01 a OP-09; DA-01 a DA-11). Bloqueiam a aprovação formal: ratificação das DEC restantes; fusões, reposicionamentos e 22.1.2.1 a 22.1.2.4; DEC sobre a direção de APLICA-SE-EM.
+- **Limitações da sessão:** sem consulta web; 99,6% das tecnologias com `ver=NV`; validação interna, não independente; o validador não comprova atomicidade nem completude semântica.
+- **Artefatos necessários:** Especificação v1.1.0; Índice Mestre v0.3 (e v0.1, v0.2 como bases); Registro de Progresso v0.3; Registro de Tecnologias v0.2 (válido para a v0.3); Visões Derivadas v0.3; Registro de Relações v0.3; Registro de Decisões v0.3; Registro de Lacunas v0.3; Registro de IDs Retirados; Registro de Sobreposições; Registro de Fontes; Registro de Exclusões e UR; Glossário; Registro de Auditorias; Fase0, Fase1, Fase2A, Fase2B_*; `validate_indice_v03.py`; `consistencia_v03.py`; este checkpoint
+- **Instruções de retomada:** (1) Ler a especificação 1.1.0, o índice v0.3 e `Fase2B_Relatorio_de_Pendencias.md`. (2) Rodar o validador e o script de consistência com os comandos do relatório de validação e conferir as contagens acima. (3) Aguardar a decisão do responsável. (4) Não avançar para subdivisões adiadas, fusões, reposicionamentos, SOB, classificações, tecnologias nem Parte 3 sem autorização explícita; não congelar IDs.
+- **Forma de aprovação:** `APROVO <ID ou escopo>` (16.4). Para o congelamento da numeração, o escopo é o índice na versão indicada, conforme 4.4 (`APROVO O ÍNDICE vX.Y.Z`; o escopo `O ÍNDICE vX.Y.Z` é o texto exigido por 4.4). Cada aprovação deve citar o ID da DEC ou o escopo (por exemplo, `APROVO DEC-0013`).
+- **Próxima ação:** apresentar a v0.3 candidata ao responsável; decidir as DEC restantes e os itens que bloqueiam a aprovação formal; só então considerar o índice 1.0-rc.1.
