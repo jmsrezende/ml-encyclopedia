@@ -1,46 +1,30 @@
 # ML Engineering Encyclopedia
 
-Enciclopédia hierárquica de conhecimentos de ML Engineering, em Markdown, construída em etapas:
-Parte 1 (especificação mestra) e Parte 2 (índice mestre). A Parte 3 (fichas) **só com autorização explícita**.
+Projeto pessoal, feito por curiosidade: simples e pronto vale mais que completo e inacabado. As regras estão em `especificacao.md`.
 
-**Estado atual, pendências e próxima ação:** `estado.md` (não repita esse conteúdo aqui).
+## Estado
+
+Índice **0.4, não aprovado**; IDs não congelados; nenhuma ficha. Sem pendências bloqueando.
+Próximo passo: o responsável aprovar com `APROVO O ÍNDICE v1.0.0`. Com isso o projeto está pronto.
 
 ## Arquivos
 
 | Arquivo | Conteúdo |
 |---|---|
-| `especificacao.md` | norma do projeto |
-| `indice.md` | índice; única fonte de IDs, com IDs retirados e status (`st=`). Grande: busque por trechos |
-| `estado.md` | checkpoint atual, pendências, lacunas, adiados, auditorias abertas |
-| `decisoes.md` | decisões (`DEC`) e premissas |
-| `relacoes.md` | relações e sobreposições |
-| `tecnologias.md` | classe e volatilidade dos nós `TCN` |
-| `glossario.md` | homônimos e nomes anteriores |
-| `fontes.md` | fontes, verificações, exclusões e mapeamento do UR |
-| `validar.py`, `esperado.json` | validador e contagens esperadas |
+| `especificacao.md` | regras do projeto |
+| `indice.md` | o índice, produto principal; única fonte de IDs (grande: busque por trechos) |
+| `relacoes.md` | ligações entre nós |
+| `validar.py` | confere a integridade do índice e das relações |
 
-## Regras
+## Como trabalhar
 
-- Precedência (spec 0.2): DEC do responsável > especificação > índice aprovado > registros e checkpoint > histórico.
-- Antes de alterar arquivos, apresente diagnóstico e plano e espere a avaliação do responsável.
-- Aprovações só pelo responsável (`APROVO <ID ou escopo>`; índice: `APROVO O ÍNDICE vX.Y.Z`). Nunca presuma.
-- Não congele IDs, não expanda disciplinas e não execute itens adiados sem autorização.
-- Só o índice cria IDs (4.9). IDs retirados não são reutilizados.
-- Todo trabalho que altera o estado termina atualizando `estado.md` com um novo número `CP-xxxx` (14.1).
-- Foco: chegar a uma primeira versão final funcional do índice, sem auditorias repetitivas; registre as pendências com transparência.
-- Evite overengineering: não crie arquivo, registro ou relatório que repita outro ou que ainda não tenha uso.
+- Apresente um plano e espere avaliação antes de mudar a especificação, remover conteúdo ou fazer mudanças grandes no índice. Mudanças pequenas e pedidas podem ser feitas direto.
+- Aprovação da especificação e do índice é só do responsável. Nunca presuma.
+- Não crie arquivo, registro, relatório ou regra sem um problema concreto que o justifique. Um arquivo para cada coisa, sem versão no nome.
+- Antes de commit que altere o índice ou as relações: `python3 validar.py`.
+- Git só local (sem remoto). Commit só quando o responsável pedir ou autorizar. Fim de linha LF.
+- O processo anterior (decisões, pendências, lacunas, auditorias, fontes) foi encerrado, não resolvido. Está na tag `CP-0006`: `git show CP-0006:<arquivo>`.
 
-## Versionamento
+## Quando este estado mudar
 
-- Um arquivo para cada coisa, atualizado no lugar. **Nenhum** nome de arquivo leva versão; a versão fica no cabeçalho (quando houver) e no git.
-- Cada checkpoint fechado vira um commit com a tag `CP-xxxx`. Estados anteriores: `git show CP-xxxx:<arquivo>`.
-- Git só local (sem remoto). Commit só quando o responsável pedir ou autorizar.
-- Os arquivos de texto usam fim de linha LF.
-
-## Validação
-
-```
-python3 validar.py
-```
-
-Se uma mudança autorizada alterar contagens, atualize `esperado.json` a partir do que foi planejado, e não da saída do validador.
+Atualize a seção "Estado" acima; não crie arquivo de checkpoint.
